@@ -1,7 +1,7 @@
 "use client";
 
 import { Project } from "@/lib/types";
-import { projectUsesTech, TechCount } from "@/lib/tech";
+import { describeUsage, TechCount, usesTech } from "@/lib/tech";
 import ProjectCard from "../components/ProjectCard";
 import OtherProjectCard from "../components/OtherProjectCard";
 import { useTechFilter } from "./TechFilter";
@@ -45,12 +45,10 @@ function FilterButton({
 
 export default function ProjectExplorer({ projects, techs }: Props) {
   const { selected, select } = useTechFilter();
-  const selectedTech = techs.find((tech) => tech.key === selected);
-  // An unknown ?tech= value shows everything.
-  const active = selectedTech ? selectedTech.key : null;
+  const active = selected?.key ?? null;
 
   const visible = active
-    ? projects.filter((project) => projectUsesTech(project, active))
+    ? projects.filter((project) => usesTech(project, active))
     : projects;
   const featured = visible.filter((project) => project.featured);
   const others = visible.filter((project) => !project.featured);
@@ -83,8 +81,10 @@ export default function ProjectExplorer({ projects, techs }: Props) {
         ))}
       </div>
       <p role="status" className="mt-4 min-h-6 text-sm text-muted">
-        {selectedTech &&
-          `${visible.length} project${visible.length === 1 ? "" : "s"} built with ${selectedTech.label}.`}
+        {selected &&
+          (selected.projects > 0
+            ? `${describeUsage({ roles: 0, projects: selected.projects })} built with ${selected.label}.`
+            : `No projects with ${selected.label} here yet. It's used in ${describeUsage(selected)} under Experience.`)}
       </p>
 
       {featured.length > 0 && (

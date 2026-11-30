@@ -22,7 +22,7 @@ import {
   FiSun,
   FiX,
 } from "react-icons/fi";
-import { TechCount } from "@/lib/tech";
+import { describeUsage } from "@/lib/tech";
 import { email, github, linkedin, RESUME_URL, twitter } from "@/lib/socials";
 import { useTechFilter } from "../tech/TechFilter";
 import { getTheme, setTheme, subscribeToTheme, Theme } from "../theme/theme";
@@ -85,12 +85,12 @@ export function CommandMenuButton() {
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
       aria-label="Search the site"
       aria-keyshortcuts="Meta+K Control+K"
-      className="flex items-center gap-2 rounded-md p-2 text-xl text-muted transition-colors hover:text-ink sm:border sm:border-line sm:px-2.5 sm:py-1.5 sm:text-sm sm:hover:border-ink"
+      className="flex items-center gap-2 rounded-md p-2 text-xl text-muted transition-colors hover:text-ink md:border md:border-line md:px-2.5 md:py-1.5 md:text-sm md:hover:border-ink"
     >
       <FiSearch aria-hidden />
-      <span className="hidden sm:inline">Search</span>
+      <span className="hidden md:inline">Search</span>
       {mac !== null && (
-        <kbd className="hidden rounded border border-line px-1.5 font-mono text-xs sm:inline">
+        <kbd className="hidden rounded border border-line px-1.5 font-mono text-xs md:inline">
           {mac ? "⌘K" : "Ctrl K"}
         </kbd>
       )}
@@ -100,18 +100,17 @@ export function CommandMenuButton() {
 
 interface Props {
   projects: MenuProject[];
-  techs: TechCount[];
 }
 
 // A keyboard-first way around the site: jump to a section, open a project,
 // filter by technology, copy the email address or switch the theme.
-export default function CommandMenu({ projects, techs }: Props) {
+export default function CommandMenu({ projects }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [notice, setNotice] = useState("");
-  const { selected, select } = useTechFilter();
+  const { selected, select, usage } = useTechFilter();
   const theme = useSyncExternalStore<Theme | null>(
     subscribeToTheme,
     getTheme,
@@ -125,6 +124,7 @@ export default function CommandMenu({ projects, techs }: Props) {
       ...[
         ["home", "Top"],
         ["about", "About"],
+        ["experience", "Experience"],
         ["projects", "Projects"],
         ["contact", "Contact"],
       ].map(([id, label]) => ({
@@ -138,18 +138,18 @@ export default function CommandMenu({ projects, techs }: Props) {
         ? [
             {
               id: "filter-clear",
-              group: "Filter projects",
-              label: "Show all projects",
+              group: "Filter by skill",
+              label: `Clear the ${selected.label} filter`,
               icon: <FiX />,
-              run: () => select(null, { scroll: true }),
+              run: () => select(null),
             },
           ]
         : []),
-      ...techs.map((tech) => ({
+      ...usage.map((tech) => ({
         id: `filter-${tech.key.replace(/[^a-z0-9]+/g, "-")}`,
-        group: "Filter projects",
+        group: "Filter by skill",
         label: tech.label,
-        hint: `${tech.count} project${tech.count === 1 ? "" : "s"}`,
+        hint: describeUsage(tech),
         icon: <FiFilter />,
         run: () => select(tech.key, { scroll: true }),
       })),
@@ -200,7 +200,7 @@ export default function CommandMenu({ projects, techs }: Props) {
         run: () => setTheme(getTheme() === "light" ? "dark" : "light"),
       },
     ];
-  }, [projects, techs, selected, select, theme]);
+  }, [projects, usage, selected, select, theme]);
 
   const results = useMemo(
     () => commands.filter((command) => matches(command, query.trim())),

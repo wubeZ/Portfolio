@@ -1,13 +1,12 @@
 "use client";
 
 import { CSSProperties } from "react";
+import { describeUsage } from "@/lib/tech";
 import { useTechFilter } from "./TechFilter";
 
 export interface StackItem {
   key: string;
   label: string;
-  // Number of projects that use this technology.
-  count: number;
 }
 
 export interface StackLayer {
@@ -17,23 +16,34 @@ export interface StackLayer {
 
 interface Props {
   layers: StackLayer[];
-  languages: StackItem[];
+  // Groups that aren't a layer, such as languages and tools, listed below the stack.
+  extras: StackLayer[];
 }
 
 function TechChip({ item }: { item: StackItem }) {
-  const { selected, select } = useTechFilter();
+  const { selected, select, getUsage } = useTechFilter();
+  const usage = getUsage(item.key);
   const base =
     "rounded-md px-2.5 py-1 font-mono text-[0.8125rem] leading-5 transition-colors";
 
-  if (item.count === 0) {
-    return <span className={`${base} text-muted`}>{item.label}</span>;
+  // A skill no role or project lists yet. It looks like the others but has
+  // nothing to filter, so it isn't a button.
+  if (!usage) {
+    return (
+      <span
+        className={`${base} inline-block border border-line bg-canvas text-ink`}
+      >
+        {item.label}
+      </span>
+    );
   }
-  const active = selected === item.key;
+  const active = selected?.key === item.key;
   return (
     <button
       type="button"
-      onClick={() => select(item.key, { scroll: true })}
-      aria-label={`${item.label}, show ${item.count} project${item.count === 1 ? "" : "s"}`}
+      aria-pressed={active}
+      onClick={() => select(active ? null : item.key, { scroll: !active })}
+      aria-label={`${item.label}, used in ${describeUsage(usage)}`}
       className={`${base} border ${
         active
           ? "border-accent bg-accent text-canvas"
@@ -46,8 +56,8 @@ function TechChip({ item }: { item: StackItem }) {
 }
 
 // The hero's picture of "full-stack": the layers worked in, top to bottom,
-// drawn as stepped slabs. Technologies used in projects filter the project list.
-export default function StackDiagram({ layers, languages }: Props) {
+// drawn as stepped slabs. A technology used in a role or project filters both lists.
+export default function StackDiagram({ layers, extras }: Props) {
   return (
     <figure aria-labelledby="stack-caption" className="w-full">
       <ol className="space-y-5">
@@ -74,20 +84,26 @@ export default function StackDiagram({ layers, languages }: Props) {
         ))}
       </ol>
 
-      <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <p className="text-sm font-semibold">Languages</p>
-        <ul className="flex flex-wrap gap-1.5">
-          {languages.map((item) => (
-            <li key={item.key}>
-              <TechChip item={item} />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <dl className="mt-8 grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-3">
+        {extras.map((group) => (
+          <div key={group.name} className="contents">
+            <dt className="text-sm font-semibold">{group.name}</dt>
+            <dd>
+              <ul className="flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <li key={item.key}>
+                    <TechChip item={item} />
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
 
       <figcaption id="stack-caption" className="mt-5 text-sm text-muted">
-        The layers I build, top to bottom. Select a technology to see the
-        projects that use it.
+        The layers I build, top to bottom. Select a technology to see where
+        I&apos;ve used it.
       </figcaption>
     </figure>
   );

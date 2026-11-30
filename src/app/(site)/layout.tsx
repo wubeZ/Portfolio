@@ -1,21 +1,10 @@
 import "../globals.css";
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { themeInitScript } from "./theme/theme";
-
-const sans = Schibsted_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-schibsted",
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-});
+import { mono, sans } from "../fonts";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wubshetzeleke.vercel.app"),
