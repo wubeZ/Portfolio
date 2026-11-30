@@ -1,5 +1,7 @@
 import Section from "../components/Section";
 import TechList from "../components/TechList";
+import ExperienceStatus from "../tech/ExperienceStatus";
+import RoleItem from "../tech/RoleItem";
 import {
   experience,
   Experience,
@@ -36,12 +38,14 @@ export default function ExperienceSection() {
       title="Experience"
       intro="Where I've worked since 2022, as an employee and as a freelancer."
     >
+      <ExperienceStatus total={experience.length} />
       <ol className="max-w-3xl">
         {experience.map((job) => {
           const current = !job.endDate;
           return (
-            <li
+            <RoleItem
               key={`${job.company}-${job.startDate}`}
+              techUsed={job.techUsed}
               className="grid sm:grid-cols-[9.5rem_1fr] sm:gap-8"
             >
               <div className="hidden pt-0.5 text-right sm:block">
@@ -63,6 +67,11 @@ export default function ExperienceSection() {
 
                 <h3 className="text-lg font-semibold leading-snug">
                   {job.role}
+                  {job.badge && (
+                    <span className="ml-2.5 inline-block translate-y-[-2px] rounded-full border border-accent/40 px-2 py-px align-middle font-mono text-[0.6875rem] font-medium text-accent">
+                      {job.badge}
+                    </span>
+                  )}
                 </h3>
                 <p className="mt-1 text-[0.9375rem] text-muted">
                   <span className="font-medium text-ink">{job.company}</span>
@@ -88,7 +97,7 @@ export default function ExperienceSection() {
 
                 <TechList items={job.techUsed} className="mt-4" />
               </div>
-            </li>
+            </RoleItem>
           );
         })}
       </ol>

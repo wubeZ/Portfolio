@@ -3,15 +3,23 @@
 import {
   createContext,
   ReactNode,
+  useCallback,
   useContext,
+  useMemo,
   useSyncExternalStore,
 } from "react";
+import { TechUsage } from "@/lib/tech";
 
 const PARAM = "tech";
 const CHANGE_EVENT = "techfilterchange";
 
 interface TechFilterValue {
-  selected: string | null;
+  // The selected technology, or null. An unknown ?tech= value counts as none.
+  selected: TechUsage | null;
+  // Every technology used in a role or project, most used first.
+  usage: TechUsage[];
+  getUsage: (key: string) => TechUsage | undefined;
+  // With scroll, the page moves to the first section that uses the technology.
   select: (key: string | null, options?: { scroll?: boolean }) => void;
 }
 
@@ -35,25 +43,55 @@ function subscribe(onChange: () => void) {
   };
 }
 
-// Sets or clears the selected technology.
-function selectTech(key: string | null, options?: { scroll?: boolean }) {
+function writeSelected(key: string | null) {
   const url = new URL(window.location.href);
   if (key) url.searchParams.set(PARAM, key);
   else url.searchParams.delete(PARAM);
   window.history.replaceState(window.history.state, "", url);
   window.dispatchEvent(new Event(CHANGE_EVENT));
-  if (options?.scroll) {
-    document.getElementById("projects")?.scrollIntoView();
-  }
 }
 
-// Shares the selected technology between the hero stack and the project list.
-export function TechFilterProvider({ children }: { children: ReactNode }) {
+// Shares the selected technology between the hero, the experience timeline,
+// the project list, the summary bar and the command menu.
+export function TechFilterProvider({
+  usage,
+  children,
+}: {
+  usage: TechUsage[];
+  children: ReactNode;
+}) {
   // The page is prerendered without a selection, so the server snapshot is null.
-  const selected = useSyncExternalStore(subscribe, readSelected, () => null);
+  const selectedKey = useSyncExternalStore(subscribe, readSelected, () => null);
+
+  const byKey = useMemo(
+    () => new Map(usage.map((tech) => [tech.key, tech])),
+    [usage],
+  );
+  const getUsage = useCallback((key: string) => byKey.get(key), [byKey]);
+
+  const select = useCallback<TechFilterValue["select"]>(
+    (key, options) => {
+      writeSelected(key);
+      if (!options?.scroll) return;
+      const tech = key ? byKey.get(key) : undefined;
+      const section = tech && tech.roles > 0 ? "experience" : "projects";
+      document.getElementById(section)?.scrollIntoView();
+    },
+    [byKey],
+  );
+
+  const value = useMemo(
+    () => ({
+      selected: selectedKey ? (byKey.get(selectedKey) ?? null) : null,
+      usage,
+      getUsage,
+      select,
+    }),
+    [selectedKey, byKey, usage, getUsage, select],
+  );
 
   return (
-    <TechFilterContext.Provider value={{ selected, select: selectTech }}>
+    <TechFilterContext.Provider value={value}>
       {children}
     </TechFilterContext.Provider>
   );

@@ -10,6 +10,8 @@ export interface Experience {
   // "YYYY-MM". A missing end date means the role is current.
   startDate: string;
   endDate?: string;
+  // A short label next to the role, such as a platform rating.
+  badge?: string;
   summary?: string;
   highlights: string[];
   techUsed: string[];
@@ -22,9 +24,10 @@ export const experience: Experience[] = [
     employmentType: "Freelance",
     location: "Remote",
     startDate: "2024-02",
+    badge: "Top Rated Plus",
     highlights: [
       "Build web applications and APIs for clients around the world, with Next.js, SvelteKit or FastAPI depending on the project.",
-      "Hold a 100% Job Success Score and Top Rated Plus status across all engagements.",
+      "Hold a 100% Job Success Score across all engagements.",
     ],
     techUsed: ["Next.js", "SvelteKit", "FastAPI"],
   },

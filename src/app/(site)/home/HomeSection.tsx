@@ -1,23 +1,16 @@
 import Link from "next/link";
 import { email, github, linkedin, RESUME_URL, twitter } from "@/lib/socials";
-import { countProjectsByTech, techKey, techLabel } from "@/lib/tech";
-import { getProgLanguages, getProjects } from "@/sanity/sanity.query";
+import { techKey, techLabel } from "@/lib/tech";
+import { getProgLanguages } from "@/sanity/sanity.query";
 import SocialLinks from "../components/SocialLinks";
 import StackDiagram, { StackItem } from "../tech/StackDiagram";
 
 const HomeSection = async () => {
-  const [skills, projects] = await Promise.all([
-    getProgLanguages(),
-    getProjects(),
-  ]);
-  const counts = new Map(
-    countProjectsByTech(projects).map((tech) => [tech.key, tech.count]),
-  );
+  const skills = await getProgLanguages();
   const toItems = (names: string[]): StackItem[] =>
     names.map((name) => ({
       key: techKey(name),
       label: techLabel(name),
-      count: counts.get(techKey(name)) ?? 0,
     }));
 
   const layers = [
