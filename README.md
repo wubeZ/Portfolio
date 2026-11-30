@@ -31,6 +31,9 @@ Without them, the form returns an error and the rest of the site still works.
 
 ## Editing content
 
+Work history for the Experience section is in `src/lib/experience.ts`, not Sanity. Edit that file and redeploy. Dates use `YYYY-MM`, and a role with no `endDate` shows as current.
+
+
 Go to `/studio` and sign in with the Sanity account that owns project `vuhehstv`. There are two document types:
 
 - `projects`: title, description, links, tech list, background image, and a `featured` flag. Featured projects show as large cards and the rest show under "Other Noteworthy Projects".
@@ -42,14 +45,15 @@ The site caches Sanity responses for 72 hours, so edits can take up to 72 hours 
 
 ```
 src/app/(site)/               Public site, with its own root layout
-src/app/(site)/page.tsx       Page that stacks the four sections
-src/app/(site)/home/          Home, About, Projects and Contact sections
+src/app/(site)/page.tsx       Page that stacks the sections
+src/app/(site)/home/          Home, About, Experience, Projects and Contact sections
 src/app/(site)/components/    Navbar, Footer and project cards
 src/app/(studio)/studio/      Embedded Sanity Studio, with its own root layout
 src/app/api/emailSubmit/      POST endpoint for the contact form
 src/sanity/                   Sanity client and GROQ queries
 src/schemas/                  Sanity document schemas
-src/lib/                      Shared types, social links and tech name helpers
+src/lib/                      Shared types, social links, tech name helpers, and work
+                              history (experience.ts)
 assets/fonts/                 Font files for the generated share image, with their licenses
 ```
 

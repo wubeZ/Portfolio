@@ -1,5 +1,6 @@
 import HomeSection from "./home/HomeSection";
 import AboutSection from "./home/AboutSection";
+import ExperienceSection from "./home/ExperienceSection";
 import ProjectSection from "./home/ProjectSection";
 import ContactSection from "./home/ContactSection";
 import CommandMenu, { MenuProject } from "./components/CommandMenu";
@@ -25,6 +26,7 @@ export default async function Home() {
     <TechFilterProvider>
       <HomeSection />
       <AboutSection />
+      <ExperienceSection />
       <ProjectSection />
       <ContactSection />
       <CommandMenu

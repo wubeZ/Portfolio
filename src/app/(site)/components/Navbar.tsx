@@ -13,6 +13,7 @@ import ThemeToggle from "../theme/ThemeToggle";
 
 const menuItems = [
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];
@@ -53,7 +54,7 @@ const Navbar = () => {
 
           <div className="flex items-center gap-1 sm:gap-3">
             <nav aria-label="Main" className="order-last sm:order-none sm:mr-5">
-              <ul className="hidden items-center gap-10 text-[0.9375rem] text-muted sm:flex">
+              <ul className="hidden items-center gap-7 text-[0.9375rem] md:gap-10 text-muted sm:flex">
                 {menuItems.map(({ id, label }) => {
                   const current = activeSection === id;
                   return (
