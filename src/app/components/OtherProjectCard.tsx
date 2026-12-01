@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Project } from "@/lib/types";
-import Highlights from "./Highlights";
 import ProjectLinks from "./ProjectLinks";
 import TechList from "./TechList";
 
+// A smaller project as one compact row: title and summary, short notes, tech
+// and links. No card or screenshot, so the featured projects lead.
 const OtherProjectCard = ({
   title,
   description,
@@ -17,34 +18,35 @@ const OtherProjectCard = ({
   const href = siteLink || githubLink;
 
   return (
-    <article className="relative flex w-full flex-col rounded-lg border border-line bg-surface p-6 transition-colors hover:border-muted/60">
-      <h3 className="text-lg font-semibold">
-        {href ? (
-          // The ::after overlay makes the whole card clickable without nesting links.
-          <Link
-            href={href}
-            target="_blank"
-            className="after:absolute after:inset-0"
-          >
-            {title}
-          </Link>
-        ) : (
-          title
-        )}
-      </h3>
-      <p className="mt-3 leading-relaxed">{description}</p>
-      <Highlights items={highlights} className="mt-3 text-[0.9375rem]" />
-      <div className="mt-auto pt-6">
-        <TechList items={techUsed} />
-        <ProjectLinks
-          title={title}
-          githubLink={githubLink}
-          siteLink={siteLink}
-          articleLink={articleLink}
-          siteLabel={siteLabel}
-          className="relative z-10 mt-5 w-fit"
-        />
+    <article className="grid gap-x-10 gap-y-4 py-6 sm:grid-cols-[1fr_auto]">
+      <div className="max-w-[62ch]">
+        <h3 className="font-semibold">
+          {href ? (
+            <Link
+              href={href}
+              target="_blank"
+              className="transition-colors hover:text-accent"
+            >
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
+        </h3>
+        <p className="mt-1 leading-relaxed">{description}</p>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
+          {highlights.join(" ")}
+        </p>
+        <TechList items={techUsed} className="mt-3" />
       </div>
+      <ProjectLinks
+        title={title}
+        githubLink={githubLink}
+        siteLink={siteLink}
+        articleLink={articleLink}
+        siteLabel={siteLabel}
+        className="sm:self-start sm:pt-0.5"
+      />
     </article>
   );
 };

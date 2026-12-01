@@ -62,7 +62,7 @@ const ProjectCard = ({
       )}
 
       <div>
-        <h3 className="text-2xl font-semibold tracking-[-0.01em] sm:text-[1.75rem]">
+        <h3 className="text-[1.375rem] font-semibold tracking-[-0.01em]">
           {href ? (
             <Link
               href={href}
@@ -75,9 +75,7 @@ const ProjectCard = ({
             title
           )}
         </h3>
-        <p className="mt-4 max-w-[48ch] text-lg leading-relaxed">
-          {description}
-        </p>
+        <p className="mt-3 max-w-[48ch] leading-relaxed">{description}</p>
         <Highlights items={highlights} className="mt-4 max-w-[48ch]" />
         <TechList items={techUsed} className="mt-5" />
         <ProjectLinks

@@ -12,11 +12,11 @@ const TestimonialsSection = () => {
       title="What clients say"
       intro="From 5-star reviews on Upwork, where I'm Top Rated Plus."
     >
-      <ul className="grid gap-10 md:grid-cols-2 md:gap-12">
+      <ul className="grid gap-10 md:grid-cols-2 md:gap-14">
         {testimonials.map((testimonial) => (
           <li key={testimonial.job}>
             <figure>
-              <blockquote className="text-xl leading-relaxed tracking-[-0.01em] sm:text-2xl sm:leading-snug">
+              <blockquote className="text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
                 &quot;{testimonial.quote}&quot;
               </blockquote>
               <figcaption className="mt-5 text-sm text-muted">
@@ -30,7 +30,7 @@ const TestimonialsSection = () => {
         href={upwork.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-12 inline-flex items-center gap-2 font-semibold text-accent underline-offset-4 hover:underline"
+        className="mt-10 inline-flex items-center gap-2 font-semibold text-accent underline-offset-4 hover:underline"
       >
         <SiUpwork aria-hidden />
         All reviews on Upwork
