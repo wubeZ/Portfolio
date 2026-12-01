@@ -4,6 +4,43 @@ import { Project } from "./types";
 // what it is, what I built, the tech and the links.
 export const projects: Project[] = [
   {
+    // Client names stay private, so this entry has no links.
+    title: "Fintech investment platforms",
+    description:
+      "Three investment and lending platforms for finance and real estate companies, built over a 16-month, 2,500+ hour engagement through White Label Solution.",
+    highlights: [
+      "Worked full-stack in SvelteKit and TypeScript: the investor-facing UI, the investment flows and the server code on PostgreSQL (Neon), with Prisma for migrations and Kysely for queries.",
+      "Streamed live video on the real estate platforms with FFmpeg on a VPS, and deployed with Docker.",
+      "Wrote Playwright end-to-end tests and Vitest unit tests, and kept Lighthouse performance scores above 94.",
+    ],
+    parts: [
+      {
+        name: "Lending platform",
+        description:
+          "Asset-backed funding for game and app studios, with direct investor communication.",
+      },
+      {
+        name: "Real estate investment platform",
+        description:
+          "Investors fund a developer's own construction and rental projects.",
+      },
+      {
+        name: "Loan claims marketplace",
+        description:
+          "Investors buy claim rights on real estate development loans, with payout or compound interest.",
+      },
+    ],
+    techUsed: [
+      "SvelteKit",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Docker",
+      "Playwright",
+      "Vitest",
+    ],
+  },
+  {
     title: "QuickSync",
     description:
       "Multichannel inventory sync for online sellers. Sell an item on one shop and its stock updates on the others.",

@@ -60,8 +60,10 @@ export const experience: Experience[] = [
       "PostgreSQL",
       "FastAPI",
       "Django",
-      "Sanity",
+      "Docker",
       "Playwright",
+      "Vitest",
+      "Sanity",
     ],
   },
   {
