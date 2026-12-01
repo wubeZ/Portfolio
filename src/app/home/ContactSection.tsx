@@ -17,13 +17,13 @@ const ContactSection = () => {
           href={BOOKING_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-md bg-accent px-5 py-3 font-semibold text-canvas transition-colors hover:bg-ink"
+          className="rounded-md bg-ink px-5 py-3 font-semibold text-canvas transition-colors hover:bg-ink/85"
         >
           Book a call
         </a>
         <a
           href={email.link}
-          className="text-lg font-semibold text-accent underline-offset-4 hover:underline"
+          className="text-lg font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
         >
           {EMAIL_ADDRESS}
         </a>

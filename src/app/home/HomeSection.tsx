@@ -64,7 +64,7 @@ const HomeSection = () => {
             <Link
               href={BOOKING_URL}
               target="_blank"
-              className="rounded-md bg-accent px-5 py-3 font-semibold text-canvas transition-colors hover:bg-ink"
+              className="rounded-md bg-ink px-5 py-3 font-semibold text-canvas transition-colors hover:bg-ink/85"
             >
               Book a call
             </Link>

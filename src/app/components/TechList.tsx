@@ -31,7 +31,7 @@ export default function TechList({ items, className = "" }: Props) {
               aria-pressed={pressed}
               title={usage ? `Used in ${describeUsage(usage)}` : undefined}
               onClick={() => select(pressed ? null : key)}
-              className={`relative z-10 min-w-6 py-1 underline decoration-line decoration-dotted underline-offset-4 transition-colors hover:text-ink hover:decoration-current ${
+              className={`relative z-10 min-w-6 py-1 underline-offset-4 transition-colors hover:text-ink hover:underline ${
                 pressed ? "font-medium text-accent hover:text-accent" : ""
               }`}
             >

@@ -30,9 +30,7 @@ function TechChip({ item }: { item: StackItem }) {
   // nothing to filter, so it isn't a button.
   if (!usage) {
     return (
-      <span
-        className={`${base} inline-block border border-line bg-canvas text-ink`}
-      >
+      <span className={`${base} inline-block border border-line text-ink`}>
         {item.label}
       </span>
     );
@@ -46,8 +44,8 @@ function TechChip({ item }: { item: StackItem }) {
       aria-label={`${item.label}, used in ${describeUsage(usage)}`}
       className={`${base} border ${
         active
-          ? "border-accent bg-accent text-canvas"
-          : "border-line bg-canvas text-ink hover:border-accent hover:text-accent"
+          ? "border-accent text-accent"
+          : "border-line text-ink hover:border-ink"
       }`}
     >
       {item.label}
@@ -74,7 +72,7 @@ export default function StackDiagram({ layers }: Props) {
                 animationDelay: `${150 + index * 140}ms`,
               } as CSSProperties
             }
-            className="relative ml-[calc(var(--step)*1.5rem)] rounded-xl border border-line bg-surface p-4 shadow-[0_6px_0_0_var(--line)] motion-safe:animate-slab-in sm:ml-[calc(var(--step)*2.25rem)] sm:p-5"
+            className="relative ml-[calc(var(--step)*1.5rem)] rounded-xl border border-line bg-surface p-4 motion-safe:animate-slab-in sm:ml-[calc(var(--step)*2.25rem)] sm:p-5"
           >
             <p className="flex flex-wrap items-baseline justify-between gap-x-3">
               <span className="text-sm font-semibold">{layer.name}</span>

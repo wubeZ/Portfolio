@@ -13,12 +13,12 @@ export const contentType = "image/png";
 
 // The dark palette from globals.css. The image renders outside the page, so it can't read the CSS variables.
 const colors = {
-  canvas: "#06102a",
-  surface: "#0e2140",
-  line: "#1d3558",
-  ink: "#eaf1fa",
-  muted: "#93a3bc",
-  accent: "#2cd4ea",
+  canvas: "#0c0c0d",
+  surface: "#141416",
+  line: "#26262a",
+  ink: "#ededed",
+  muted: "#9a9aa1",
+  accent: "#4ade80",
 };
 
 const fontDir = join(process.cwd(), "assets/fonts");
@@ -135,7 +135,6 @@ export default async function Image() {
               borderRadius: 16,
               border: `2px solid ${colors.line}`,
               background: colors.surface,
-              boxShadow: `0 8px 0 0 ${colors.line}`,
             }}
           >
             <div style={{ fontSize: 22, fontWeight: 700 }}>{layer.name}</div>
