@@ -8,7 +8,12 @@ interface Props {
   className?: string;
 }
 
-export default function ProjectLinks({ title, githubLink, siteLink, className = "" }: Props) {
+export default function ProjectLinks({
+  title,
+  githubLink,
+  siteLink,
+  className = "",
+}: Props) {
   if (!githubLink && !siteLink) return null;
   return (
     <div className={`flex gap-5 text-sm font-medium ${className}`}>
