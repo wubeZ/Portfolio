@@ -5,6 +5,7 @@ import {
   ReactNode,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useSyncExternalStore,
 } from "react";
@@ -62,6 +63,19 @@ export function TechFilterProvider({
 }) {
   // The page is prerendered without a selection, so the server snapshot is null.
   const selectedKey = useSyncExternalStore(subscribe, readSelected, () => null);
+
+  // Esc clears the filter, except while a dialog (the command menu) is open,
+  // since Esc closes that first.
+  useEffect(() => {
+    if (!selectedKey) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !document.querySelector("dialog[open]")) {
+        writeSelected(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedKey]);
 
   const byKey = useMemo(
     () => new Map(usage.map((tech) => [tech.key, tech])),
