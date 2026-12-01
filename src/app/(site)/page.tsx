@@ -2,6 +2,7 @@ import HomeSection from "./home/HomeSection";
 import AboutSection from "./home/AboutSection";
 import ExperienceSection from "./home/ExperienceSection";
 import ProjectSection from "./home/ProjectSection";
+import TestimonialsSection from "./home/TestimonialsSection";
 import ContactSection from "./home/ContactSection";
 import CommandMenu, { MenuProject } from "./components/CommandMenu";
 import FilterSummary from "./tech/FilterSummary";
@@ -23,7 +24,8 @@ function toMenuProject(project: Project): MenuProject[] {
   return [];
 }
 
-// Work first, since that's what clients look for, then the track record.
+// Work first, since that's what clients look for, then what clients say about
+// it, then the track record.
 export default async function Home() {
   const projects = await getShowcaseProjects();
 
@@ -31,6 +33,7 @@ export default async function Home() {
     <TechFilterProvider usage={countTechUsage(experience, projects)}>
       <HomeSection />
       <ProjectSection projects={projects} />
+      <TestimonialsSection />
       <ExperienceSection />
       <AboutSection />
       <ContactSection />

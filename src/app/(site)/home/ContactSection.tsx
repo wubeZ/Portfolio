@@ -9,7 +9,8 @@ const ContactSection = () => {
     <Section id="contact" title="Contact">
       <p className="max-w-[44ch] text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">
         Building something with SvelteKit, FastAPI or Django? Book a short call,
-        or email me the brief. I usually reply within a few hours.
+        or email me the brief. I&apos;m in Addis Ababa (UTC+3) and usually reply
+        within a few hours.
       </p>
       <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-6">
         <a

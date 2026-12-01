@@ -15,12 +15,6 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "The work was completed on time and met the agreed requirements. Communication was straightforward throughout the multiple projects Wubshet worked on.",
-    job: "Long-term full-stack engagement",
-    date: "2025 - 2026",
-  },
-  {
-    quote:
       "Quickly understood the project and delivered high-quality results ahead of time.",
     job: "Python engineering project",
     date: "Oct 2024",

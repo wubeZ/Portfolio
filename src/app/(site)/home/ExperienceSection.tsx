@@ -2,7 +2,6 @@ import Section from "../components/Section";
 import Highlights from "../components/Highlights";
 import TechList from "../components/TechList";
 import ExperienceStatus from "../tech/ExperienceStatus";
-import { testimonials } from "@/lib/testimonials";
 import RoleItem from "../tech/RoleItem";
 import {
   experience,
@@ -129,29 +128,6 @@ export default function ExperienceSection() {
           );
         })}
       </ol>
-
-      <div className="mt-20">
-        <h3 className="text-xl font-semibold">What clients say</h3>
-        <p className="mt-2 text-sm text-muted">
-          From 5-star reviews on Upwork.
-        </p>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {testimonials.map((testimonial) => (
-            <li key={testimonial.job}>
-              <figure className="flex h-full flex-col rounded-lg border border-line bg-surface p-6">
-                <blockquote className="flex-1 leading-relaxed">
-                  &quot;{testimonial.quote}&quot;
-                </blockquote>
-                <figcaption className="mt-5 font-mono text-[0.8125rem] leading-5 text-muted">
-                  {testimonial.job}
-                  <br />
-                  {testimonial.date}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      </div>
     </Section>
   );
 }

@@ -35,11 +35,7 @@ export const experience: Experience[] = [
     location: "Remote",
     startDate: "2024-02",
     badge: "Top Rated Plus",
-    summary:
-      "SvelteKit, FastAPI and Django products for founders and growing businesses.",
-    highlights: [
-      "100% Job Success Score over 10 jobs and more than 2,600 hours.",
-    ],
+    highlights: [],
     engagements: [
       {
         client: "White Label Solution, Riga, Latvia",

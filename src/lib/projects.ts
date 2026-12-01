@@ -59,8 +59,8 @@ const CURATED: Record<string, Curation> = {
 
 // Display order. Titles are the Sanity titles, or the code project titles.
 const ORDER = [
-  "Lab Connect",
   "Food Truck Finder",
+  "Lab Connect",
   "A2SV Community Portal",
   "Create Express Typescript Starter",
   "Hack-A-Code",
