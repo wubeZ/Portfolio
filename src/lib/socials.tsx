@@ -1,7 +1,8 @@
 import { FaGithub, FaLinkedin, FaTelegram } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import { Social } from "./types";
+
+export const BOOKING_URL = "https://calendly.com/wube_z/discovery-call";
 
 export const RESUME_URL =
   "https://drive.google.com/file/d/18cS7JgXS9-RLsurExSxZty2R3SkxKDne/view?usp=sharing";
@@ -22,12 +23,6 @@ export const github: Social = {
   title: "GitHub",
   link: "https://www.github.com/wubeZ",
   icon: <FaGithub />,
-};
-
-export const twitter: Social = {
-  title: "X (Twitter)",
-  link: "https://www.twitter.com/wube_Z",
-  icon: <FaXTwitter />,
 };
 
 export const telegram: Social = {

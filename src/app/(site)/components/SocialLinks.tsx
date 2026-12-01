@@ -1,14 +1,9 @@
 import Link from "next/link";
 import { Social } from "@/lib/types";
 
-interface Props {
-  socials: Social[];
-  size?: "md" | "sm";
-}
-
-export default function SocialLinks({ socials, size = "md" }: Props) {
+export default function SocialLinks({ socials }: { socials: Social[] }) {
   return (
-    <ul className={`flex ${size === "md" ? "gap-5 text-[1.375rem]" : "gap-4 text-lg"}`}>
+    <ul className="flex gap-5 text-[1.375rem]">
       {socials.map(({ title, link, icon }) => (
         <li key={link}>
           <Link

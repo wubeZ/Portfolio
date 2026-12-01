@@ -31,13 +31,17 @@ Without them, the form returns an error and the rest of the site still works.
 
 ## Editing content
 
-Work history for the Experience section is in `src/lib/experience.ts`, not Sanity. Edit that file and redeploy. Dates use `YYYY-MM`, and a role with no `endDate` shows as current.
+Some content is in code and some is in Sanity.
 
+| What | Where |
+|---|---|
+| Work history (Experience section) | `src/lib/experience.ts`. Dates use `YYYY-MM`. A role with no `endDate` shows as current. |
+| Which projects show, their order, summary and bullets | `src/lib/projects.ts`. A project not listed there stays in Sanity but doesn't show. |
+| Hero stack and share image | `src/lib/stack.ts` |
+| Project links, screenshots and tech lists | Sanity, `projects` documents |
+| Resume, booking and social links | `src/lib/socials.tsx` |
 
-Go to `/studio` and sign in with the Sanity account that owns project `vuhehstv`. There are two document types:
-
-- `projects`: title, description, links, tech list, background image, and a `featured` flag. Featured projects show as large cards and the rest show under "Other Noteworthy Projects".
-- `progLanguages`: the skill lists shown in the hero stack and the share image. Only the first document is used.
+For Sanity, go to `/studio` and sign in with the account that owns project `vuhehstv`. The `progLanguages` document type is still in the Studio but the site no longer reads it.
 
 The site caches Sanity responses for 72 hours, so edits can take up to 72 hours to appear. Redeploy on Vercel to show them sooner.
 
@@ -52,8 +56,8 @@ src/app/(studio)/studio/      Embedded Sanity Studio, with its own root layout
 src/app/api/emailSubmit/      POST endpoint for the contact form
 src/sanity/                   Sanity client and GROQ queries
 src/schemas/                  Sanity document schemas
-src/lib/                      Shared types, social links, tech name helpers, and work
-                              history (experience.ts)
+src/lib/                      Shared types and helpers, plus site content: work history,
+                              curated projects, hero stack and links
 assets/fonts/                 Font files for the generated share image, with their licenses
 ```
 

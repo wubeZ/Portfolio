@@ -1,4 +1,5 @@
 import Section from "../components/Section";
+import Highlights from "../components/Highlights";
 import TechList from "../components/TechList";
 import ExperienceStatus from "../tech/ExperienceStatus";
 import RoleItem from "../tech/RoleItem";
@@ -8,6 +9,8 @@ import {
   formatDuration,
   formatMonth,
 } from "@/lib/experience";
+
+const COMPACT_BEFORE = "2024-01";
 
 function Dates({ job, now }: { job: Experience; now: Date }) {
   return (
@@ -36,12 +39,14 @@ export default function ExperienceSection() {
     <Section
       id="experience"
       title="Experience"
-      intro="Where I've worked since 2022, as an employee and as a freelancer."
+      intro="Where I've worked since 2022, on teams and as a freelancer."
     >
       <ExperienceStatus total={experience.length} />
       <ol className="max-w-3xl">
         {experience.map((job) => {
           const current = !job.endDate;
+          // Roles that ended before 2024 show without bullets, to keep the focus on recent work.
+          const compact = Boolean(job.endDate && job.endDate < COMPACT_BEFORE);
           return (
             <RoleItem
               key={`${job.company}-${job.startDate}`}
@@ -52,7 +57,9 @@ export default function ExperienceSection() {
                 <Dates job={job} now={now} />
               </div>
 
-              <div className="relative border-l border-line pb-12 pl-7 sm:pl-9 [li:last-child_&]:border-transparent [li:last-child_&]:pb-0">
+              <div
+                className={`relative border-l border-line pl-7 sm:pl-9 [li:last-child_&]:border-transparent [li:last-child_&]:pb-0 ${compact ? "pb-9" : "pb-12"}`}
+              >
                 <span
                   aria-hidden
                   className={`absolute -left-[6px] top-[7px] size-[11px] rounded-full border-2 ${
@@ -84,16 +91,9 @@ export default function ExperienceSection() {
                     {job.summary}
                   </p>
                 )}
-                <ul className="mt-3 space-y-1.5 leading-relaxed text-muted">
-                  {job.highlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1 before:rounded-full before:bg-muted"
-                    >
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
+                {!compact && (
+                  <Highlights items={job.highlights} className="mt-3" />
+                )}
 
                 <TechList items={job.techUsed} className="mt-4" />
               </div>

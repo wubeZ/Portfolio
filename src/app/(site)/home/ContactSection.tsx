@@ -1,7 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { email as emailSocial, linkedin, telegram } from "@/lib/socials";
+import {
+  BOOKING_URL,
+  email as emailSocial,
+  linkedin,
+  telegram,
+} from "@/lib/socials";
 import Section from "../components/Section";
 import SocialLinks from "../components/SocialLinks";
 
@@ -46,12 +51,20 @@ const ContactSection = () => {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <div>
           <p className="max-w-[40ch] text-lg leading-relaxed text-muted">
-            Have a project or a role in mind? Send a message and I&apos;ll reply
-            by email.
+            Have a project or a role in mind? Book a short call, or send a
+            message and I&apos;ll reply by email.
           </p>
           <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-block rounded-md bg-accent px-5 py-3 font-semibold text-canvas transition-colors hover:bg-ink"
+          >
+            Book a call
+          </a>
+          <a
             href={emailSocial.link}
-            className="mt-6 inline-block text-lg font-semibold text-accent underline-offset-4 hover:underline"
+            className="mt-6 block w-fit text-lg font-semibold text-accent underline-offset-4 hover:underline"
           >
             wubezeleke@gmail.com
           </a>
@@ -109,7 +122,7 @@ const ContactSection = () => {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="rounded-md bg-accent px-6 py-3 font-semibold text-canvas transition-colors hover:bg-ink disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-md border border-line px-6 py-3 font-semibold transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-60"
             >
               {status === "sending" ? "Sending…" : "Send message"}
             </button>

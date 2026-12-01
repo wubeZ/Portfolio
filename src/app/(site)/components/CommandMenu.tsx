@@ -11,6 +11,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import {
+  FiCalendar,
   FiCopy,
   FiCornerDownLeft,
   FiExternalLink,
@@ -23,7 +24,13 @@ import {
   FiX,
 } from "react-icons/fi";
 import { describeUsage } from "@/lib/tech";
-import { email, github, linkedin, RESUME_URL, twitter } from "@/lib/socials";
+import {
+  BOOKING_URL,
+  email,
+  github,
+  linkedin,
+  RESUME_URL,
+} from "@/lib/socials";
 import { useTechFilter } from "../tech/TechFilter";
 import { getTheme, setTheme, subscribeToTheme, Theme } from "../theme/theme";
 
@@ -123,9 +130,9 @@ export default function CommandMenu({ projects }: Props) {
     return [
       ...[
         ["home", "Top"],
-        ["about", "About"],
+        ["projects", "Selected work"],
         ["experience", "Experience"],
-        ["projects", "Projects"],
+        ["about", "About"],
         ["contact", "Contact"],
       ].map(([id, label]) => ({
         id: `go-${id}`,
@@ -162,6 +169,13 @@ export default function CommandMenu({ projects }: Props) {
         run: () => openInNewTab(project.href),
       })),
       {
+        id: "book-call",
+        group: "Contact",
+        label: "Book a call",
+        icon: <FiCalendar />,
+        run: () => openInNewTab(BOOKING_URL),
+      },
+      {
         id: "copy-email",
         group: "Contact",
         label: "Copy email address",
@@ -175,7 +189,7 @@ export default function CommandMenu({ projects }: Props) {
           );
         },
       },
-      ...[email, linkedin, github, twitter].map((social) => ({
+      ...[email, linkedin, github].map((social) => ({
         id: `social-${social.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
         group: "Contact",
         label: social.title === "Email" ? "Send an email" : social.title,
@@ -210,7 +224,10 @@ export default function CommandMenu({ projects }: Props) {
   const groups = useMemo(() => {
     const byName = new Map<string, Command[]>();
     for (const command of results) {
-      byName.set(command.group, [...(byName.get(command.group) ?? []), command]);
+      byName.set(command.group, [
+        ...(byName.get(command.group) ?? []),
+        command,
+      ]);
     }
     return [...byName];
   }, [results]);

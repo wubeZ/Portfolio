@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description:
       "Full-stack developer based in Ethiopia, building robust web applications.",
   },
-  twitter: { card: "summary_large_image", creator: "@wube_Z" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

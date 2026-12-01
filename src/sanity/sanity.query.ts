@@ -16,19 +16,6 @@ export async function getProjects() {
       techUsed,
     }`,
     {},
-    { next: { revalidate: REVALIDATE_SECONDS } }
-  );
-}
-
-export async function getProgLanguages() {
-  return client.fetch(
-    groq`*[_type == "progLanguages"]{
-            programmingLanguages,
-            frontend,
-            backend,
-            database
-        }[0]`,
-    {},
-    { next: { revalidate: REVALIDATE_SECONDS } }
+    { next: { revalidate: REVALIDATE_SECONDS } },
   );
 }

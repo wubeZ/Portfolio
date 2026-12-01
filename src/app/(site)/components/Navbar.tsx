@@ -1,20 +1,18 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AiOutlineArrowUp, AiOutlineClose } from "react-icons/ai";
 import { BiMenuAltRight } from "react-icons/bi";
-import icon from "../../../../public/wz-icon.png";
 import { useActiveSection } from "../hooks/useActiveSection";
 import { useClickOutside } from "../hooks/useClickOutside";
 import { CommandMenuButton } from "./CommandMenu";
 import ThemeToggle from "../theme/ThemeToggle";
 
 const menuItems = [
-  { id: "about", label: "About" },
+  { id: "projects", label: "Work" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 const sectionIds = menuItems.map((item) => item.id);
@@ -42,14 +40,11 @@ const Navbar = () => {
           ref={wrapperRef}
           className="container-page flex h-16 items-center justify-between"
         >
-          <Link href="#main" aria-label="Wubshet Zeleke, back to top">
-            <Image
-              src={icon}
-              width={36}
-              height={36}
-              alt=""
-              className="rounded"
-            />
+          <Link
+            href="#main"
+            className="text-[1.0625rem] font-semibold tracking-[-0.01em] transition-colors hover:text-accent"
+          >
+            Wubshet Zeleke
           </Link>
 
           <div className="flex items-center gap-1 sm:gap-3">

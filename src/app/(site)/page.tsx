@@ -4,16 +4,18 @@ import ExperienceSection from "./home/ExperienceSection";
 import ProjectSection from "./home/ProjectSection";
 import ContactSection from "./home/ContactSection";
 import CommandMenu, { MenuProject } from "./components/CommandMenu";
+import FilterSummary from "./tech/FilterSummary";
 import { TechFilterProvider } from "./tech/TechFilter";
 import { experience } from "@/lib/experience";
+import { getShowcaseProjects } from "@/lib/projects";
 import { countTechUsage } from "@/lib/tech";
-import FilterSummary from "./tech/FilterSummary";
 import { Project } from "@/lib/types";
-import { getProjects } from "@/sanity/sanity.query";
 
 function toMenuProject(project: Project): MenuProject[] {
   if (project.siteLink) {
-    return [{ title: project.title, href: project.siteLink, kind: "Live site" }];
+    return [
+      { title: project.title, href: project.siteLink, kind: "Live site" },
+    ];
   }
   if (project.githubLink) {
     return [{ title: project.title, href: project.githubLink, kind: "Code" }];
@@ -21,21 +23,18 @@ function toMenuProject(project: Project): MenuProject[] {
   return [];
 }
 
+// Work first, since that's what clients look for, then the track record.
 export default async function Home() {
-  const projects: Project[] = await getProjects();
+  const projects = await getShowcaseProjects();
 
   return (
     <TechFilterProvider usage={countTechUsage(experience, projects)}>
       <HomeSection />
-      <AboutSection />
+      <ProjectSection projects={projects} />
       <ExperienceSection />
-      <ProjectSection />
+      <AboutSection />
       <ContactSection />
-      <CommandMenu
-        projects={projects
-          .flatMap(toMenuProject)
-          .sort((a, b) => a.title.localeCompare(b.title))}
-      />
+      <CommandMenu projects={projects.flatMap(toMenuProject)} />
       <FilterSummary />
     </TechFilterProvider>
   );

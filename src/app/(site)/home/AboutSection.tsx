@@ -5,30 +5,15 @@ const AboutSection = () => {
     <Section id="about" title="About">
       <div className="max-w-[60ch] space-y-6 text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">
         <p>
-          I am a dedicated{" "}
-          <strong className="font-semibold text-ink">
-            Full Stack Developer
-          </strong>{" "}
-          with expertise in using Node.js, Django, and FastAPI for backend
-          development, and React, Next.js, Tailwind CSS, Svelte, and SvelteKit
-          for frontend development. I am committed to client satisfaction,
-          focusing on effective communication and collaboration to translate
-          their vision into functional and visually appealing web applications.
+          I&apos;m a full-stack engineer. I take a product from the interface to
+          the API and the database, usually with SvelteKit or Next.js on the
+          front and FastAPI, Django or Node.js behind it.
         </p>
         <p>
-          I take pride in writing clean, efficient, and maintainable code with
-          attention to detail and a strong eye for design. What sets me apart is
-          my ability to thrive in fast-paced environments, leveraging my
-          problem-solving skills and creativity to overcome challenges. I stay
-          up to date with industry trends, using cutting-edge technologies to
-          create impactful web applications.
-        </p>
-        <p>
-          I am excited about collaborating on new projects, bringing ideas to
-          life, and creating exceptional web applications that make a
-          difference. Let&apos;s discuss how we can work together to achieve
-          your goals and create remarkable solutions. Feel free to reach out and
-          start the conversation.
+          Since 2024 I&apos;ve worked remotely with teams in Latvia, Dubai and
+          elsewhere, and on Upwork, where I&apos;m Top Rated Plus. Before that I
+          led frontend work at A2SV and trained more than 60 students in web
+          development and algorithms.
         </p>
       </div>
     </Section>

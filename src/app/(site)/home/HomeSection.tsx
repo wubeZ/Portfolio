@@ -1,45 +1,36 @@
 import Link from "next/link";
 import { experience, yearsOfExperience } from "@/lib/experience";
-import { email, github, linkedin, RESUME_URL, twitter } from "@/lib/socials";
+import {
+  BOOKING_URL,
+  email,
+  github,
+  linkedin,
+  RESUME_URL,
+} from "@/lib/socials";
+import { STACK_LANGUAGES, STACK_LAYERS } from "@/lib/stack";
 import { techKey, techLabel } from "@/lib/tech";
-import { getProgLanguages, getProjects } from "@/sanity/sanity.query";
 import SocialLinks from "../components/SocialLinks";
 import StackDiagram, { StackItem } from "../tech/StackDiagram";
-
-// The backend skill list in Sanity also holds tooling. These go in their own
-// row so the Server slab lists only server frameworks.
-const TOOL_KEYS = new Set([
-  "postman",
-  "docker",
-  "github actions",
-  "jest",
-  "pytest",
-]);
 
 const toItems = (names: string[]): StackItem[] =>
   names.map((name) => ({ key: techKey(name), label: techLabel(name) }));
 
-const HomeSection = async () => {
-  const [skills, projects] = await Promise.all([
-    getProgLanguages(),
-    getProjects(),
-  ]);
-  const backend = toItems(skills.backend);
+const HomeSection = () => {
   const current = experience.find((job) => !job.endDate);
   // The page is regenerated every few days, so the year count stays current.
   const years = yearsOfExperience(new Date());
 
   const stats = [
     { value: `${years}+`, label: "years of experience" },
-    { value: String(projects.length), label: "projects built" },
     { value: "100%", label: "Job Success on Upwork" },
+    { value: "60+", label: "students trained at A2SV" },
   ];
 
   return (
     <section
       id="home"
       aria-label="Introduction"
-      className="container-page grid items-center gap-16 pb-20 pt-14 sm:pb-28 sm:pt-20 lg:grid-cols-[1fr_minmax(0,32rem)] lg:gap-12"
+      className="container-page grid items-center gap-16 pb-20 pt-14 sm:pb-28 sm:pt-20 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-16"
     >
       <div>
         {current && (
@@ -65,10 +56,11 @@ const HomeSection = async () => {
           <br />
           Zeleke
         </h1>
-        <p className="mt-8 text-xl font-medium sm:text-2xl">
-          Full-stack developer based in Ethiopia
+        <p className="mt-8 max-w-[36ch] text-xl font-medium leading-snug sm:text-2xl sm:leading-snug">
+          Full-stack engineer working remotely with teams in Europe and the
+          Middle East
         </p>
-        <p className="mt-3 max-w-[46ch] text-lg leading-relaxed text-muted">
+        <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">
           I build web apps and APIs with SvelteKit, Next.js, FastAPI and Django.
           Most recently, lending and investment platforms for fintech and real
           estate clients.
@@ -90,10 +82,11 @@ const HomeSection = async () => {
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-6">
           <div className="flex gap-3">
             <Link
-              href="#projects"
+              href={BOOKING_URL}
+              target="_blank"
               className="rounded-md bg-accent px-5 py-3 font-semibold text-canvas transition-colors hover:bg-ink"
             >
-              View projects
+              Book a call
             </Link>
             <Link
               href={RESUME_URL}
@@ -103,29 +96,16 @@ const HomeSection = async () => {
               Resume
             </Link>
           </div>
-          <SocialLinks socials={[email, linkedin, github, twitter]} />
+          <SocialLinks socials={[email, linkedin, github]} />
         </div>
       </div>
 
       <StackDiagram
-        layers={[
-          {
-            name: "Interface",
-            items: toItems([...skills.frontend, "Svelte", "SvelteKit"]),
-          },
-          {
-            name: "Server",
-            items: backend.filter((item) => !TOOL_KEYS.has(item.key)),
-          },
-          { name: "Data", items: toItems(skills.database) },
-        ]}
-        extras={[
-          { name: "Languages", items: toItems(skills.programmingLanguages) },
-          {
-            name: "Tools",
-            items: backend.filter((item) => TOOL_KEYS.has(item.key)),
-          },
-        ]}
+        layers={STACK_LAYERS.map((layer) => ({
+          name: layer.name,
+          items: toItems(layer.items),
+        }))}
+        extras={[{ name: "Languages", items: toItems(STACK_LANGUAGES) }]}
       />
     </section>
   );
