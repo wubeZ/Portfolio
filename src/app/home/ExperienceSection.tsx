@@ -9,12 +9,10 @@ import {
   formatMonth,
 } from "@/lib/experience";
 
-const COMPACT_BEFORE = "2024-01";
-
 // Sits beside the role title rather than inside it, so the heading's text is
 // just the role. py-1.5 gives the link a 24px tap target.
 const BADGE =
-  "inline-block rounded-full border border-accent/40 px-2 py-1.5 font-mono text-xs leading-none font-medium text-accent";
+  "inline-block rounded-full border border-line px-2 py-1.5 font-mono text-xs leading-none font-medium text-ink";
 
 function Dates({ job, now }: { job: Experience; now: Date }) {
   return (
@@ -48,8 +46,6 @@ export default function ExperienceSection() {
       <ol>
         {experience.map((job) => {
           const current = !job.endDate;
-          // Roles that ended before 2024 show without bullets, to keep the focus on recent work.
-          const compact = Boolean(job.endDate && job.endDate < COMPACT_BEFORE);
           return (
             <RoleItem
               key={`${job.company}-${job.startDate}`}
@@ -61,7 +57,7 @@ export default function ExperienceSection() {
               </div>
 
               <div
-                className={`relative border-l border-line pl-7 sm:pl-9 [li:last-child_&]:border-transparent [li:last-child_&]:pb-0 ${compact ? "pb-9" : "pb-12"}`}
+                className={`relative border-l border-line pl-7 sm:pl-9 [li:last-child_&]:border-transparent [li:last-child_&]:pb-0 pb-12`}
               >
                 <span
                   aria-hidden
@@ -85,7 +81,7 @@ export default function ExperienceSection() {
                         href={job.badgeLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`${BADGE} transition-colors hover:border-accent`}
+                        className={`${BADGE} transition-colors hover:border-ink`}
                       >
                         {job.badge}
                       </a>
@@ -104,12 +100,10 @@ export default function ExperienceSection() {
                     {job.summary}
                   </p>
                 )}
-                {!compact && (
-                  <Highlights
-                    items={job.highlights}
-                    className="mt-3 max-w-[65ch]"
-                  />
-                )}
+                <Highlights
+                  items={job.highlights}
+                  className="mt-3 max-w-[65ch]"
+                />
                 {job.engagements && (
                   <ul className="mt-5 space-y-4 border-l border-line pl-4">
                     {job.engagements.map((engagement) => (

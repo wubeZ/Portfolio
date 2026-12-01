@@ -21,6 +21,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: TITLE,
   description: DESCRIPTION,
   // The image comes from opengraph-image.tsx next to this file.

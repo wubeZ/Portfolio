@@ -28,7 +28,7 @@ export default function ProjectLinks({
           href={siteLink}
           target="_blank"
           aria-label={`${title} ${siteLabel}`}
-          className="-my-2 inline-flex items-center gap-1.5 py-2 text-ink transition-colors hover:text-accent"
+          className="-my-2 inline-flex items-center gap-1.5 py-2 text-muted transition-colors hover:text-ink"
         >
           <FiExternalLink aria-hidden />
           {siteLabel}
@@ -39,7 +39,7 @@ export default function ProjectLinks({
           href={githubLink}
           target="_blank"
           aria-label={`${title} source code on GitHub`}
-          className="-my-2 inline-flex items-center gap-1.5 py-2 text-ink transition-colors hover:text-accent"
+          className="-my-2 inline-flex items-center gap-1.5 py-2 text-muted transition-colors hover:text-ink"
         >
           <FiGithub aria-hidden />
           Code
@@ -50,7 +50,7 @@ export default function ProjectLinks({
           href={articleLink}
           target="_blank"
           aria-label={`Article about ${title}`}
-          className="-my-2 inline-flex items-center gap-1.5 py-2 text-ink transition-colors hover:text-accent"
+          className="-my-2 inline-flex items-center gap-1.5 py-2 text-muted transition-colors hover:text-ink"
         >
           <FiBookOpen aria-hidden />
           Article

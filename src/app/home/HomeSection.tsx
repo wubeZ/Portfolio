@@ -22,7 +22,7 @@ const HomeSection = () => {
   const stats = [
     { value: `${years}+`, label: "years of experience" },
     { value: "100%", label: "Job Success on Upwork" },
-    { value: "2,600+", label: "hours delivered on Upwork" },
+    { value: "2,500+", label: "hours with one client" },
   ];
 
   return (

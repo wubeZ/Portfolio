@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AiOutlineClose } from "react-icons/ai";
 import { BiMenuAltRight } from "react-icons/bi";
 import { useActiveSection } from "../hooks/useActiveSection";
@@ -25,6 +25,15 @@ const Navbar = () => {
   const closeMenu = useCallback(() => setOpenMenu(false), []);
   useClickOutside(wrapperRef, closeMenu);
 
+  useEffect(() => {
+    if (!openMenu) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenu();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [openMenu, closeMenu]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md">
       <div
@@ -33,7 +42,7 @@ const Navbar = () => {
       >
         <Link
           href="/#main"
-          className="text-base font-semibold tracking-[-0.01em] transition-colors hover:text-accent"
+          className="text-base font-semibold tracking-[-0.01em] transition-colors hover:text-muted"
         >
           Wubshet Zeleke
         </Link>
@@ -72,6 +81,13 @@ const Navbar = () => {
               {openMenu ? <AiOutlineClose /> : <BiMenuAltRight />}
             </button>
 
+            {openMenu && (
+              <div
+                aria-hidden
+                onClick={closeMenu}
+                className="absolute inset-x-0 top-16 h-dvh bg-canvas/70 backdrop-blur-sm sm:hidden"
+              />
+            )}
             {openMenu && (
               <ul
                 id="mobile-menu"
