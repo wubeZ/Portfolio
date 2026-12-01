@@ -6,7 +6,6 @@ import { AiOutlineArrowUp, AiOutlineClose } from "react-icons/ai";
 import { BiMenuAltRight } from "react-icons/bi";
 import { useActiveSection } from "../hooks/useActiveSection";
 import { useClickOutside } from "../hooks/useClickOutside";
-import { CommandMenuButton } from "./CommandMenu";
 import ThemeToggle from "../theme/ThemeToggle";
 
 const menuItems = [
@@ -105,7 +104,6 @@ const Navbar = () => {
                 </ul>
               )}
             </nav>
-            <CommandMenuButton />
             <ThemeToggle />
           </div>
         </div>

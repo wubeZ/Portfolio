@@ -34,7 +34,6 @@ import {
 import { useTechFilter } from "../tech/TechFilter";
 import { getTheme, setTheme, subscribeToTheme, Theme } from "../theme/theme";
 
-const OPEN_EVENT = "commandmenu:open";
 const EMAIL_ADDRESS = email.link.replace("mailto:", "");
 
 export interface MenuProject {
@@ -70,39 +69,6 @@ function matches(command: Command, query: string) {
     .toLowerCase()
     .split(/\s+/)
     .every((word) => text.includes(word));
-}
-
-function subscribeToPlatform() {
-  return () => {};
-}
-
-function isMac() {
-  return /Mac|iPhone|iPad/.test(navigator.platform);
-}
-
-// The navbar button. It opens the menu through an event, since the menu lives
-// in the page, next to the project data.
-export function CommandMenuButton() {
-  // null on the server, so the shortcut hint only renders once the platform is known.
-  const mac = useSyncExternalStore(subscribeToPlatform, isMac, () => null);
-
-  return (
-    <button
-      type="button"
-      onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
-      aria-label="Search the site"
-      aria-keyshortcuts="Meta+K Control+K"
-      className="flex items-center gap-2 rounded-md p-2 text-xl text-muted transition-colors hover:text-ink md:border md:border-line md:px-2.5 md:py-1.5 md:text-sm md:hover:border-ink"
-    >
-      <FiSearch aria-hidden />
-      <span className="hidden md:inline">Search</span>
-      {mac !== null && (
-        <kbd className="hidden rounded border border-line px-1.5 font-mono text-xs md:inline">
-          {mac ? "⌘K" : "Ctrl K"}
-        </kbd>
-      )}
-    </button>
-  );
 }
 
 interface Props {
@@ -247,10 +213,8 @@ export default function CommandMenu({ projects }: Props) {
         else open();
       }
     };
-    window.addEventListener(OPEN_EVENT, open);
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      window.removeEventListener(OPEN_EVENT, open);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
