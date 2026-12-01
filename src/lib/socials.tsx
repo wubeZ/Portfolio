@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedin, FaTelegram } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { Social } from "./types";
 
@@ -23,10 +23,4 @@ export const github: Social = {
   title: "GitHub",
   link: "https://www.github.com/wubeZ",
   icon: <FaGithub />,
-};
-
-export const telegram: Social = {
-  title: "Telegram",
-  link: "https://t.me/wube_z",
-  icon: <FaTelegram />,
 };
