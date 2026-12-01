@@ -22,30 +22,34 @@ Open http://localhost:3000.
 
 Edit the file, commit, and Vercel deploys the change.
 
-| What                                              | Where                                                                                    |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Projects: order, summary, bullets, links and tech | `src/lib/projects.ts`                                                                    |
-| Work history (Experience section)                 | `src/lib/experience.ts`. Dates use `YYYY-MM`. A role with no `endDate` shows as current. |
-| Client reviews                                    | `src/lib/testimonials.ts`                                                                |
-| Hero stack and share image                        | `src/lib/stack.ts`                                                                       |
-| Resume, booking and social links                  | `src/lib/socials.tsx`                                                                    |
-| The résumé PDF                                    | `public/resume.pdf`. Replace the file to update it.                                      |
+| What                                                                          | Where                                                                                    |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Projects: order, context line, summary, bullets, sub-projects, links and tech | `src/lib/projects.ts`                                                                    |
+| Work history (Experience section)                                             | `src/lib/experience.ts`. Dates use `YYYY-MM`. A role with no `endDate` shows as current. |
+| Client reviews                                                                | `src/lib/testimonials.ts`                                                                |
+| Hero stack and share image                                                    | `src/lib/stack.ts`                                                                       |
+| Resume, booking and social links                                              | `src/lib/socials.tsx`                                                                    |
+| The résumé PDF                                                                | `public/resume.pdf`. Replace the file to update it.                                      |
+| The site address (metadata, sitemap, share image)                             | `src/lib/site.ts`                                                                        |
 
 ## Project layout
 
 ```
-src/app/page.tsx              Page that stacks the sections
-src/app/layout.tsx            Root layout: fonts, metadata, theme script, navbar, footer
-src/app/not-found.tsx         404 page
-src/app/opengraph-image.tsx   Generated link preview image
-src/app/robots.ts, sitemap.ts  robots.txt and sitemap.xml
-src/app/icon.png, apple-icon.png, favicon.ico  Site icons
-src/app/home/                 Hero, Selected work, reviews, Experience, About and Contact
-src/app/components/           Navbar, footer, project cards and the Cmd+K command menu
-src/app/tech/                 Technology filter shared by the hero, roles and projects
-src/app/theme/                Light and dark theme
-src/lib/                      Site content plus shared types and helpers
-assets/fonts/                 Font files for the share image, with their licenses
+src/app/page.tsx             Page that stacks the sections
+src/app/layout.tsx           Root layout: fonts, metadata, theme script, navbar, footer
+src/app/not-found.tsx        404 page
+src/app/opengraph-image.tsx  Generated link preview image
+src/app/robots.ts            robots.txt
+src/app/sitemap.ts           sitemap.xml
+src/app/*.png, favicon.ico   Site icons
+src/app/home/                Hero, Selected work, reviews, Experience, About and Contact
+src/app/components/          Navbar, footer, project rows and the Cmd+K command menu
+src/app/tech/                Technology filter shared by the hero, roles and projects
+src/app/theme/               Light and dark theme
+src/app/hooks/               Active section and click-outside hooks
+src/lib/                     Site content plus shared types and helpers
+public/resume.pdf            The résumé
+assets/fonts/                Font files for the share image, with their licenses
 ```
 
 ## Scripts
