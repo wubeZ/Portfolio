@@ -29,6 +29,7 @@ Edit the file, commit, and Vercel deploys the change.
 | Client reviews                                    | `src/lib/testimonials.ts`                                                                |
 | Hero stack and share image                        | `src/lib/stack.ts`                                                                       |
 | Resume, booking and social links                  | `src/lib/socials.tsx`                                                                    |
+| The résumé PDF                                    | `public/resume.pdf`. Replace the file to update it.                                      |
 
 ## Project layout
 
