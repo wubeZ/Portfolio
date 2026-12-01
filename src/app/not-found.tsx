@@ -20,7 +20,7 @@ export default function NotFound() {
       <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
         <Link
           href="/"
-          className="rounded-md bg-accent px-5 py-3 font-semibold text-canvas transition-colors hover:bg-ink"
+          className="rounded-md bg-ink px-5 py-3 font-semibold text-canvas transition-colors hover:bg-ink/85"
         >
           Go to the home page
         </Link>
@@ -28,13 +28,13 @@ export default function NotFound() {
           href={BOOKING_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-accent underline-offset-4 hover:underline"
+          className="font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
         >
           Book a call
         </a>
         <a
           href={email.link}
-          className="font-semibold text-accent underline-offset-4 hover:underline"
+          className="font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
         >
           Email me
         </a>

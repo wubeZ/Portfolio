@@ -16,7 +16,7 @@ const ProjectSection = ({ projects }: { projects: Project[] }) => {
       <Link
         href="https://github.com/wubeZ"
         target="_blank"
-        className="mt-12 inline-flex items-center gap-2 font-semibold text-accent underline-offset-4 hover:underline"
+        className="mt-12 inline-flex items-center gap-2 font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
       >
         <FiGithub aria-hidden />
         More on GitHub
