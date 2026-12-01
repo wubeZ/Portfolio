@@ -92,8 +92,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Keep section headings clear of the sticky navbar. */
-    scroll-padding-top: 5rem;
+    /* The navbar's height, so a section's top border lands on the navbar's
+       bottom border instead of showing as a second line under it. */
+    scroll-padding-top: 4rem;
   }
 
   *,
@@ -108,6 +109,11 @@
   textarea::placeholder {
     color: var(--muted);
     opacity: 0.6;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--canvas);
   }
 
   :focus-visible {

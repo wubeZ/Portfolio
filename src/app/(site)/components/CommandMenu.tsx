@@ -11,6 +11,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import {
+  FiCalendar,
   FiCopy,
   FiCornerDownLeft,
   FiExternalLink,
@@ -23,11 +24,16 @@ import {
   FiX,
 } from "react-icons/fi";
 import { describeUsage } from "@/lib/tech";
-import { email, github, linkedin, RESUME_URL, twitter } from "@/lib/socials";
+import {
+  BOOKING_URL,
+  email,
+  github,
+  linkedin,
+  RESUME_URL,
+} from "@/lib/socials";
 import { useTechFilter } from "../tech/TechFilter";
 import { getTheme, setTheme, subscribeToTheme, Theme } from "../theme/theme";
 
-const OPEN_EVENT = "commandmenu:open";
 const EMAIL_ADDRESS = email.link.replace("mailto:", "");
 
 export interface MenuProject {
@@ -65,39 +71,6 @@ function matches(command: Command, query: string) {
     .every((word) => text.includes(word));
 }
 
-function subscribeToPlatform() {
-  return () => {};
-}
-
-function isMac() {
-  return /Mac|iPhone|iPad/.test(navigator.platform);
-}
-
-// The navbar button. It opens the menu through an event, since the menu lives
-// in the page, next to the project data.
-export function CommandMenuButton() {
-  // null on the server, so the shortcut hint only renders once the platform is known.
-  const mac = useSyncExternalStore(subscribeToPlatform, isMac, () => null);
-
-  return (
-    <button
-      type="button"
-      onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
-      aria-label="Search the site"
-      aria-keyshortcuts="Meta+K Control+K"
-      className="flex items-center gap-2 rounded-md p-2 text-xl text-muted transition-colors hover:text-ink md:border md:border-line md:px-2.5 md:py-1.5 md:text-sm md:hover:border-ink"
-    >
-      <FiSearch aria-hidden />
-      <span className="hidden md:inline">Search</span>
-      {mac !== null && (
-        <kbd className="hidden rounded border border-line px-1.5 font-mono text-xs md:inline">
-          {mac ? "⌘K" : "Ctrl K"}
-        </kbd>
-      )}
-    </button>
-  );
-}
-
 interface Props {
   projects: MenuProject[];
 }
@@ -123,9 +96,9 @@ export default function CommandMenu({ projects }: Props) {
     return [
       ...[
         ["home", "Top"],
-        ["about", "About"],
+        ["projects", "Selected work"],
         ["experience", "Experience"],
-        ["projects", "Projects"],
+        ["about", "About"],
         ["contact", "Contact"],
       ].map(([id, label]) => ({
         id: `go-${id}`,
@@ -162,6 +135,13 @@ export default function CommandMenu({ projects }: Props) {
         run: () => openInNewTab(project.href),
       })),
       {
+        id: "book-call",
+        group: "Contact",
+        label: "Book a call",
+        icon: <FiCalendar />,
+        run: () => openInNewTab(BOOKING_URL),
+      },
+      {
         id: "copy-email",
         group: "Contact",
         label: "Copy email address",
@@ -175,7 +155,7 @@ export default function CommandMenu({ projects }: Props) {
           );
         },
       },
-      ...[email, linkedin, github, twitter].map((social) => ({
+      ...[email, linkedin, github].map((social) => ({
         id: `social-${social.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
         group: "Contact",
         label: social.title === "Email" ? "Send an email" : social.title,
@@ -210,7 +190,10 @@ export default function CommandMenu({ projects }: Props) {
   const groups = useMemo(() => {
     const byName = new Map<string, Command[]>();
     for (const command of results) {
-      byName.set(command.group, [...(byName.get(command.group) ?? []), command]);
+      byName.set(command.group, [
+        ...(byName.get(command.group) ?? []),
+        command,
+      ]);
     }
     return [...byName];
   }, [results]);
@@ -230,10 +213,8 @@ export default function CommandMenu({ projects }: Props) {
         else open();
       }
     };
-    window.addEventListener(OPEN_EVENT, open);
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      window.removeEventListener(OPEN_EVENT, open);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);

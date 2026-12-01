@@ -20,7 +20,9 @@ export function useActiveSection(ids: string[]): string | null {
           if (entry.isIntersecting) visible.add(entry.target.id);
           else visible.delete(entry.target.id);
         }
-        setActive(sections.find((section) => visible.has(section.id))?.id ?? null);
+        setActive(
+          sections.find((section) => visible.has(section.id))?.id ?? null,
+        );
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );

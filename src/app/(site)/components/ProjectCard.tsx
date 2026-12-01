@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Project } from "@/lib/types";
+import { ShowcaseProject } from "@/lib/projects";
+import Highlights from "./Highlights";
 import ProjectLinks from "./ProjectLinks";
 import TechList from "./TechList";
 
-interface Props extends Project {
+interface Props extends ShowcaseProject {
   index: number;
 }
 
@@ -14,9 +15,12 @@ const ProjectCard = ({
   index,
   title,
   description,
+  highlights,
   techUsed,
   githubLink,
   siteLink,
+  articleLink,
+  siteLabel,
   backgroundImage,
 }: Props) => {
   const href = siteLink || githubLink;
@@ -58,14 +62,17 @@ const ProjectCard = ({
             title
           )}
         </h3>
-        <p className="mt-4 max-w-[48ch] leading-relaxed text-muted">
+        <p className="mt-4 max-w-[48ch] text-lg leading-relaxed">
           {description}
         </p>
+        <Highlights items={highlights} className="mt-4 max-w-[48ch]" />
         <TechList items={techUsed} className="mt-5" />
         <ProjectLinks
           title={title}
           githubLink={githubLink}
           siteLink={siteLink}
+          articleLink={articleLink}
+          siteLabel={siteLabel}
           className="mt-6"
         />
       </div>

@@ -3,23 +3,12 @@ import { FiGithub } from "react-icons/fi";
 
 import Section from "../components/Section";
 import ProjectExplorer from "../tech/ProjectExplorer";
+import { ShowcaseProject } from "@/lib/projects";
 
-import { countProjectsByTech } from "@/lib/tech";
-import { getProjects } from "@/sanity/sanity.query";
-
-const ProjectSection = async () => {
-  const projects = [...(await getProjects())].reverse();
-
+const ProjectSection = ({ projects }: { projects: ShowcaseProject[] }) => {
   return (
-    <Section
-      id="projects"
-      title="Projects"
-      intro="Personal and client projects I've built. Filter them by the technology you care about."
-    >
-      <ProjectExplorer
-        projects={projects}
-        techs={countProjectsByTech(projects)}
-      />
+    <Section id="projects" title="Selected work">
+      <ProjectExplorer projects={projects} />
       <Link
         href="https://github.com/wubeZ"
         target="_blank"

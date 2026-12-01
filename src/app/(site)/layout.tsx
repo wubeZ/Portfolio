@@ -6,32 +6,23 @@ import Footer from "./components/Footer";
 import { themeInitScript } from "./theme/theme";
 import { mono, sans } from "../fonts";
 
+const TITLE = "Wubshet Zeleke - Full-stack engineer";
+const DESCRIPTION =
+  "Full-stack engineer for SaaS founders and growing businesses. SvelteKit, FastAPI and Django. Top Rated Plus on Upwork.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://wubshetzeleke.vercel.app"),
-  title: "Wubshet Zeleke - Software Engineer",
-  description:
-    "Wubshet Zeleke is a full stack developer who specializes in robust web application.",
-  keywords: [
-    "wubshet zeleke",
-    "wube",
-    "Full stack developer",
-    "developer at Ethiopia",
-    "Backend developer",
-    "wubeZ",
-    "Ethiopia developer",
-    "best developer near me",
-    "best fullstack developer in Ethiopia",
-  ],
+  title: TITLE,
+  description: DESCRIPTION,
   // The image comes from opengraph-image.tsx next to this file.
   openGraph: {
     type: "website",
     url: "/",
     siteName: "Wubshet Zeleke",
-    title: "Wubshet Zeleke - Software Engineer",
-    description:
-      "Full-stack developer based in Ethiopia, building robust web applications.",
+    title: TITLE,
+    description: DESCRIPTION,
   },
-  twitter: { card: "summary_large_image", creator: "@wube_Z" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
