@@ -4,11 +4,12 @@ import Highlights from "./Highlights";
 import ProjectLinks from "./ProjectLinks";
 import TechList from "./TechList";
 
-// One project as a text row: the title with its links beside it, what it is,
-// what I built, any sub-projects, and the tech. No screenshots: the write-up
-// is the evidence, and client work under NDA fits the same shape.
+// One project as a two-column row on wider screens, like the Experience
+// timeline: title, context and links on the left; what it is, what I built,
+// any sub-projects and the tech on the right. Stacked on phones.
 export default function ProjectRow({
   title,
+  context,
   description,
   highlights,
   parts,
@@ -21,8 +22,8 @@ export default function ProjectRow({
   const href = siteLink || githubLink;
 
   return (
-    <article className="py-7">
-      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
+    <article className="grid gap-x-10 gap-y-4 py-8 md:grid-cols-[18rem_1fr]">
+      <div>
         <h3 className="text-xl font-semibold leading-snug tracking-[-0.01em]">
           {href ? (
             <Link
@@ -36,16 +37,18 @@ export default function ProjectRow({
             title
           )}
         </h3>
+        <p className="mt-1 text-sm text-muted">{context}</p>
         <ProjectLinks
           title={title}
           githubLink={githubLink}
           siteLink={siteLink}
           siteLabel={siteLabel}
           articleLink={articleLink}
+          className="mt-3 flex-wrap gap-y-1"
         />
       </div>
       <div className="max-w-xl">
-        <p className="mt-2 leading-relaxed">{description}</p>
+        <p className="leading-relaxed">{description}</p>
         <Highlights items={highlights} className="mt-3" />
         {parts && (
           <ul className="mt-4 space-y-2 border-l border-line pl-4 leading-relaxed">

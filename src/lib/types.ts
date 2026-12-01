@@ -4,6 +4,9 @@ export interface Project {
   title: string;
   // One-line summary under the title.
   description: string;
+  // Who the work was for and when, shown under the title, e.g.
+  // "Client work · 2025–2026".
+  context: string;
   highlights: string[];
   techUsed: string[];
   githubLink?: string;

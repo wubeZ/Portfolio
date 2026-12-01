@@ -6,6 +6,7 @@ export const projects: Project[] = [
   {
     // Client names stay private, so this entry has no links.
     title: "Fintech investment platforms",
+    context: "Client work · 2025–2026",
     description:
       "Three investment and lending platforms for finance and real estate companies, built over a 16-month, 2,500+ hour engagement through White Label Solution.",
     highlights: [
@@ -42,6 +43,7 @@ export const projects: Project[] = [
   },
   {
     title: "QuickSync",
+    context: "Product at The Quick Company · 2024",
     description:
       "Multichannel inventory sync for online sellers. Sell an item on one shop and its stock updates on the others.",
     highlights: [
@@ -54,6 +56,7 @@ export const projects: Project[] = [
   },
   {
     title: "Food Truck Finder",
+    context: "Personal project · 2024",
     description: "A web app for finding food trucks in San Francisco on a map.",
     highlights: [
       "Finds the six nearest approved trucks with a MongoDB geospatial query.",
@@ -67,6 +70,7 @@ export const projects: Project[] = [
   },
   {
     title: "Lab Connect",
+    context: "Built at Eskalate · 2022",
     description:
       "A healthcare platform that connects doctors with diagnostic labs.",
     highlights: [
@@ -85,6 +89,7 @@ export const projects: Project[] = [
   },
   {
     title: "A2SV Community Portal",
+    context: "Community project · 2023",
     description: "The community site for A2SV members.",
     highlights: [
       "Members publish blog posts and share what they've learned.",
@@ -96,6 +101,7 @@ export const projects: Project[] = [
   },
   {
     title: "Create Express TypeScript Starter",
+    context: "Open source",
     description: "An npm package that sets up an Express API in TypeScript.",
     highlights: [
       "Published on npm, with close to 900 downloads.",
