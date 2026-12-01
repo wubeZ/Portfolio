@@ -69,15 +69,4 @@ export const projects: Project[] = [
     siteLabel: "npm",
     githubLink: "https://github.com/wubeZ/create-express-ts-starter",
   },
-  {
-    title: "Hack-A-Code",
-    description:
-      "An offline app for learning data structures and algorithms, for students without reliable internet.",
-    highlights: [
-      "Desktop app built with Electron.",
-      "A local Express server and SQLite keep everything working offline.",
-    ],
-    techUsed: ["Electron", "JavaScript", "Node.js", "Express.js", "SQLite"],
-    githubLink: "https://github.com/wubeZ/Hack-A-Code",
-  },
 ];
