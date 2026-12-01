@@ -37,6 +37,8 @@ src/app/page.tsx              Page that stacks the sections
 src/app/layout.tsx            Root layout: fonts, metadata, theme script, navbar, footer
 src/app/not-found.tsx         404 page
 src/app/opengraph-image.tsx   Generated link preview image
+src/app/robots.ts, sitemap.ts  robots.txt and sitemap.xml
+src/app/icon.png, apple-icon.png, favicon.ico  Site icons
 src/app/home/                 Hero, Selected work, reviews, Experience, About and Contact
 src/app/components/           Navbar, footer, project cards and the Cmd+K command menu
 src/app/tech/                 Technology filter shared by the hero, roles and projects

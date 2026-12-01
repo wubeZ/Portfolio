@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { themeInitScript } from "./theme/theme";
 import { mono, sans } from "./fonts";
+import { SITE_URL } from "@/lib/site";
 
 const TITLE = "Wubshet Zeleke - Full-stack engineer";
 const DESCRIPTION =
@@ -19,7 +20,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wubshetzeleke.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
   // The image comes from opengraph-image.tsx next to this file.

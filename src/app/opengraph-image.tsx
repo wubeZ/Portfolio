@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { yearsOfExperience } from "@/lib/experience";
+import { SITE_URL } from "@/lib/site";
 import { STACK_LAYERS } from "@/lib/stack";
 import { techLabel } from "@/lib/tech";
 
@@ -110,7 +111,7 @@ export default async function Image() {
             color: colors.accent,
           }}
         >
-          wubshetzeleke.vercel.app
+          {new URL(SITE_URL).host}
         </div>
       </div>
 
