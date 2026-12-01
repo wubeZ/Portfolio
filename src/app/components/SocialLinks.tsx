@@ -10,7 +10,7 @@ export default function SocialLinks({ socials }: { socials: Social[] }) {
             href={link}
             target={link.startsWith("mailto:") ? undefined : "_blank"}
             aria-label={title}
-            className="block p-2 text-muted transition-colors hover:text-accent"
+            className="block p-2 text-muted transition-colors hover:text-ink"
           >
             {icon}
           </Link>

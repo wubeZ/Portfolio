@@ -14,7 +14,7 @@ const COMPACT_BEFORE = "2024-01";
 // Sits beside the role title rather than inside it, so the heading's text is
 // just the role. py-1.5 gives the link a 24px tap target.
 const BADGE =
-  "inline-block rounded-full border border-accent/40 px-2 py-1.5 font-mono text-xs leading-none font-medium text-accent";
+  "inline-block rounded-full border border-line px-2 py-1.5 font-mono text-xs leading-none font-medium text-ink";
 
 function Dates({ job, now }: { job: Experience; now: Date }) {
   return (
@@ -85,7 +85,7 @@ export default function ExperienceSection() {
                         href={job.badgeLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`${BADGE} transition-colors hover:border-accent`}
+                        className={`${BADGE} transition-colors hover:border-ink`}
                       >
                         {job.badge}
                       </a>

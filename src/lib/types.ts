@@ -12,6 +12,9 @@ export interface Project {
   siteLabel?: string;
   // A write-up of the project, such as a blog post.
   articleLink?: string;
+  // Sub-projects listed under the project, such as the platforms in one
+  // client engagement.
+  parts?: { name: string; description: string }[];
 }
 
 export interface Social {
