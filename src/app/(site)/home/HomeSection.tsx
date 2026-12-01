@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { experience, yearsOfExperience } from "@/lib/experience";
+import { yearsOfExperience } from "@/lib/experience";
 import {
   BOOKING_URL,
   email,
@@ -16,7 +16,6 @@ const toItems = (names: string[]): StackItem[] =>
   names.map((name) => ({ key: techKey(name), label: techLabel(name) }));
 
 const HomeSection = () => {
-  const current = experience.find((job) => !job.endDate);
   // The page is regenerated every few days, so the year count stays current.
   const years = yearsOfExperience(new Date());
 
@@ -32,37 +31,19 @@ const HomeSection = () => {
       aria-label="Introduction"
       className="container-page grid items-center gap-16 pb-20 pt-14 sm:pb-28 sm:pt-20 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-16"
     >
-      <div>
-        {current && (
-          <Link
-            href="#experience"
-            className="group mb-8 inline-flex max-w-full items-center gap-2.5 rounded-full border border-line py-1 pl-2.5 pr-3.5 text-sm text-muted transition-colors hover:border-accent"
-          >
-            <span aria-hidden className="relative flex size-2">
-              <span className="absolute inset-0 rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
-              <span className="relative size-2 rounded-full bg-accent" />
-            </span>
-            <span className="font-mono text-xs uppercase tracking-wider text-accent">
-              Now
-            </span>
-            <span className="truncate transition-colors group-hover:text-ink">
-              {current.role}, {current.company}
-            </span>
-          </Link>
-        )}
-
-        <h1 className="text-[clamp(3.25rem,9vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.035em]">
+      <div className="min-w-0">
+        <h1 className="text-[clamp(2.75rem,7vw,4.25rem)] font-bold leading-[0.95] tracking-[-0.03em]">
           Wubshet
           <br />
           Zeleke
         </h1>
-        <p className="mt-8 max-w-[36ch] text-xl font-medium leading-snug sm:text-2xl sm:leading-snug">
+        <p className="mt-7 max-w-[30ch] text-balance text-2xl font-semibold leading-tight tracking-[-0.015em] sm:text-[2rem]">
           Full-stack engineer for SaaS founders and growing businesses
         </p>
         <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">
           I build products with SvelteKit on the front and FastAPI or Django
           behind it. Most recently, lending and investment platforms for fintech
-          and real estate clients, over more than 2,500 hours with one client.
+          and real estate clients, across more than 2,500 hours with one client.
         </p>
 
         <dl className="mt-9 grid max-w-md grid-cols-3 gap-x-6 border-t border-line pt-6">
@@ -102,6 +83,7 @@ const HomeSection = () => {
       <StackDiagram
         layers={STACK_LAYERS.map((layer) => ({
           name: layer.name,
+          builds: layer.builds,
           items: toItems(layer.items),
         }))}
       />

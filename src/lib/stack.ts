@@ -1,10 +1,20 @@
 // The core stack shown in the hero and the share image. Kept short on
-// purpose: the tools I'm hired for, not every tool I've used.
+// purpose: the tools I'm hired for, not every tool I've used. `builds` says
+// what I deliver at each layer, for readers who don't know the tools.
 export const STACK_LAYERS = [
   {
     name: "Interface",
+    builds: "Product UIs, dashboards and marketing sites",
     items: ["SvelteKit", "Next.js", "React", "Tailwind CSS"],
   },
-  { name: "Server", items: ["FastAPI", "Django", "Node.js", "Express.js"] },
-  { name: "Data", items: ["PostgreSQL", "MongoDB"] },
+  {
+    name: "Server",
+    builds: "APIs, auth and background jobs",
+    items: ["FastAPI", "Django", "Node.js", "Express.js"],
+  },
+  {
+    name: "Data",
+    builds: "Schemas, queries and data imports",
+    items: ["PostgreSQL", "MongoDB"],
+  },
 ];
