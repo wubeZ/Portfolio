@@ -15,6 +15,11 @@ interface Curation {
   featured: boolean;
   // Replaces the Sanity tech list when that list is longer than the card needs.
   techUsed?: string[];
+  // A flat screenshot in public/projects/, used instead of the Sanity image so
+  // every card has the same treatment.
+  screenshot?: { src: string; alt: string };
+  // The site is no longer online, so the card shows no live site link.
+  offline?: boolean;
 }
 
 const CURATED: Record<string, Curation> = {
@@ -26,6 +31,11 @@ const CURATED: Record<string, Curation> = {
       "Runs as a standalone product or as one service inside a healthcare hub.",
     ],
     featured: true,
+    screenshot: {
+      src: "/projects/lab-connect.png",
+      alt: "Lab Connect home page with the Order test button",
+    },
+    offline: true,
   },
   "A2SV Community Portal": {
     summary: "The community site for A2SV members.",
@@ -34,13 +44,17 @@ const CURATED: Record<string, Curation> = {
       "Data fetching and caching run through RTK Query.",
     ],
     featured: true,
+    screenshot: {
+      src: "/projects/a2sv-community-portal.png",
+      alt: "A2SV Community Portal home page",
+    },
   },
   "Create Express Typescript Starter": {
     title: "Create Express TypeScript Starter",
     siteLabel: "npm",
     summary: "An npm package that sets up an Express API in TypeScript.",
     highlights: [
-      "Published on npm, with more than 200 downloads.",
+      "Published on npm, with close to 900 downloads.",
       "Sets up Mongoose, Pino, Jest with SuperTest, ESLint, Prettier, Husky and GitHub Actions CI.",
     ],
     featured: false,
@@ -110,6 +124,13 @@ export function curateProjects(projects: Project[]): ShowcaseProject[] {
           featured: curation.featured,
           techUsed: curation.techUsed ?? project.techUsed,
           siteLabel: curation.siteLabel,
+          siteLink: curation.offline ? undefined : project.siteLink,
+          backgroundImage: curation.screenshot
+            ? {
+                image: curation.screenshot.src,
+                alt: curation.screenshot.alt,
+              }
+            : project.backgroundImage,
         },
       };
     });
