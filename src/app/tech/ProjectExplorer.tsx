@@ -28,7 +28,7 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
       </p>
 
       {featured.length > 0 && (
-        <div className="space-y-20 sm:space-y-28">
+        <div className="space-y-16 sm:space-y-20">
           {featured.map((project, index) => (
             <ProjectCard key={project.title} index={index} {...project} />
           ))}
@@ -37,10 +37,10 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
 
       {others.length > 0 && (
         <ul
-          className={`grid gap-4 sm:grid-cols-2 ${featured.length > 0 ? "mt-20 sm:mt-28" : ""}`}
+          className={`divide-y divide-line border-y border-line ${featured.length > 0 ? "mt-16 sm:mt-20" : ""}`}
         >
           {others.map((project) => (
-            <li key={project.title} className="flex">
+            <li key={project.title}>
               <OtherProjectCard {...project} />
             </li>
           ))}

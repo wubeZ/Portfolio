@@ -30,10 +30,10 @@ const HomeSection = () => {
     <section
       id="home"
       aria-label="Introduction"
-      className="container-page grid items-center gap-16 pb-20 pt-14 sm:pb-28 sm:pt-20 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-16"
+      className="container-page grid items-center gap-16 pb-16 pt-14 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-16"
     >
       <div className="min-w-0">
-        <h1 className="text-[clamp(2.75rem,7vw,4.25rem)] font-bold leading-[0.95] tracking-[-0.03em]">
+        <h1 className="text-[clamp(2.5rem,5.5vw,3.5rem)] font-bold leading-[0.95] tracking-[-0.03em]">
           Wubshet
           <br />
           Zeleke
@@ -53,7 +53,7 @@ const HomeSection = () => {
               <dt className="mt-1 text-sm leading-snug text-muted">
                 {stat.label}
               </dt>
-              <dd className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              <dd className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
                 {stat.value}
               </dd>
             </div>
