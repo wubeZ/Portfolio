@@ -22,13 +22,13 @@ Open http://localhost:3000.
 
 Edit the file, commit, and Vercel deploys the change.
 
-| What | Where |
-|---|---|
-| Projects: order, summary, bullets, links, tech and screenshot | `src/lib/projects.ts`, with screenshots in `public/projects/` |
-| Work history (Experience section) | `src/lib/experience.ts`. Dates use `YYYY-MM`. A role with no `endDate` shows as current. |
-| Client reviews | `src/lib/testimonials.ts` |
-| Hero stack and share image | `src/lib/stack.ts` |
-| Resume, booking and social links | `src/lib/socials.tsx` |
+| What                                                          | Where                                                                                    |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Projects: order, summary, bullets, links, tech and screenshot | `src/lib/projects.ts`, with screenshots in `public/projects/`                            |
+| Work history (Experience section)                             | `src/lib/experience.ts`. Dates use `YYYY-MM`. A role with no `endDate` shows as current. |
+| Client reviews                                                | `src/lib/testimonials.ts`                                                                |
+| Hero stack and share image                                    | `src/lib/stack.ts`                                                                       |
+| Resume, booking and social links                              | `src/lib/socials.tsx`                                                                    |
 
 Screenshots look best at 1440x900. Cards crop them to 16:10 from the top.
 
@@ -49,9 +49,14 @@ assets/fonts/                 Font files for the share image, with their license
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Start the dev server |
-| `npm run build` | Production build |
-| `npm run start` | Serve the production build |
-| `npm run lint` | Run ESLint |
+| Command                | What it does                                 |
+| ---------------------- | -------------------------------------------- |
+| `npm run dev`          | Start the dev server                         |
+| `npm run build`        | Production build                             |
+| `npm run start`        | Serve the production build                   |
+| `npm run lint`         | Run ESLint                                   |
+| `npm run typecheck`    | Run the TypeScript compiler without emitting |
+| `npm run format`       | Format every file with Prettier              |
+| `npm run format:check` | Check formatting without changing files      |
+
+The CI workflow in `.github/workflows/ci.yml` runs the format check, typecheck, lint and build on every pull request and on pushes to `main`.
