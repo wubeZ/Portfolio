@@ -69,37 +69,6 @@ export const projects: Project[] = [
       "https://medium.com/@wubshet/exploring-san-franciscos-street-food-scene-with-food-truck-finder-2c2a6c05f954",
   },
   {
-    title: "Lab Connect",
-    context: "Built at Eskalate · 2022",
-    description:
-      "A healthcare platform that connects doctors with diagnostic labs.",
-    highlights: [
-      "Doctors send lab test orders digitally to the lab each patient chooses.",
-      "Runs as a standalone product or as one service inside a healthcare hub.",
-    ],
-    techUsed: [
-      "Vue.js",
-      "Vuetify",
-      "TypeScript",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-    ],
-    // labconnect.care is offline, so there is no live site link.
-  },
-  {
-    title: "A2SV Community Portal",
-    context: "Community project · 2023",
-    description: "The community site for A2SV members.",
-    highlights: [
-      "Members publish blog posts and share what they've learned.",
-      "Data fetching and caching run through RTK Query.",
-    ],
-    techUsed: ["Next.js", "Tailwind CSS", "Redux Toolkit", "RTK Query"],
-    siteLink: "https://a2-sv-community-portal-7oq7.vercel.app/",
-    githubLink: "https://github.com/wubeZ/A2SV-community-portal",
-  },
-  {
     title: "Create Express TypeScript Starter",
     context: "Open source",
     description: "An npm package that sets up an Express API in TypeScript.",
