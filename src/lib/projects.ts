@@ -5,6 +5,22 @@ import { Project } from "./types";
 // header stays visible.
 export const projects: Project[] = [
   {
+    title: "QuickSync",
+    description:
+      "Multichannel inventory sync for online sellers. Sell an item on one shop and its stock updates on the others.",
+    highlights: [
+      "Built the Wix and WooCommerce integrations, which sync inventory, products and orders with the other channels.",
+      "It connects 13 platforms, including Shopify, Amazon, Etsy and eBay, and more than 27,000 sellers use it.",
+    ],
+    featured: true,
+    techUsed: ["Django", "Python", "WooCommerce", "Wix"],
+    siteLink: "https://quicksync.pro",
+    screenshot: {
+      src: "/projects/quicksync.jpg",
+      alt: "QuickSync home page: Sold on one shop. Synced to the rest.",
+    },
+  },
+  {
     title: "Food Truck Finder",
     description: "A web app for finding food trucks in San Francisco on a map.",
     highlights: [

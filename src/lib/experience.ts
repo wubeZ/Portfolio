@@ -83,9 +83,10 @@ export const experience: Experience[] = [
     startDate: "2024-03",
     endDate: "2024-12",
     highlights: [
-      "Worked on the backend of a Django e-commerce platform with more than 10,000 users.",
+      "Built the Wix and WooCommerce integrations for QuickSync, the company's Django platform that syncs inventory, products and orders across online stores.",
+      "Worked on the backend of the platform, which served more than 10,000 users.",
     ],
-    techUsed: ["Django", "Python"],
+    techUsed: ["Django", "Python", "WooCommerce", "Wix"],
   },
   {
     role: "Head of Education and Software Developer",
