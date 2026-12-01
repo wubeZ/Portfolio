@@ -25,7 +25,7 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
       )}
 
       {visible.length > 0 && (
-        <ul className="max-w-3xl divide-y divide-line border-y border-line">
+        <ul className="divide-y divide-line border-y border-line">
           {visible.map((project) => (
             <li key={project.title}>
               <ProjectRow {...project} />
