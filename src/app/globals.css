@@ -113,6 +113,13 @@
     opacity: 0.6;
   }
 
+  /* Avoid a single word alone on the last line of a paragraph or bullet. */
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
+  }
+
   ::selection {
     background-color: var(--accent);
     color: var(--canvas);
