@@ -20,7 +20,7 @@ export default function ProjectRow({
   const href = siteLink || githubLink;
 
   return (
-    <article className="grid gap-x-10 gap-y-3 py-8 sm:grid-cols-[1fr_auto]">
+    <article className="grid gap-x-10 gap-y-3 py-7 sm:grid-cols-[1fr_auto]">
       <div className="max-w-xl">
         <h3 className="text-lg font-semibold leading-snug">
           {href ? (

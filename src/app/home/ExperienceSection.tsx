@@ -111,12 +111,9 @@ export default function ExperienceSection() {
                   />
                 )}
                 {job.engagements && (
-                  <ul className="mt-5 space-y-4">
+                  <ul className="mt-5 space-y-4 border-l border-line pl-4">
                     {job.engagements.map((engagement) => (
-                      <li
-                        key={engagement.client}
-                        className="rounded-lg border border-line p-4"
-                      >
+                      <li key={engagement.client}>
                         <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                           <span className="font-medium">
                             {engagement.client}
