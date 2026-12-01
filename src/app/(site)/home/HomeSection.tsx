@@ -7,7 +7,7 @@ import {
   linkedin,
   RESUME_URL,
 } from "@/lib/socials";
-import { STACK_LANGUAGES, STACK_LAYERS } from "@/lib/stack";
+import { STACK_LAYERS } from "@/lib/stack";
 import { techKey, techLabel } from "@/lib/tech";
 import SocialLinks from "../components/SocialLinks";
 import StackDiagram, { StackItem } from "../tech/StackDiagram";
@@ -23,7 +23,7 @@ const HomeSection = () => {
   const stats = [
     { value: `${years}+`, label: "years of experience" },
     { value: "100%", label: "Job Success on Upwork" },
-    { value: "60+", label: "students trained at A2SV" },
+    { value: "2,600+", label: "hours delivered on Upwork" },
   ];
 
   return (
@@ -57,13 +57,12 @@ const HomeSection = () => {
           Zeleke
         </h1>
         <p className="mt-8 max-w-[36ch] text-xl font-medium leading-snug sm:text-2xl sm:leading-snug">
-          Full-stack engineer working remotely with teams in Europe and the
-          Middle East
+          Full-stack engineer for SaaS founders and growing businesses
         </p>
         <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">
-          I build web apps and APIs with SvelteKit, Next.js, FastAPI and Django.
-          Most recently, lending and investment platforms for fintech and real
-          estate clients.
+          I build products with SvelteKit on the front and FastAPI or Django
+          behind it. Most recently, lending and investment platforms for fintech
+          and real estate clients, over more than 2,500 hours with one client.
         </p>
 
         <dl className="mt-9 grid max-w-md grid-cols-3 gap-x-6 border-t border-line pt-6">
@@ -105,7 +104,6 @@ const HomeSection = () => {
           name: layer.name,
           items: toItems(layer.items),
         }))}
-        extras={[{ name: "Languages", items: toItems(STACK_LANGUAGES) }]}
       />
     </section>
   );

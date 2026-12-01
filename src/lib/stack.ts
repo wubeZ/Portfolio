@@ -8,5 +8,3 @@ export const STACK_LAYERS = [
   { name: "Server", items: ["FastAPI", "Django", "Node.js", "Express.js"] },
   { name: "Data", items: ["PostgreSQL", "MongoDB"] },
 ];
-
-export const STACK_LANGUAGES = ["TypeScript", "Python"];

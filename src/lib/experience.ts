@@ -14,42 +14,53 @@ export interface Experience {
   badge?: string;
   summary?: string;
   highlights: string[];
+  // Client work within a freelance role, listed under it.
+  engagements?: Engagement[];
   techUsed: string[];
+}
+
+export interface Engagement {
+  client: string;
+  // "YYYY-MM". Leave both out for a line that groups shorter jobs.
+  startDate?: string;
+  endDate?: string;
+  detail: string;
 }
 
 export const experience: Experience[] = [
   {
-    role: "Full-Stack Software Engineer",
+    role: "Independent Full-Stack Engineer",
     company: "Upwork",
     employmentType: "Freelance",
     location: "Remote",
     startDate: "2024-02",
     badge: "Top Rated Plus",
-    highlights: [
-      "Build web applications and APIs for clients around the world, with Next.js, SvelteKit or FastAPI depending on the project.",
-      "Hold a 100% Job Success Score across all engagements.",
-    ],
-    techUsed: ["Next.js", "SvelteKit", "FastAPI"],
-  },
-  {
-    role: "Full-Stack Developer",
-    company: "White Label Solution",
-    employmentType: "Freelance",
-    location: "Riga, Latvia · Remote",
-    startDate: "2025-03",
-    endDate: "2026-06",
     summary:
-      "Built lending and investment funding platforms for fintech and real estate clients.",
+      "SvelteKit, FastAPI and Django products for founders and growing businesses.",
     highlights: [
-      "Worked across the frontend and the server-side logic.",
-      "Planned features and made technical decisions with the team.",
-      "Kept on for each new project phase.",
+      "100% Job Success Score over 10 jobs and more than 2,600 hours.",
+    ],
+    engagements: [
+      {
+        client: "White Label Solution, Riga, Latvia",
+        startDate: "2025-03",
+        endDate: "2026-06",
+        detail:
+          "Lending and investment funding platforms for fintech and real estate clients. One engagement of more than 2,500 hours, kept on for each new project phase.",
+      },
+      {
+        client: "Other clients",
+        detail:
+          "SvelteKit and Sanity CMS builds, Python and Django backends, and Node.js API fixes.",
+      },
     ],
     techUsed: [
       "SvelteKit",
       "TypeScript",
       "Tailwind CSS",
       "PostgreSQL",
+      "FastAPI",
+      "Django",
       "Sanity",
       "Playwright",
     ],
@@ -89,17 +100,6 @@ export const experience: Experience[] = [
       "Trained more than 60 students in React, Next.js, TypeScript, and data structures and algorithms as a competitive programming trainer.",
     ],
     techUsed: ["React", "Next.js", "TypeScript", "Python"],
-  },
-  {
-    role: "Software Engineer",
-    company: "GDSC AASTU",
-    location: "Addis Ababa, Ethiopia",
-    startDate: "2023-01",
-    endDate: "2023-06",
-    highlights: [
-      "Built web apps and received a Certificate of Achievement for technical contribution.",
-    ],
-    techUsed: ["Next.js", "Node.js"],
   },
   {
     role: "Software Engineer",

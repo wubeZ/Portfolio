@@ -2,6 +2,7 @@ import Section from "../components/Section";
 import Highlights from "../components/Highlights";
 import TechList from "../components/TechList";
 import ExperienceStatus from "../tech/ExperienceStatus";
+import { testimonials } from "@/lib/testimonials";
 import RoleItem from "../tech/RoleItem";
 import {
   experience,
@@ -94,6 +95,33 @@ export default function ExperienceSection() {
                 {!compact && (
                   <Highlights items={job.highlights} className="mt-3" />
                 )}
+                {job.engagements && (
+                  <ul className="mt-5 space-y-4">
+                    {job.engagements.map((engagement) => (
+                      <li
+                        key={engagement.client}
+                        className="rounded-lg border border-line p-4"
+                      >
+                        <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                          <span className="font-medium">
+                            {engagement.client}
+                          </span>
+                          {engagement.startDate && (
+                            <span className="font-mono text-[0.8125rem] text-muted">
+                              {formatMonth(engagement.startDate)} -{" "}
+                              {engagement.endDate
+                                ? formatMonth(engagement.endDate)
+                                : "Present"}
+                            </span>
+                          )}
+                        </p>
+                        <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">
+                          {engagement.detail}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 <TechList items={job.techUsed} className="mt-4" />
               </div>
@@ -101,6 +129,29 @@ export default function ExperienceSection() {
           );
         })}
       </ol>
+
+      <div className="mt-20">
+        <h3 className="text-xl font-semibold">What clients say</h3>
+        <p className="mt-2 text-sm text-muted">
+          From 5-star reviews on Upwork.
+        </p>
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          {testimonials.map((testimonial) => (
+            <li key={testimonial.job}>
+              <figure className="flex h-full flex-col rounded-lg border border-line bg-surface p-6">
+                <blockquote className="flex-1 leading-relaxed">
+                  &quot;{testimonial.quote}&quot;
+                </blockquote>
+                <figcaption className="mt-5 font-mono text-[0.8125rem] leading-5 text-muted">
+                  {testimonial.job}
+                  <br />
+                  {testimonial.date}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }

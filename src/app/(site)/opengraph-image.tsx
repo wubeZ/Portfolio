@@ -66,7 +66,7 @@ export default async function Image() {
           <span>Zeleke</span>
         </div>
         <div style={{ marginTop: 36, fontSize: 28, fontWeight: 500 }}>
-          Full-stack engineer, working remotely
+          Full-stack engineer for SaaS founders
         </div>
         <div
           style={{

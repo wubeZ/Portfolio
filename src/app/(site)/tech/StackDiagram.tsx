@@ -16,8 +16,6 @@ export interface StackLayer {
 
 interface Props {
   layers: StackLayer[];
-  // Groups that aren't a layer, such as languages and tools, listed below the stack.
-  extras: StackLayer[];
 }
 
 function TechChip({ item }: { item: StackItem }) {
@@ -57,9 +55,9 @@ function TechChip({ item }: { item: StackItem }) {
 
 // The hero's picture of "full-stack": the layers worked in, top to bottom,
 // drawn as stepped slabs. A technology used in a role or project filters both lists.
-export default function StackDiagram({ layers, extras }: Props) {
+export default function StackDiagram({ layers }: Props) {
   return (
-    <figure aria-labelledby="stack-caption" className="w-full">
+    <figure aria-label="The layers I build, top to bottom" className="w-full">
       <ol className="space-y-5">
         {layers.map((layer, index) => (
           <li
@@ -83,28 +81,6 @@ export default function StackDiagram({ layers, extras }: Props) {
           </li>
         ))}
       </ol>
-
-      <dl className="mt-8 grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-3">
-        {extras.map((group) => (
-          <div key={group.name} className="contents">
-            <dt className="text-sm font-semibold">{group.name}</dt>
-            <dd>
-              <ul className="flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <li key={item.key}>
-                    <TechChip item={item} />
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <figcaption id="stack-caption" className="mt-5 text-sm text-muted">
-        The layers I build, top to bottom. Select a technology to see where
-        I&apos;ve used it.
-      </figcaption>
     </figure>
   );
 }

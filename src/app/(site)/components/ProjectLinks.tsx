@@ -5,6 +5,8 @@ interface Props {
   title: string;
   githubLink?: string;
   siteLink?: string;
+  // Shown instead of "Live site", for example "npm".
+  siteLabel?: string;
   // A write-up of the project, such as a blog post.
   articleLink?: string;
   className?: string;
@@ -14,6 +16,7 @@ export default function ProjectLinks({
   title,
   githubLink,
   siteLink,
+  siteLabel = "Live site",
   articleLink,
   className = "",
 }: Props) {
@@ -24,11 +27,11 @@ export default function ProjectLinks({
         <Link
           href={siteLink}
           target="_blank"
-          aria-label={`${title} live site`}
+          aria-label={`${title} ${siteLabel}`}
           className="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"
         >
           <FiExternalLink aria-hidden />
-          Live site
+          {siteLabel}
         </Link>
       )}
       {githubLink && (

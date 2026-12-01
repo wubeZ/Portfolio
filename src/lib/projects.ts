@@ -8,6 +8,8 @@ import { Project } from "./types";
 interface Curation {
   // Display title, when the one in Sanity needs fixing.
   title?: string;
+  // Label for the site link, when it isn't a live site.
+  siteLabel?: string;
   summary: string;
   highlights: string[];
   featured: boolean;
@@ -33,28 +35,13 @@ const CURATED: Record<string, Curation> = {
     ],
     featured: true,
   },
-  "A2SV Champions League": {
-    summary: "The event site for A2SV's yearly coding competition.",
-    highlights: [
-      "Covers an interview-based competition between the top performers of A2SV Codewars '23.",
-    ],
-    featured: true,
-  },
-  "GDSC AASTU Main Site": {
-    summary:
-      "A redesign of the main site for the Google Developer Student Club at AASTU.",
-    highlights: [
-      "React frontend with an Express API.",
-      "Data stored in MySQL on PlanetScale.",
-    ],
-    featured: true,
-  },
   "Create Express Typescript Starter": {
     title: "Create Express TypeScript Starter",
+    siteLabel: "npm",
     summary: "An npm package that sets up an Express API in TypeScript.",
     highlights: [
-      "Comes with Mongoose, Pino logging, and Jest with SuperTest.",
-      "ESLint, Prettier, Husky and a GitHub Actions CI workflow are set up.",
+      "Published on npm, with more than 200 downloads.",
+      "Sets up Mongoose, Pino, Jest with SuperTest, ESLint, Prettier, Husky and GitHub Actions CI.",
     ],
     featured: false,
     techUsed: ["TypeScript", "Node.js", "Express.js", "MongoDB", "Jest"],
@@ -75,8 +62,6 @@ const ORDER = [
   "Lab Connect",
   "Food Truck Finder",
   "A2SV Community Portal",
-  "A2SV Champions League",
-  "GDSC AASTU Main Site",
   "Create Express Typescript Starter",
   "Hack-A-Code",
 ];
@@ -84,6 +69,7 @@ const ORDER = [
 export interface ShowcaseProject extends Project {
   highlights: string[];
   articleLink?: string;
+  siteLabel?: string;
 }
 
 // Projects that aren't in Sanity. They're placed by their position in ORDER.
@@ -123,6 +109,7 @@ export function curateProjects(projects: Project[]): ShowcaseProject[] {
           highlights: curation.highlights,
           featured: curation.featured,
           techUsed: curation.techUsed ?? project.techUsed,
+          siteLabel: curation.siteLabel,
         },
       };
     });
