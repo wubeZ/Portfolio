@@ -1,5 +1,4 @@
-// Work history, newest first. Kept in code for now. The fields follow the
-// `experience` schema on the Sanity branch, so the entries can move there later.
+// Work history, newest first.
 
 export interface Experience {
   role: string;

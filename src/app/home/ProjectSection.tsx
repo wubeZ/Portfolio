@@ -3,9 +3,9 @@ import { FiGithub } from "react-icons/fi";
 
 import Section from "../components/Section";
 import ProjectExplorer from "../tech/ProjectExplorer";
-import { ShowcaseProject } from "@/lib/projects";
+import { Project } from "@/lib/types";
 
-const ProjectSection = ({ projects }: { projects: ShowcaseProject[] }) => {
+const ProjectSection = ({ projects }: { projects: Project[] }) => {
   return (
     <Section id="projects" title="Selected work">
       <ProjectExplorer projects={projects} />

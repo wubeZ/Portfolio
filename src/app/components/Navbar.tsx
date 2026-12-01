@@ -40,7 +40,7 @@ const Navbar = () => {
           className="container-page flex h-16 items-center justify-between"
         >
           <Link
-            href="#main"
+            href="/#main"
             className="text-[1.0625rem] font-semibold tracking-[-0.01em] transition-colors hover:text-accent"
           >
             Wubshet Zeleke
@@ -54,7 +54,7 @@ const Navbar = () => {
                   return (
                     <li key={id}>
                       <Link
-                        href={`#${id}`}
+                        href={`/#${id}`}
                         aria-current={current ? "location" : undefined}
                         className={`relative py-2 transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-left after:rounded-full after:bg-accent after:transition-transform ${
                           current
@@ -88,7 +88,7 @@ const Navbar = () => {
                   {menuItems.map(({ id, label }) => (
                     <li key={id}>
                       <Link
-                        href={`#${id}`}
+                        href={`/#${id}`}
                         onClick={closeMenu}
                         aria-current={
                           activeSection === id ? "location" : undefined

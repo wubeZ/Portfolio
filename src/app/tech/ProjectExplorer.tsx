@@ -1,6 +1,6 @@
 "use client";
 
-import { ShowcaseProject } from "@/lib/projects";
+import { Project } from "@/lib/types";
 import { describeUsage, usesTech } from "@/lib/tech";
 import ProjectCard from "../components/ProjectCard";
 import OtherProjectCard from "../components/OtherProjectCard";
@@ -8,11 +8,7 @@ import { useTechFilter } from "./TechFilter";
 
 // The project list. A selected technology (from the hero, a card, a role or
 // the command menu) narrows it to the projects that use it.
-export default function ProjectExplorer({
-  projects,
-}: {
-  projects: ShowcaseProject[];
-}) {
+export default function ProjectExplorer({ projects }: { projects: Project[] }) {
   const { selected } = useTechFilter();
 
   const visible = selected

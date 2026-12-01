@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ShowcaseProject } from "@/lib/projects";
+import { Project } from "@/lib/types";
 import Highlights from "./Highlights";
 import ProjectLinks from "./ProjectLinks";
 import TechList from "./TechList";
 
-interface Props extends ShowcaseProject {
+interface Props extends Project {
   index: number;
 }
 
@@ -26,15 +26,15 @@ const ProjectCard = ({
   siteLink,
   articleLink,
   siteLabel,
-  backgroundImage,
+  screenshot,
 }: Props) => {
   const href = siteLink || githubLink;
   const imageFirst = index % 2 === 0;
 
-  const image = backgroundImage?.image && (
+  const image = screenshot && (
     <Image
-      src={backgroundImage.image}
-      alt={backgroundImage.alt || ""}
+      src={screenshot.src}
+      alt={screenshot.alt}
       fill
       sizes="(min-width: 768px) 560px, 100vw"
       className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
@@ -43,7 +43,7 @@ const ProjectCard = ({
 
   return (
     <article className="grid items-center gap-8 md:grid-cols-[1.2fr_1fr] md:gap-12">
-      {backgroundImage?.image && (
+      {image && (
         <div className={imageFirst ? "" : "md:order-last"}>
           {href ? (
             <Link

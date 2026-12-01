@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShowcaseProject } from "@/lib/projects";
+import { Project } from "@/lib/types";
 import Highlights from "./Highlights";
 import ProjectLinks from "./ProjectLinks";
 import TechList from "./TechList";
@@ -13,7 +13,7 @@ const OtherProjectCard = ({
   siteLabel,
   githubLink,
   techUsed,
-}: ShowcaseProject) => {
+}: Project) => {
   const href = siteLink || githubLink;
 
   return (
