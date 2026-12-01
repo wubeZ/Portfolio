@@ -5,8 +5,8 @@ import { Social } from "./types";
 
 export const BOOKING_URL = "https://calendly.com/wube_z/discovery-call";
 
-export const RESUME_URL =
-  "https://drive.google.com/file/d/18cS7JgXS9-RLsurExSxZty2R3SkxKDne/view?usp=sharing";
+// Served from public/resume.pdf. Replace that file to update the résumé.
+export const RESUME_URL = "/resume.pdf";
 
 export const email: Social = {
   title: "Email",

@@ -68,13 +68,15 @@ const HomeSection = () => {
             >
               Book a call
             </Link>
-            <Link
+            {/* A plain link, since the résumé is a file rather than a page. */}
+            <a
               href={RESUME_URL}
               target="_blank"
+              rel="noopener noreferrer"
               className="rounded-md border border-line px-5 py-3 font-semibold transition-colors hover:border-ink"
             >
               Resume
-            </Link>
+            </a>
           </div>
           <SocialLinks socials={[email, linkedin, github]} />
         </div>
