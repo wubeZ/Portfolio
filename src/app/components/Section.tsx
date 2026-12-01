@@ -8,8 +8,8 @@ interface Props {
 }
 
 // Shared frame for the page sections: same spacing, heading and intro style.
-// Section headings stay at 24px, below the hero's 32px positioning line, so
-// the hero reads first.
+// Section headings are 24px on phones and 28px on desktop: above project
+// titles (20px) and below the hero's positioning line (32px).
 export default function Section({ id, title, intro, children }: Props) {
   return (
     <section
@@ -19,7 +19,7 @@ export default function Section({ id, title, intro, children }: Props) {
     >
       <h2
         id={`${id}-title`}
-        className="text-xl font-semibold tracking-[-0.01em] sm:text-2xl"
+        className="text-2xl font-semibold tracking-[-0.01em] sm:text-[1.75rem]"
       >
         {title}
       </h2>

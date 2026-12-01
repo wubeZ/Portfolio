@@ -1,7 +1,6 @@
 import Section from "../components/Section";
 import Highlights from "../components/Highlights";
 import TechList from "../components/TechList";
-import ExperienceStatus from "../tech/ExperienceStatus";
 import RoleItem from "../tech/RoleItem";
 import {
   experience,
@@ -12,8 +11,10 @@ import {
 
 const COMPACT_BEFORE = "2024-01";
 
+// Sits beside the role title rather than inside it, so the heading's text is
+// just the role. py-1.5 gives the link a 24px tap target.
 const BADGE =
-  "ml-2.5 inline-block translate-y-[-2px] rounded-full border border-accent/40 px-2 py-px align-middle font-mono text-[0.6875rem] font-medium text-accent";
+  "inline-block rounded-full border border-accent/40 px-2 py-1.5 font-mono text-xs leading-none font-medium text-accent";
 
 function Dates({ job, now }: { job: Experience; now: Date }) {
   return (
@@ -44,7 +45,6 @@ export default function ExperienceSection() {
       title="Experience"
       intro="Where I've worked since 2022, on teams and as a freelancer."
     >
-      <ExperienceStatus total={experience.length} />
       <ol className="max-w-3xl">
         {experience.map((job) => {
           const current = !job.endDate;
@@ -75,8 +75,10 @@ export default function ExperienceSection() {
                   <Dates job={job} now={now} />
                 </div>
 
-                <h3 className="text-lg font-semibold leading-snug">
-                  {job.role}
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <h3 className="text-lg font-semibold leading-snug">
+                    {job.role}
+                  </h3>
                   {job.badge &&
                     (job.badgeLink ? (
                       <a
@@ -90,8 +92,8 @@ export default function ExperienceSection() {
                     ) : (
                       <span className={BADGE}>{job.badge}</span>
                     ))}
-                </h3>
-                <p className="mt-1 text-[0.9375rem] text-muted">
+                </div>
+                <p className="mt-1 text-sm text-muted">
                   <span className="font-medium text-ink">{job.company}</span>
                   {job.employmentType && ` · ${job.employmentType}`}
                   {` · ${job.location}`}
@@ -103,7 +105,10 @@ export default function ExperienceSection() {
                   </p>
                 )}
                 {!compact && (
-                  <Highlights items={job.highlights} className="mt-3" />
+                  <Highlights
+                    items={job.highlights}
+                    className="mt-3 max-w-[65ch]"
+                  />
                 )}
                 {job.engagements && (
                   <ul className="mt-5 space-y-4">
@@ -125,7 +130,7 @@ export default function ExperienceSection() {
                             </span>
                           )}
                         </p>
-                        <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">
+                        <p className="mt-1.5 leading-relaxed text-muted">
                           {engagement.detail}
                         </p>
                       </li>

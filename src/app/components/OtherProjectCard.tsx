@@ -19,13 +19,13 @@ const OtherProjectCard = ({
 
   return (
     <article className="grid gap-x-10 gap-y-4 py-6 sm:grid-cols-[1fr_auto]">
-      <div className="max-w-[62ch]">
+      <div className="max-w-[60ch]">
         <h3 className="font-semibold">
           {href ? (
             <Link
               href={href}
               target="_blank"
-              className="transition-colors hover:text-accent"
+              className="-my-0.5 inline-block py-0.5 transition-colors hover:text-accent"
             >
               {title}
             </Link>
@@ -34,7 +34,7 @@ const OtherProjectCard = ({
           )}
         </h3>
         <p className="mt-1 leading-relaxed">{description}</p>
-        <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
+        <p className="mt-2 text-sm leading-relaxed text-muted">
           {highlights.join(" ")}
         </p>
         <TechList items={techUsed} className="mt-3" />

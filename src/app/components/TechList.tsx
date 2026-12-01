@@ -17,7 +17,7 @@ export default function TechList({ items, className = "" }: Props) {
 
   return (
     <ul
-      className={`-my-1 flex flex-wrap gap-x-4 font-mono text-[0.8125rem] text-muted ${className}`}
+      className={`-my-1 flex flex-wrap gap-x-5 font-mono text-[0.8125rem] text-muted ${className}`}
     >
       {items.map((item) => {
         const key = techKey(item);
@@ -31,7 +31,7 @@ export default function TechList({ items, className = "" }: Props) {
               aria-pressed={pressed}
               title={usage ? `Used in ${describeUsage(usage)}` : undefined}
               onClick={() => select(pressed ? null : key)}
-              className={`relative z-10 py-1 underline decoration-line decoration-dotted underline-offset-4 transition-colors hover:text-ink hover:decoration-current ${
+              className={`relative z-10 min-w-6 py-1 underline decoration-line decoration-dotted underline-offset-4 transition-colors hover:text-ink hover:decoration-current ${
                 pressed ? "font-medium text-accent hover:text-accent" : ""
               }`}
             >
