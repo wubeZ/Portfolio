@@ -2,11 +2,10 @@
 
 import { Project } from "@/lib/types";
 import { describeUsage, usesTech } from "@/lib/tech";
-import ProjectCard from "../components/ProjectCard";
-import OtherProjectCard from "../components/OtherProjectCard";
+import ProjectRow from "../components/ProjectRow";
 import { useTechFilter } from "./TechFilter";
 
-// The project list. A selected technology (from the hero, a card, a role or
+// The project list. A selected technology (from the hero, a project, a role or
 // the command menu) narrows it to the projects that use it.
 export default function ProjectExplorer({ projects }: { projects: Project[] }) {
   const { selected } = useTechFilter();
@@ -14,8 +13,6 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
   const visible = selected
     ? projects.filter((project) => usesTech(project, selected.key))
     : projects;
-  const featured = visible.filter((project) => project.featured);
-  const others = visible.filter((project) => !project.featured);
 
   return (
     <div>
@@ -27,21 +24,11 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
         </p>
       )}
 
-      {featured.length > 0 && (
-        <div className="space-y-16 sm:space-y-20">
-          {featured.map((project, index) => (
-            <ProjectCard key={project.title} index={index} {...project} />
-          ))}
-        </div>
-      )}
-
-      {others.length > 0 && (
-        <ul
-          className={`divide-y divide-line border-y border-line ${featured.length > 0 ? "mt-16 sm:mt-20" : ""}`}
-        >
-          {others.map((project) => (
+      {visible.length > 0 && (
+        <ul className="max-w-3xl divide-y divide-line border-y border-line">
+          {visible.map((project) => (
             <li key={project.title}>
-              <OtherProjectCard {...project} />
+              <ProjectRow {...project} />
             </li>
           ))}
         </ul>
