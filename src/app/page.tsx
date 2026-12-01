@@ -6,6 +6,7 @@ import TestimonialsSection from "./home/TestimonialsSection";
 import ContactSection from "./home/ContactSection";
 import CommandMenu, { MenuProject } from "./components/CommandMenu";
 import FilterSummary from "./tech/FilterSummary";
+import PersonJsonLd from "./components/PersonJsonLd";
 import { TechFilterProvider } from "./tech/TechFilter";
 import { experience } from "@/lib/experience";
 import { projects } from "@/lib/projects";
@@ -29,6 +30,7 @@ function toMenuProject(project: Project): MenuProject[] {
 export default function Home() {
   return (
     <TechFilterProvider usage={countTechUsage(experience, projects)}>
+      <PersonJsonLd />
       <HomeSection />
       <ProjectSection projects={projects} />
       <TestimonialsSection />
