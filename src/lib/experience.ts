@@ -1,5 +1,6 @@
-// Work history, newest first. Kept in code for now. The fields follow the
-// `experience` schema on the Sanity branch, so the entries can move there later.
+import { upwork } from "./socials";
+
+// Work history, newest first.
 
 export interface Experience {
   role: string;
@@ -10,8 +11,9 @@ export interface Experience {
   // "YYYY-MM". A missing end date means the role is current.
   startDate: string;
   endDate?: string;
-  // A short label next to the role, such as a platform rating.
+  // A short label next to the role, such as a platform rating, and where it links.
   badge?: string;
+  badgeLink?: string;
   summary?: string;
   highlights: string[];
   // Client work within a freelance role, listed under it.
@@ -35,6 +37,7 @@ export const experience: Experience[] = [
     location: "Remote",
     startDate: "2024-02",
     badge: "Top Rated Plus",
+    badgeLink: upwork.link,
     highlights: [],
     engagements: [
       {

@@ -8,7 +8,7 @@ import CommandMenu, { MenuProject } from "./components/CommandMenu";
 import FilterSummary from "./tech/FilterSummary";
 import { TechFilterProvider } from "./tech/TechFilter";
 import { experience } from "@/lib/experience";
-import { getShowcaseProjects } from "@/lib/projects";
+import { projects } from "@/lib/projects";
 import { countTechUsage } from "@/lib/tech";
 import { Project } from "@/lib/types";
 
@@ -26,9 +26,7 @@ function toMenuProject(project: Project): MenuProject[] {
 
 // Work first, since that's what clients look for, then what clients say about
 // it, then the track record.
-export default async function Home() {
-  const projects = await getShowcaseProjects();
-
+export default function Home() {
   return (
     <TechFilterProvider usage={countTechUsage(experience, projects)}>
       <HomeSection />

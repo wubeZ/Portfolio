@@ -145,11 +145,3 @@
     padding-inline: 2rem;
   }
 }
-
-/* Stop browser autofill from painting inputs yellow or white. */
-input:-webkit-autofill,
-input:-webkit-autofill:focus,
-textarea:-webkit-autofill {
-  -webkit-text-fill-color: var(--ink);
-  transition: background-color 600000s 0s, color 600000s 0s;
-}

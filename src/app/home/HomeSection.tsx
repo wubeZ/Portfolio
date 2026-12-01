@@ -6,6 +6,7 @@ import {
   github,
   linkedin,
   RESUME_URL,
+  upwork,
 } from "@/lib/socials";
 import { STACK_LAYERS } from "@/lib/stack";
 import { techKey, techLabel } from "@/lib/tech";
@@ -76,7 +77,7 @@ const HomeSection = () => {
               Resume
             </Link>
           </div>
-          <SocialLinks socials={[email, linkedin, github]} />
+          <SocialLinks socials={[email, linkedin, github, upwork]} />
         </div>
       </div>
 

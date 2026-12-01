@@ -1,3 +1,5 @@
+import { SiUpwork } from "react-icons/si";
+import { upwork } from "@/lib/socials";
 import { testimonials } from "@/lib/testimonials";
 import Section from "../components/Section";
 
@@ -24,6 +26,15 @@ const TestimonialsSection = () => {
           </li>
         ))}
       </ul>
+      <a
+        href={upwork.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-12 inline-flex items-center gap-2 font-semibold text-accent underline-offset-4 hover:underline"
+      >
+        <SiUpwork aria-hidden />
+        All reviews on Upwork
+      </a>
     </Section>
   );
 };

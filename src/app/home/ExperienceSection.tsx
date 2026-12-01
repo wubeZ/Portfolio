@@ -12,6 +12,9 @@ import {
 
 const COMPACT_BEFORE = "2024-01";
 
+const BADGE =
+  "ml-2.5 inline-block translate-y-[-2px] rounded-full border border-accent/40 px-2 py-px align-middle font-mono text-[0.6875rem] font-medium text-accent";
+
 function Dates({ job, now }: { job: Experience; now: Date }) {
   return (
     <p className="font-mono text-[0.8125rem] leading-6 text-muted">
@@ -74,11 +77,19 @@ export default function ExperienceSection() {
 
                 <h3 className="text-lg font-semibold leading-snug">
                   {job.role}
-                  {job.badge && (
-                    <span className="ml-2.5 inline-block translate-y-[-2px] rounded-full border border-accent/40 px-2 py-px align-middle font-mono text-[0.6875rem] font-medium text-accent">
-                      {job.badge}
-                    </span>
-                  )}
+                  {job.badge &&
+                    (job.badgeLink ? (
+                      <a
+                        href={job.badgeLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${BADGE} transition-colors hover:border-accent`}
+                      >
+                        {job.badge}
+                      </a>
+                    ) : (
+                      <span className={BADGE}>{job.badge}</span>
+                    ))}
                 </h3>
                 <p className="mt-1 text-[0.9375rem] text-muted">
                   <span className="font-medium text-ink">{job.company}</span>

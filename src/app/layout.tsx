@@ -1,10 +1,10 @@
-import "../globals.css";
+import "./globals.css";
 import type { Metadata } from "next";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { themeInitScript } from "./theme/theme";
-import { mono, sans } from "../fonts";
+import { mono, sans } from "./fonts";
 
 const TITLE = "Wubshet Zeleke - Full-stack engineer";
 const DESCRIPTION =
