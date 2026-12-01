@@ -55,9 +55,9 @@ function Bar({
     <div
       role="region"
       aria-label="Technology filter"
-      className="fixed bottom-6 left-4 right-20 z-30 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 motion-safe:animate-menu-in"
+      className="pointer-events-none fixed inset-x-4 bottom-6 z-30 flex justify-center motion-safe:animate-menu-in"
     >
-      <div className="flex w-fit max-w-full items-center gap-3 rounded-full border border-line bg-surface/95 py-1.5 pl-4 pr-1.5 text-sm shadow-lg backdrop-blur-md">
+      <div className="pointer-events-auto flex w-fit max-w-full items-center gap-3 rounded-full border border-line bg-surface/95 py-1.5 pl-4 pr-1.5 text-sm shadow-lg backdrop-blur-md">
         <span className="truncate font-mono font-medium text-accent">
           {label}
         </span>
