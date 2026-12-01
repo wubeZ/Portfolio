@@ -30,6 +30,7 @@ import {
   github,
   linkedin,
   RESUME_URL,
+  upwork,
 } from "@/lib/socials";
 import { useTechFilter } from "../tech/TechFilter";
 import { getTheme, setTheme, subscribeToTheme, Theme } from "../theme/theme";
@@ -155,7 +156,7 @@ export default function CommandMenu({ projects }: Props) {
           );
         },
       },
-      ...[email, linkedin, github].map((social) => ({
+      ...[email, linkedin, github, upwork].map((social) => ({
         id: `social-${social.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
         group: "Contact",
         label: social.title === "Email" ? "Send an email" : social.title,

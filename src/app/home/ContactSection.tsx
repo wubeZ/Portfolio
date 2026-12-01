@@ -1,4 +1,4 @@
-import { BOOKING_URL, email, linkedin } from "@/lib/socials";
+import { BOOKING_URL, email, linkedin, upwork } from "@/lib/socials";
 import Section from "../components/Section";
 import SocialLinks from "../components/SocialLinks";
 
@@ -27,7 +27,7 @@ const ContactSection = () => {
         >
           {EMAIL_ADDRESS}
         </a>
-        <SocialLinks socials={[linkedin]} />
+        <SocialLinks socials={[linkedin, upwork]} />
       </div>
     </Section>
   );
