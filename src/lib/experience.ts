@@ -71,7 +71,8 @@ export const experience: Experience[] = [
     startDate: "2025-01",
     endDate: "2025-05",
     highlights: [
-      "Built an SEO-optimized web app to grow the company's online presence.",
+      "Built and launched an SEO-optimized website that tripled event sign-ups.",
+      "Refined the UX with stakeholders, raising traffic by 30% and lowering bounce rates.",
     ],
     techUsed: ["Next.js", "Tailwind CSS"],
   },
@@ -84,9 +85,11 @@ export const experience: Experience[] = [
     endDate: "2024-12",
     highlights: [
       "Built the Wix and WooCommerce integrations for QuickSync, the company's Django platform that syncs inventory, products and orders across online stores.",
-      "Worked on the backend of the platform, which served more than 10,000 users.",
+      "Fixed race conditions in inventory updates with Redis-based locking, keeping stock consistent across sales channels.",
+      "Built an internal monitoring tool that detects data inconsistencies across platforms, cutting support tickets by 60%.",
+      "The platform served more than 10,000 users and synced 2.8 million products and 256,000 orders in 2024.",
     ],
-    techUsed: ["Django", "Python", "WooCommerce", "Wix"],
+    techUsed: ["Django", "Python", "Redis", "WooCommerce", "Wix"],
   },
   {
     role: "Head of Education and Software Developer",
@@ -97,7 +100,8 @@ export const experience: Experience[] = [
     endDate: "2024-10",
     highlights: [
       "Led frontend development.",
-      "Trained more than 60 students in React, Next.js, TypeScript, and data structures and algorithms as a competitive programming trainer.",
+      "Trained more than 60 students in two cohorts on React, TypeScript and competitive programming. Five got jobs at Big Tech companies, and a team placed 2nd in a national hackathon.",
+      "Automated student progress tracking by pulling LeetCode and Codeforces data with Python and Apps Script.",
     ],
     techUsed: ["React", "Next.js", "TypeScript", "Python"],
   },
