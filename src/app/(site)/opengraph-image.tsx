@@ -1,11 +1,12 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { yearsOfExperience } from "@/lib/experience";
 import { STACK_LAYERS } from "@/lib/stack";
 import { techLabel } from "@/lib/tech";
 
 export const alt =
-  "Wubshet Zeleke, full-stack developer, next to a stack of interface, server and data technologies.";
+  "Wubshet Zeleke, full-stack engineer for SaaS founders and growing businesses: 4+ years, 100% Job Success and 2,600+ hours on Upwork, with a stack of interface, server and data technologies.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -36,6 +37,13 @@ export default async function Image() {
     items: layer.items.slice(0, CHIPS_PER_LAYER).map(techLabel),
   }));
 
+  // Same numbers as the hero. The image is built at deploy time.
+  const stats = [
+    { value: `${yearsOfExperience(new Date())}+`, label: "years" },
+    { value: "100%", label: "Job Success" },
+    { value: "2,600+", label: "hours on Upwork" },
+  ];
+
   return new ImageResponse(
     <div
       style={{
@@ -54,25 +62,51 @@ export default async function Image() {
       <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
         <div
           style={{
-            display: "flex",
-            flexDirection: "column",
-            fontSize: 104,
+            fontSize: 30,
             fontWeight: 700,
-            lineHeight: 0.92,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.01em",
+            color: colors.muted,
           }}
         >
-          <span>Wubshet</span>
-          <span>Zeleke</span>
-        </div>
-        <div style={{ marginTop: 36, fontSize: 28, fontWeight: 500 }}>
-          Full-stack engineer for SaaS founders
+          Wubshet Zeleke
         </div>
         <div
           style={{
-            marginTop: 56,
+            marginTop: 18,
+            fontSize: 50,
+            fontWeight: 700,
+            lineHeight: 1.08,
+            letterSpacing: "-0.025em",
+          }}
+        >
+          Full-stack engineer for SaaS founders and growing businesses
+        </div>
+        <div
+          style={{
+            display: "flex",
+            gap: 40,
+            marginTop: 40,
+            paddingTop: 26,
+            borderTop: `2px solid ${colors.line}`,
+          }}
+        >
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              style={{ display: "flex", flexDirection: "column" }}
+            >
+              <div style={{ fontSize: 38, fontWeight: 700 }}>{stat.value}</div>
+              <div style={{ marginTop: 4, fontSize: 19, color: colors.muted }}>
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div
+          style={{
+            marginTop: 34,
             fontFamily: "IBM Plex Mono",
-            fontSize: 24,
+            fontSize: 22,
             color: colors.accent,
           }}
         >
