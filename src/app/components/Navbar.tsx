@@ -41,7 +41,7 @@ const Navbar = () => {
         >
           <Link
             href="/#main"
-            className="text-[1.0625rem] font-semibold tracking-[-0.01em] transition-colors hover:text-accent"
+            className="text-base font-semibold tracking-[-0.01em] transition-colors hover:text-accent"
           >
             Wubshet Zeleke
           </Link>

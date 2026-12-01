@@ -1,5 +1,5 @@
 import "./globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -9,6 +9,14 @@ import { mono, sans } from "./fonts";
 const TITLE = "Wubshet Zeleke - Full-stack engineer";
 const DESCRIPTION =
   "Full-stack engineer for SaaS founders and growing businesses. SvelteKit, FastAPI and Django. Top Rated Plus on Upwork.";
+
+// Browser toolbar color, matching the canvas color of each theme.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#06102a" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f7fb" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wubshetzeleke.vercel.app"),

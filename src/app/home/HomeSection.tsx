@@ -44,10 +44,10 @@ const HomeSection = () => {
         <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">
           I build products with SvelteKit on the front and FastAPI or Django
           behind it. Most recently, lending and investment platforms for fintech
-          and real estate clients, across more than 2,500 hours with one client.
+          and real estate clients.
         </p>
 
-        <dl className="mt-9 grid max-w-md grid-cols-3 gap-x-6 border-t border-line pt-6">
+        <dl className="mt-9 grid max-w-lg grid-cols-3 gap-x-6 border-t border-line pt-6">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse justify-end">
               <dt className="mt-1 text-sm leading-snug text-muted">

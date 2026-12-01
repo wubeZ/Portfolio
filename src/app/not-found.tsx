@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="container-page flex min-h-[70dvh] flex-col justify-center py-20">
-      <h1 className="text-[clamp(2.5rem,7vw,4rem)] font-bold leading-[1.05] tracking-[-0.03em]">
+      <h1 className="text-[clamp(2.25rem,5vw,3rem)] font-bold leading-[1.05] tracking-[-0.03em]">
         This page doesn&apos;t exist.
       </h1>
       <p className="mt-5 max-w-[44ch] text-lg text-muted">

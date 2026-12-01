@@ -36,7 +36,7 @@ const ProjectCard = ({
       src={screenshot.src}
       alt={screenshot.alt}
       fill
-      sizes="(min-width: 768px) 560px, 100vw"
+      sizes="(min-width: 768px) 560px, calc(100vw - 3rem)"
       className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
     />
   );
@@ -62,7 +62,7 @@ const ProjectCard = ({
       )}
 
       <div>
-        <h3 className="text-[1.375rem] font-semibold tracking-[-0.01em]">
+        <h3 className="text-xl leading-tight font-semibold tracking-[-0.01em]">
           {href ? (
             <Link
               href={href}

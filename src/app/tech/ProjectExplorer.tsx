@@ -19,13 +19,13 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
 
   return (
     <div>
-      {/* Keeps its height when empty, so selecting a technology doesn't shift the list. */}
-      <p role="status" className="-mt-6 mb-6 min-h-6 text-sm text-muted">
-        {selected &&
-          (selected.projects > 0
-            ? `${describeUsage({ roles: 0, projects: selected.projects })} built with ${selected.label}.`
-            : `No projects with ${selected.label} here yet. It's used in ${describeUsage(selected)} under Experience.`)}
-      </p>
+      {/* The bottom bar announces counts; this covers the empty case only. */}
+      {selected && selected.projects === 0 && (
+        <p className="text-muted">
+          No projects with {selected.label} here yet. It&apos;s used in{" "}
+          {describeUsage(selected)} under Experience.
+        </p>
+      )}
 
       {featured.length > 0 && (
         <div className="space-y-16 sm:space-y-20">
