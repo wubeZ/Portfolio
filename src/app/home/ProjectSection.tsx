@@ -7,7 +7,11 @@ import { Project } from "@/lib/types";
 
 const ProjectSection = ({ projects }: { projects: Project[] }) => {
   return (
-    <Section id="projects" title="Selected work">
+    <Section
+      id="projects"
+      title="Selected work"
+      intro="What each project is, what I built, and where to see it."
+    >
       <ProjectExplorer projects={projects} />
       <Link
         href="https://github.com/wubeZ"

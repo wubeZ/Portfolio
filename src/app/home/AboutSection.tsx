@@ -3,7 +3,7 @@ import Section from "../components/Section";
 const AboutSection = () => {
   return (
     <Section id="about" title="About">
-      <div className="max-w-[58ch] text-lg leading-relaxed text-muted">
+      <div className="max-w-xl text-lg leading-relaxed text-muted">
         <p>
           I work across the interface, the API and the database. Before going
           independent in 2024 I led frontend work at A2SV and trained more than

@@ -5,8 +5,6 @@ export interface Project {
   // One-line summary under the title.
   description: string;
   highlights: string[];
-  // Featured projects show as large cards with a screenshot.
-  featured: boolean;
   techUsed: string[];
   githubLink?: string;
   siteLink?: string;
@@ -14,8 +12,6 @@ export interface Project {
   siteLabel?: string;
   // A write-up of the project, such as a blog post.
   articleLink?: string;
-  // A file in public/projects/.
-  screenshot?: { src: string; alt: string };
 }
 
 export interface Social {

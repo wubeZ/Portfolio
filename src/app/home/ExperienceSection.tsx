@@ -45,7 +45,7 @@ export default function ExperienceSection() {
       title="Experience"
       intro="Where I've worked since 2022, on teams and as a freelancer."
     >
-      <ol className="max-w-3xl">
+      <ol>
         {experience.map((job) => {
           const current = !job.endDate;
           // Roles that ended before 2024 show without bullets, to keep the focus on recent work.
@@ -130,7 +130,7 @@ export default function ExperienceSection() {
                             </span>
                           )}
                         </p>
-                        <p className="mt-1.5 leading-relaxed text-muted">
+                        <p className="mt-1.5 max-w-[65ch] leading-relaxed text-muted">
                           {engagement.detail}
                         </p>
                       </li>

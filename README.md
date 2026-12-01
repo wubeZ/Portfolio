@@ -22,15 +22,13 @@ Open http://localhost:3000.
 
 Edit the file, commit, and Vercel deploys the change.
 
-| What                                                          | Where                                                                                    |
-| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Projects: order, summary, bullets, links, tech and screenshot | `src/lib/projects.ts`, with screenshots in `public/projects/`                            |
-| Work history (Experience section)                             | `src/lib/experience.ts`. Dates use `YYYY-MM`. A role with no `endDate` shows as current. |
-| Client reviews                                                | `src/lib/testimonials.ts`                                                                |
-| Hero stack and share image                                    | `src/lib/stack.ts`                                                                       |
-| Resume, booking and social links                              | `src/lib/socials.tsx`                                                                    |
-
-Screenshots look best at 1440x900. Cards crop them to 16:10 from the top.
+| What                                              | Where                                                                                    |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Projects: order, summary, bullets, links and tech | `src/lib/projects.ts`                                                                    |
+| Work history (Experience section)                 | `src/lib/experience.ts`. Dates use `YYYY-MM`. A role with no `endDate` shows as current. |
+| Client reviews                                    | `src/lib/testimonials.ts`                                                                |
+| Hero stack and share image                        | `src/lib/stack.ts`                                                                       |
+| Resume, booking and social links                  | `src/lib/socials.tsx`                                                                    |
 
 ## Project layout
 

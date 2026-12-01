@@ -7,7 +7,7 @@ const EMAIL_ADDRESS = email.link.replace("mailto:", "");
 const ContactSection = () => {
   return (
     <Section id="contact" title="Contact">
-      <p className="max-w-[52ch] text-lg leading-relaxed text-muted">
+      <p className="max-w-xl text-lg leading-relaxed text-muted">
         Building something with SvelteKit, FastAPI or Django? Book a short call,
         or email me the brief. I&apos;m in Addis Ababa (UTC+3) and usually reply
         within a few hours.
