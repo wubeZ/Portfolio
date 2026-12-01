@@ -114,7 +114,7 @@ export const experience: Experience[] = [
     startDate: "2022-06",
     endDate: "2022-12",
     highlights: [
-      "Built a search aggregation system for a health-tech platform.",
+      "Worked on Lab Connect, a platform that connects doctors with diagnostic labs, and built its search for nearby labs by test type and location.",
     ],
     techUsed: ["Node.js", "TypeScript", "MongoDB"],
   },
