@@ -19,6 +19,7 @@ const ProjectCard = ({
   techUsed,
   githubLink,
   siteLink,
+  articleLink,
   backgroundImage,
 }: Props) => {
   const href = siteLink || githubLink;
@@ -69,6 +70,7 @@ const ProjectCard = ({
           title={title}
           githubLink={githubLink}
           siteLink={siteLink}
+          articleLink={articleLink}
           className="mt-6"
         />
       </div>

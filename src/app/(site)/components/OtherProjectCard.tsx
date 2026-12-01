@@ -9,6 +9,7 @@ const OtherProjectCard = ({
   description,
   highlights,
   siteLink,
+  articleLink,
   githubLink,
   techUsed,
 }: ShowcaseProject) => {
@@ -38,6 +39,7 @@ const OtherProjectCard = ({
           title={title}
           githubLink={githubLink}
           siteLink={siteLink}
+          articleLink={articleLink}
           className="relative z-10 mt-5 w-fit"
         />
       </div>

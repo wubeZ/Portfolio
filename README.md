@@ -36,7 +36,7 @@ Some content is in code and some is in Sanity.
 | What | Where |
 |---|---|
 | Work history (Experience section) | `src/lib/experience.ts`. Dates use `YYYY-MM`. A role with no `endDate` shows as current. |
-| Which projects show, their order, summary and bullets | `src/lib/projects.ts`. A project not listed there stays in Sanity but doesn't show. |
+| Which projects show, their order, summary and bullets | `src/lib/projects.ts`. A Sanity project not listed there doesn't show. Projects that aren't in Sanity, such as Food Truck Finder, are defined there too, with screenshots in `public/projects/`. |
 | Hero stack and share image | `src/lib/stack.ts` |
 | Project links, screenshots and tech lists | Sanity, `projects` documents |
 | Resume, booking and social links | `src/lib/socials.tsx` |
