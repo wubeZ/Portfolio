@@ -55,6 +55,28 @@ export const projects: Project[] = [
     siteLink: "https://quicksync.pro",
   },
   {
+    title: "Component Lens",
+    context: "Open source · 2026",
+    description:
+      "A Chrome extension that shows which React component rendered the element under the pointer.",
+    highlights: [
+      "Reads the React fiber from the hovered DOM node and follows its owner chain, so it works on React 16 to 19 without React DevTools and names Next.js server components.",
+      "Runs its script in the page's main world after a toolbar click, with only the activeTab and scripting permissions.",
+      "Tested with Vitest against real React 16, 17, 18 and 19 and with Playwright in Chromium. Pushing a version tag runs the tests and publishes a GitHub release.",
+    ],
+    techUsed: [
+      "TypeScript",
+      "Chrome Extensions",
+      "React",
+      "Vite",
+      "Vitest",
+      "Playwright",
+    ],
+    siteLink: "https://github.com/wubeZ/component-lens/releases/latest",
+    siteLabel: "Download",
+    githubLink: "https://github.com/wubeZ/component-lens",
+  },
+  {
     title: "Food Truck Finder",
     context: "Personal project · 2024",
     description: "A web app for finding food trucks in San Francisco on a map.",
