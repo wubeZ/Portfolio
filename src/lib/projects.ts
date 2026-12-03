@@ -63,7 +63,7 @@ export const projects: Project[] = [
       "A Django command imports and cleans the city's food truck dataset, including opening hours and menus.",
       "Leaflet map with the visitor's location, and Pytest unit tests.",
     ],
-    techUsed: ["Django", "Python", "MongoDB", "Leaflet", "Pytest"],
+    techUsed: ["Django", "Python", "MongoDB", "Leaflet", "Pytest", "Docker"],
     githubLink: "https://github.com/wubeZ/food_truck_finder",
     articleLink:
       "https://medium.com/@wubshet/exploring-san-franciscos-street-food-scene-with-food-truck-finder-2c2a6c05f954",
@@ -71,12 +71,12 @@ export const projects: Project[] = [
   {
     title: "Create Express TypeScript Starter",
     context: "Open source",
-    description: "An npm package that sets up an Express API in TypeScript.",
+    description: "An npm package that sets up an Express 5 API in TypeScript.",
     highlights: [
       "Published on npm, with close to 900 downloads.",
-      "Sets up Mongoose, Pino, Jest with SuperTest, ESLint, Prettier, Husky and GitHub Actions CI.",
+      "Sets up Mongoose, Pino, Vitest with SuperTest, ESLint, Prettier, Husky, tsx and GitHub Actions CI.",
     ],
-    techUsed: ["TypeScript", "Node.js", "Express.js", "MongoDB", "Jest"],
+    techUsed: ["TypeScript", "Node.js", "Express.js", "MongoDB", "Vitest"],
     siteLink:
       "https://www.npmjs.com/package/@easy-starters/create-express-ts-starter",
     siteLabel: "npm",
