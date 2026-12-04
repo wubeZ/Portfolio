@@ -1,13 +1,12 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { yearsOfExperience } from "@/lib/experience";
 import { SITE_URL } from "@/lib/site";
 import { STACK_LAYERS } from "@/lib/stack";
 import { techLabel } from "@/lib/tech";
 
 export const alt =
-  "Wubshet Zeleke, full-stack engineer for SaaS founders and growing businesses: 4+ years, 100% Job Success on Upwork and 2,500+ hours with one client, with a stack of interface, server and data technologies.";
+  "Wubshet Zeleke, full-stack engineer for SaaS founders and growing businesses: shipping since 2022, 100% Job Success on Upwork and 2,500+ hours with one client, with a stack of interface, server and data technologies.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -38,9 +37,9 @@ export default async function Image() {
     items: layer.items.slice(0, CHIPS_PER_LAYER).map(techLabel),
   }));
 
-  // Same numbers as the hero. The image is built at deploy time.
+  // Same numbers as the hero.
   const stats = [
-    { value: `${yearsOfExperience(new Date())}+`, label: "years" },
+    { value: "2022", label: "shipping since" },
     { value: "100%", label: "Job Success" },
     { value: "2,500+", label: "hours with one client" },
   ];

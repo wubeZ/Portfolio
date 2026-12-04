@@ -161,14 +161,3 @@ export function formatDuration(job: Experience, now: Date): string {
   if (months) parts.push(`${months} mo${months === 1 ? "" : "s"}`);
   return parts.join(" ");
 }
-
-// Whole years since the earliest role started, for the hero's "4+ years".
-export function yearsOfExperience(now: Date): number {
-  const earliest = experience
-    .map((job) => parseMonth(job.startDate))
-    .reduce((a, b) => (a.year * 12 + a.month <= b.year * 12 + b.month ? a : b));
-  const months =
-    (now.getUTCFullYear() - earliest.year) * 12 +
-    (now.getUTCMonth() + 1 - earliest.month);
-  return Math.floor(months / 12);
-}
