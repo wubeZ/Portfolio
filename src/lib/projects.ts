@@ -42,6 +42,28 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "Chairside",
+    context: "Open source · 2026",
+    description:
+      "A multi-tenant CRM for salon companies, from single salons to chains. It covers the appointment calendar, client records, online booking, payments and reports.",
+    highlights: [
+      "Keeps each company's data separate with PostgreSQL row-level security. The app connects as a role that can't bypass it, so a query that forgets a filter returns nothing. 59 tests check the isolation.",
+      "Blocks double-booking in the database with an exclusion constraint. Times are stored in UTC and shown in each location's time zone.",
+      "About 460 unit and database tests and 130 Playwright tests run in CI on every push, including axe accessibility scans in light and dark mode.",
+    ],
+    techUsed: [
+      "SvelteKit",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Drizzle",
+      "Playwright",
+      "Vitest",
+      "Docker",
+    ],
+    githubLink: "https://github.com/wubeZ/chairside",
+  },
+  {
     title: "QuickSync",
     context: "Product at The Quick Company · 2024",
     description:
