@@ -50,7 +50,7 @@ export const experience: Experience[] = [
       {
         client: "Other clients",
         detail:
-          "SvelteKit and Sanity CMS builds, Python and Django backends, and Node.js API fixes.",
+          "SvelteKit and Sanity CMS builds, Python and Django backends, and Node.js API fixes. Short fixed-scope jobs taken outside working hours alongside employed roles.",
       },
     ],
     techUsed: [
@@ -69,6 +69,7 @@ export const experience: Experience[] = [
   {
     role: "Software Engineer",
     company: "Loret Consulting PLC",
+    employmentType: "Part-time",
     location: "Remote",
     startDate: "2025-01",
     endDate: "2025-05",
@@ -96,7 +97,7 @@ export const experience: Experience[] = [
   {
     role: "Head of Education and Software Developer",
     company: "A2SV | Africa to Silicon Valley",
-    employmentType: "Full-time",
+    employmentType: "Part-time",
     location: "Addis Ababa, Ethiopia · Hybrid",
     startDate: "2022-12",
     endDate: "2024-10",
@@ -159,15 +160,4 @@ export function formatDuration(job: Experience, now: Date): string {
   if (years) parts.push(`${years} yr${years === 1 ? "" : "s"}`);
   if (months) parts.push(`${months} mo${months === 1 ? "" : "s"}`);
   return parts.join(" ");
-}
-
-// Whole years since the earliest role started, for the hero's "4+ years".
-export function yearsOfExperience(now: Date): number {
-  const earliest = experience
-    .map((job) => parseMonth(job.startDate))
-    .reduce((a, b) => (a.year * 12 + a.month <= b.year * 12 + b.month ? a : b));
-  const months =
-    (now.getUTCFullYear() - earliest.year) * 12 +
-    (now.getUTCMonth() + 1 - earliest.month);
-  return Math.floor(months / 12);
 }

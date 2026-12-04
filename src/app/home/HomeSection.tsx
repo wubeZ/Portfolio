@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { yearsOfExperience } from "@/lib/experience";
 import {
   BOOKING_URL,
   email,
@@ -16,11 +15,8 @@ const toItems = (names: string[]): StackItem[] =>
   names.map((name) => ({ key: techKey(name), label: techLabel(name) }));
 
 const HomeSection = () => {
-  // The page is regenerated every few days, so the year count stays current.
-  const years = yearsOfExperience(new Date());
-
   const stats = [
-    { value: `${years}+`, label: "years of experience" },
+    { value: "Since 2022", label: "shipping production code" },
     { value: "100%", label: "Job Success on Upwork" },
     { value: "2,500+", label: "hours with one client" },
   ];
