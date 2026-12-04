@@ -69,11 +69,11 @@ export const projects: Project[] = [
     description:
       "Multichannel inventory sync for online sellers. Sell an item on one shop and its stock updates on the others.",
     highlights: [
-      "Built the Wix and WooCommerce integrations, which sync inventory, products and orders with the other channels.",
+      "Built the Wix integration, which syncs inventory, products and orders with the other channels.",
       "Worked with the team on Redis-based locking that fixed race conditions in stock updates.",
       "It connects 13 platforms, including Shopify, Amazon, Etsy and eBay, and more than 27,000 sellers use it.",
     ],
-    techUsed: ["Django", "Python", "Redis", "WooCommerce", "Wix"],
+    techUsed: ["Django", "Python", "Redis", "Wix"],
     siteLink: "https://quicksync.pro",
   },
   {
