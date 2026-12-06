@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/site";
 
 const TITLE = "Wubshet Zeleke - Full-stack engineer";
 const DESCRIPTION =
-  "Full-stack engineer for SaaS founders and growing businesses. SvelteKit, FastAPI and Django. Top Rated Plus on Upwork.";
+  "Full-stack engineer for SaaS founders and growing businesses. SvelteKit, TypeScript and PostgreSQL. Top Rated Plus on Upwork.";
 
 // Browser toolbar color, matching the canvas color of each theme.
 export const viewport: Viewport = {

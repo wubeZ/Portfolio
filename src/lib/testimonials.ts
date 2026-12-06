@@ -7,13 +7,13 @@ export interface Testimonial {
   date: string;
 }
 
-// The short review shown in the hero. It comes from the longest engagement,
-// whose end clients stay private, so it's credited to the kind of work.
+// The short review shown in the hero: the first sentence of a review about
+// delivery, word for word.
 export const featuredReview = {
   quote:
-    "Awesome developer - knowledgeable, humble, always learning. Would love to collaborate again.",
-  credit: "Fintech and real estate platforms, through an agency in Latvia",
-  engagement: "16-month engagement, 2,500+ hours",
+    "He delivered excellent results ahead of schedule, with clean, well-structured code and great attention to detail.",
+  credit: "SvelteKit frontend feature",
+  engagement: "Upwork review, Apr 2025",
 };
 
 // Shown next to the hero quote. Every rated Upwork job so far is 5 stars.
@@ -38,14 +38,14 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "Not only did Wubshet meet my expectations, he exceeded them! His attention to detail and problem-solving skills made the entire process smooth and stress-free.",
-    job: "Full-stack build, SvelteKit and PostgreSQL",
-    date: "Mar 2025",
+      "Awesome developer - knowledgeable, humble, always learning. Would love to collaborate again.",
+    job: "Fintech and real estate platforms, through an agency in Latvia",
+    date: "Oct 2025",
   },
   {
     quote:
-      "He delivered excellent results ahead of schedule, with clean, well-structured code and great attention to detail. Communication was smooth and professional throughout the project.",
-    job: "SvelteKit frontend feature",
-    date: "Apr 2025",
+      "Not only did Wubshet meet my expectations, he exceeded them! His attention to detail and problem-solving skills made the entire process smooth and stress-free.",
+    job: "Full-stack build, SvelteKit and PostgreSQL",
+    date: "Mar 2025",
   },
 ];
