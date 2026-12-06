@@ -18,6 +18,9 @@ export interface StackLayer {
 
 interface Props {
   layers: StackLayer[];
+  // "column" steps the slabs down and to the right (the hero). "row" sets
+  // them side by side, stepping down, as a filter above the project list.
+  layout?: "column" | "row";
 }
 
 function TechChip({ item }: { item: StackItem }) {
@@ -53,16 +56,23 @@ function TechChip({ item }: { item: StackItem }) {
   );
 }
 
-// The hero's picture of "full-stack": the layers worked in, top to bottom,
-// drawn as stepped slabs. Selecting a technology filters roles and projects in
-// place; the summary bar at the bottom of the screen links to the results.
-export default function StackDiagram({ layers }: Props) {
+// The layers I work in, drawn as stepped slabs above the project list.
+// Selecting a technology filters roles and projects in place; the summary bar
+// at the bottom of the screen links to the results.
+export default function StackDiagram({ layers, layout = "column" }: Props) {
+  const row = layout === "row";
   return (
     <figure aria-labelledby="stack-caption" className="w-full">
       <figcaption id="stack-caption" className="mb-5 text-sm text-muted">
         Select a technology to see where I&apos;ve used it.
       </figcaption>
-      <ol className="space-y-5">
+      <ol
+        className={
+          row
+            ? "grid gap-5 md:grid-cols-3 md:items-start md:gap-4"
+            : "space-y-5"
+        }
+      >
         {layers.map((layer, index) => (
           <li
             key={layer.name}
@@ -72,7 +82,11 @@ export default function StackDiagram({ layers }: Props) {
                 animationDelay: `${150 + index * 140}ms`,
               } as CSSProperties
             }
-            className="relative ml-[calc(var(--step)*1.5rem)] rounded-xl border border-line bg-surface p-4 motion-safe:animate-slab-in sm:ml-[calc(var(--step)*2.25rem)] sm:p-5"
+            className={`relative rounded-xl border border-line bg-surface p-4 motion-safe:animate-slab-in sm:p-5 ${
+              row
+                ? "ml-[calc(var(--step)*1.5rem)] md:ml-0 md:mt-[calc(var(--step)*0.75rem)]"
+                : "ml-[calc(var(--step)*1.5rem)] sm:ml-[calc(var(--step)*2.25rem)]"
+            }`}
           >
             <p className="flex flex-wrap items-baseline justify-between gap-x-3">
               <span className="text-sm font-semibold">{layer.name}</span>

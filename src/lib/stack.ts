@@ -1,6 +1,7 @@
-// The core stack shown in the hero and the share image. Kept short on
-// purpose: the tools I'm hired for, not every tool I've used. `builds` says
-// what I deliver at each layer, for readers who don't know the tools.
+// The core stack, shown as the filter above Selected work and on the share
+// image. Kept short on purpose: the tools I'm hired for, not every tool I've
+// used. `builds` says what I deliver at each layer, for readers who don't know
+// the tools.
 export const STACK_LAYERS = [
   {
     name: "Interface",

@@ -6,6 +6,22 @@ export interface Testimonial {
   date: string;
 }
 
+// The short review shown in the hero. It comes from the longest engagement,
+// whose end clients stay private, so it's credited to the kind of work.
+export const featuredReview = {
+  quote:
+    "Awesome developer - knowledgeable, humble, always learning. Would love to collaborate again.",
+  credit: "Fintech and real estate platforms, through an agency in Latvia",
+  engagement: "16-month engagement, 2,500+ hours",
+};
+
+// Shown next to the hero quote. Every rated Upwork job so far is 5 stars.
+export const UPWORK_RECORD = [
+  "Top Rated Plus",
+  "100% Job Success",
+  "9 five-star reviews",
+];
+
 export const testimonials: Testimonial[] = [
   {
     quote:
