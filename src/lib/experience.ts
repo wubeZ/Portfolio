@@ -50,7 +50,7 @@ export const experience: Experience[] = [
       {
         client: "Other clients",
         detail:
-          "SvelteKit and Sanity CMS builds, Python and Django backends, and Node.js API fixes. Short fixed-scope jobs taken outside working hours alongside employed roles.",
+          "SvelteKit and Sanity CMS builds, Python and Django backends, and Node.js API fixes, as short fixed-scope jobs.",
       },
     ],
     techUsed: [
