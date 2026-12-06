@@ -7,6 +7,9 @@ export interface Project {
   // Who the work was for and when, shown under the title, e.g.
   // "Client work · 2025–2026".
   context: string;
+  // The result in plain words, for readers who don't know the tools. Always
+  // shown; the highlights sit behind "How it's built".
+  outcome?: string;
   highlights: string[];
   techUsed: string[];
   githubLink?: string;

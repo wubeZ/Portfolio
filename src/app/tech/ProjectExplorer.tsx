@@ -28,7 +28,10 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
         <ul className="-mt-8 divide-y divide-line">
           {visible.map((project) => (
             <li key={project.title}>
-              <ProjectRow {...project} />
+              <ProjectRow
+                {...project}
+                featured={project.title === projects[0].title}
+              />
             </li>
           ))}
         </ul>
