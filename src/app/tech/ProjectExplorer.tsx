@@ -20,7 +20,14 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
       {selected && selected.projects === 0 && (
         <p className="text-muted">
           No projects with {selected.label} here yet. It&apos;s used in{" "}
-          {describeUsage(selected)} under Experience.
+          {describeUsage(selected)} under{" "}
+          <a
+            href="#experience"
+            className="underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+          >
+            Experience
+          </a>
+          .
         </p>
       )}
 

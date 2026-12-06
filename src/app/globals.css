@@ -82,6 +82,10 @@
 }
 
 @layer base {
+  html[data-filter-bar] body {
+    padding-bottom: 5.5rem;
+  }
+
   html {
     scroll-behavior: smooth;
     /* The navbar's height, so a section's top border lands on the navbar's

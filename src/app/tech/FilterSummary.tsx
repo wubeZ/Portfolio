@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { FiX } from "react-icons/fi";
 import { describeUsage, plural } from "@/lib/tech";
 import { useTechFilter } from "./TechFilter";
@@ -20,6 +21,12 @@ function SectionLink({ id, children }: { id: string; children: string }) {
 export default function FilterSummary() {
   const { selected, select } = useTechFilter();
 
+  // Room at the bottom of the page while the bar shows, so it never covers
+  // the footer's last lines.
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-filter-bar", !!selected);
+  }, [selected]);
+
   return (
     <>
       {/* Always mounted, so screen readers announce each change of filter. */}
@@ -28,8 +35,6 @@ export default function FilterSummary() {
           ? `Showing where ${selected.label} is used: ${describeUsage(selected)}.`
           : ""}
       </p>
-      {/* Room at the end of the page, so the bar never covers the last lines. */}
-      {selected && <div aria-hidden className="h-24" />}
       {selected && (
         <Bar
           label={selected.label}
