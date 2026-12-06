@@ -6,26 +6,22 @@ import {
   linkedin,
   RESUME_URL,
 } from "@/lib/socials";
-import { STACK_LAYERS } from "@/lib/stack";
 import { techKey, techLabel } from "@/lib/tech";
 import SocialLinks from "../components/SocialLinks";
-import StackDiagram, { StackItem } from "../tech/StackDiagram";
+import { StackItem } from "../tech/StackDiagram";
+import HeroProof from "./HeroProof";
 
-const toItems = (names: string[]): StackItem[] =>
+export const toItems = (names: string[]): StackItem[] =>
   names.map((name) => ({ key: techKey(name), label: techLabel(name) }));
 
+// Who I am and who I work for on the left, a client's words on the right.
+// On phones the review comes before the buttons, so it's read before the ask.
 const HomeSection = () => {
-  const stats = [
-    { value: "Since 2022", label: "shipping production code" },
-    { value: "100%", label: "Job Success on Upwork" },
-    { value: "2,500+", label: "hours with one client" },
-  ];
-
   return (
     <section
       id="home"
       aria-label="Introduction"
-      className="container-page grid items-center gap-16 pb-16 pt-14 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-16"
+      className="container-page grid gap-x-16 gap-y-10 pb-16 pt-14 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_minmax(0,26rem)] lg:grid-rows-[auto_auto]"
     >
       <div className="min-w-0">
         <h1 className="text-[clamp(2.5rem,5.5vw,3.5rem)] font-bold leading-[0.95] tracking-[-0.03em]">
@@ -41,50 +37,33 @@ const HomeSection = () => {
           behind it. Most recently, lending and investment platforms for fintech
           and real estate clients.
         </p>
-
-        <dl className="mt-9 grid max-w-lg grid-cols-3 gap-x-6 border-t border-line pt-6">
-          {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse justify-end">
-              <dt className="mt-1 text-sm leading-snug text-muted">
-                {stat.label}
-              </dt>
-              <dd className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
-                {stat.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-6">
-          <div className="flex gap-3">
-            <Link
-              href={BOOKING_URL}
-              target="_blank"
-              className="rounded-md bg-ink px-5 py-3 font-semibold text-canvas transition-colors hover:bg-ink/85"
-            >
-              Book a call
-            </Link>
-            {/* A plain link, since the résumé is a file rather than a page. */}
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md border border-line px-5 py-3 font-semibold transition-colors hover:border-ink"
-            >
-              Resume
-            </a>
-          </div>
-          <SocialLinks socials={[email, linkedin, github]} />
-        </div>
       </div>
 
-      <StackDiagram
-        layers={STACK_LAYERS.map((layer) => ({
-          name: layer.name,
-          builds: layer.builds,
-          items: toItems(layer.items),
-        }))}
-      />
+      <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+        <HeroProof />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-6">
+        <div className="flex gap-3">
+          <Link
+            href={BOOKING_URL}
+            target="_blank"
+            className="rounded-md bg-ink px-5 py-3 font-semibold text-canvas transition-colors hover:bg-ink/85"
+          >
+            Book a call
+          </Link>
+          {/* A plain link, since the résumé is a file rather than a page. */}
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-md border border-line px-5 py-3 font-semibold transition-colors hover:border-ink"
+          >
+            Resume
+          </a>
+        </div>
+        <SocialLinks socials={[email, linkedin, github]} />
+      </div>
     </section>
   );
 };

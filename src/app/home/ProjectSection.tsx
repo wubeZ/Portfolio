@@ -4,14 +4,22 @@ import { FiGithub } from "react-icons/fi";
 import Section from "../components/Section";
 import ProjectExplorer from "../tech/ProjectExplorer";
 import { Project } from "@/lib/types";
+import { ReactNode } from "react";
 
-const ProjectSection = ({ projects }: { projects: Project[] }) => {
+const ProjectSection = ({
+  projects,
+  filter,
+}: {
+  projects: Project[];
+  filter?: ReactNode;
+}) => {
   return (
     <Section
       id="projects"
       title="Selected work"
       intro="What each project is, what I built, and where to see it."
     >
+      {filter && <div className="mb-16">{filter}</div>}
       <ProjectExplorer projects={projects} />
       <Link
         href="https://github.com/wubeZ"

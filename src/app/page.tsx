@@ -1,4 +1,6 @@
-import HomeSection from "./home/HomeSection";
+import HomeSection, { toItems } from "./home/HomeSection";
+import StackDiagram from "./tech/StackDiagram";
+import { STACK_LAYERS } from "@/lib/stack";
 import AboutSection from "./home/AboutSection";
 import ExperienceSection from "./home/ExperienceSection";
 import ProjectSection from "./home/ProjectSection";
@@ -32,7 +34,19 @@ export default function Home() {
     <TechFilterProvider usage={countTechUsage(experience, projects)}>
       <PersonJsonLd />
       <HomeSection />
-      <ProjectSection projects={projects} />
+      <ProjectSection
+        projects={projects}
+        filter={
+          <StackDiagram
+            layout="row"
+            layers={STACK_LAYERS.map((layer) => ({
+              name: layer.name,
+              builds: layer.builds,
+              items: toItems(layer.items),
+            }))}
+          />
+        }
+      />
       <TestimonialsSection />
       <ExperienceSection />
       <AboutSection />
