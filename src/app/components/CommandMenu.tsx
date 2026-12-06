@@ -78,6 +78,17 @@ interface Props {
 
 // A keyboard-first way around the site: jump to a section, open a project,
 // filter by technology, copy the email address or switch the theme.
+const GROUP_ORDER = [
+  "Go to",
+  "Contact",
+  "Projects",
+  "Filter by skill",
+  "Settings",
+];
+
+// The navbar's shortcut hint opens the menu with this event.
+export const OPEN_COMMAND_MENU = "open-command-menu";
+
 export default function CommandMenu({ projects }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -98,6 +109,7 @@ export default function CommandMenu({ projects }: Props) {
       ...[
         ["home", "Top"],
         ["projects", "Selected work"],
+        ["reviews", "Reviews"],
         ["experience", "Experience"],
         ["about", "About"],
         ["contact", "Contact"],
@@ -196,7 +208,10 @@ export default function CommandMenu({ projects }: Props) {
         command,
       ]);
     }
-    return [...byName];
+    // Actions a visitor came for come before the long skill list.
+    return [...byName].sort(
+      ([a], [b]) => GROUP_ORDER.indexOf(a) - GROUP_ORDER.indexOf(b),
+    );
   }, [results]);
 
   useEffect(() => {
@@ -215,8 +230,10 @@ export default function CommandMenu({ projects }: Props) {
       }
     };
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener(OPEN_COMMAND_MENU, open);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener(OPEN_COMMAND_MENU, open);
     };
   }, []);
 

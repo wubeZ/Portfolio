@@ -6,11 +6,13 @@ import { AiOutlineClose } from "react-icons/ai";
 import { BiMenuAltRight } from "react-icons/bi";
 import { useActiveSection } from "../hooks/useActiveSection";
 import { useClickOutside } from "../hooks/useClickOutside";
+import ShortcutHint from "./ShortcutHint";
 import ThemeToggle from "../theme/ThemeToggle";
 import { BOOKING_URL } from "@/lib/socials";
 
 const menuItems = [
   { id: "projects", label: "Work" },
+  { id: "reviews", label: "Reviews" },
   { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
@@ -42,7 +44,7 @@ const Navbar = () => {
       >
         <Link
           href="/#main"
-          className="text-base font-semibold tracking-[-0.01em] transition-colors hover:text-muted"
+          className="-my-2 py-2.5 text-base font-semibold tracking-[-0.01em] transition-colors hover:text-muted"
         >
           Wubshet Zeleke
         </Link>
@@ -112,6 +114,7 @@ const Navbar = () => {
               </ul>
             )}
           </nav>
+          <ShortcutHint />
           <ThemeToggle />
           {/* The main action stays one click away. Hidden below 360px, where it
               doesn't fit next to the name; the hero's button is just below. */}

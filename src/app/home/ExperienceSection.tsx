@@ -95,41 +95,43 @@ export default function ExperienceSection() {
                   {` · ${job.location}`}
                 </p>
 
-                {job.summary && (
-                  <p className="mt-4 leading-relaxed text-muted">
-                    {job.summary}
-                  </p>
-                )}
-                <Highlights
-                  items={job.highlights}
-                  className="mt-3 max-w-[65ch]"
-                />
-                {job.engagements && (
-                  <ul className="mt-5 space-y-4 border-l border-line pl-4">
-                    {job.engagements.map((engagement) => (
-                      <li key={engagement.client}>
-                        <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                          <span className="font-medium">
-                            {engagement.client}
-                          </span>
-                          {engagement.startDate && (
-                            <span className="font-mono text-[0.8125rem] text-muted">
-                              {formatMonth(engagement.startDate)} -{" "}
-                              {engagement.endDate
-                                ? formatMonth(engagement.endDate)
-                                : "Present"}
+                <div className="role-details">
+                  {job.summary && (
+                    <p className="mt-4 leading-relaxed text-muted">
+                      {job.summary}
+                    </p>
+                  )}
+                  <Highlights
+                    items={job.highlights}
+                    className="mt-3 max-w-[65ch]"
+                  />
+                  {job.engagements && (
+                    <ul className="mt-5 space-y-4 border-l border-line pl-4">
+                      {job.engagements.map((engagement) => (
+                        <li key={engagement.client}>
+                          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                            <span className="font-medium">
+                              {engagement.client}
                             </span>
-                          )}
-                        </p>
-                        <p className="mt-1.5 max-w-[65ch] leading-relaxed text-muted">
-                          {engagement.detail}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                            {engagement.startDate && (
+                              <span className="font-mono text-[0.8125rem] text-muted">
+                                {formatMonth(engagement.startDate)} -{" "}
+                                {engagement.endDate
+                                  ? formatMonth(engagement.endDate)
+                                  : "Present"}
+                              </span>
+                            )}
+                          </p>
+                          <p className="mt-1.5 max-w-[65ch] leading-relaxed text-muted">
+                            {engagement.detail}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
-                <TechList items={job.techUsed} className="mt-4" />
+                  <TechList items={job.techUsed} className="mt-4" />
+                </div>
               </div>
             </RoleItem>
           );
