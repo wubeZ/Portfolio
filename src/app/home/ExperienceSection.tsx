@@ -9,7 +9,7 @@ import {
 } from "@/lib/experience";
 
 // Sits beside the role title rather than inside it, so the heading's text is
-// just the role. py-1.5 gives the link a 24px tap target.
+// just the role. The link gets a 44px tap area through hit-area.
 const BADGE =
   "inline-block rounded-full border border-line px-2 py-1.5 font-mono text-xs leading-none font-medium text-ink";
 
@@ -80,7 +80,7 @@ export default function ExperienceSection() {
                         href={job.badgeLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`${BADGE} transition-colors hover:border-ink`}
+                        className={`${BADGE} hit-area transition-colors hover:border-ink`}
                       >
                         {job.badge}
                       </a>

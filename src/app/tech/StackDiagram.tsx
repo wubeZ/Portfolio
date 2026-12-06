@@ -69,7 +69,7 @@ export default function StackDiagram({ layers }: Props) {
       onToggle={(event) => setOpened(event.currentTarget.open)}
       className="group"
     >
-      <summary className="-mx-1 inline-flex cursor-pointer list-none items-center gap-1.5 rounded px-1 py-2.5 text-sm font-semibold text-muted transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
+      <summary className="hit-area -mx-1 inline-flex cursor-pointer list-none items-center gap-1.5 rounded px-1 py-2.5 text-sm font-semibold text-muted transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
         <FiChevronRight
           aria-hidden
           className="transition-transform duration-200 group-open:rotate-90 motion-reduce:transition-none"

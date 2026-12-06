@@ -45,7 +45,7 @@ const ContactSection = () => {
         </div>
         <a
           href={email.link}
-          className="text-lg font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
+          className="hit-area text-lg font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
         >
           {EMAIL_ADDRESS}
         </a>
