@@ -33,9 +33,8 @@ const HomeSection = () => {
           Full-stack engineer for SaaS founders and growing businesses
         </p>
         <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">
-          I build products in SvelteKit and TypeScript on PostgreSQL, with
-          Node.js or Django on the server. Recent work includes lending and
-          investment platforms for fintech and real estate clients.
+          I build new products, take over existing apps, and join small teams
+          for the long term. My working day overlaps with Europe&apos;s.
         </p>
       </div>
 
