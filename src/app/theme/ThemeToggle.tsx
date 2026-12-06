@@ -18,7 +18,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={() => setTheme(getTheme() === "light" ? "dark" : "light")}
       aria-label={theme ? `Switch to ${next} theme` : "Switch color theme"}
-      className="rounded-md p-2 text-xl text-muted transition-colors hover:text-ink"
+      className="hit-area rounded-md p-2 text-xl text-muted transition-colors hover:text-ink"
     >
       {/* CSS picks the icon, so it's right before React knows the theme. */}
       <FiSun aria-hidden className="light:hidden" />

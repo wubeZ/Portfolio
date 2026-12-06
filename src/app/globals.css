@@ -148,3 +148,19 @@
     padding-inline: 2rem;
   }
 }
+
+/* Grows a small control's tap area to at least 44px without changing how it
+   looks. Uses ::before, so it can sit on links that draw an ::after. */
+@utility hit-area {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    transform: translate(-50%, -50%);
+  }
+}
