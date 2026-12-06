@@ -24,7 +24,7 @@ export default function CopyEmail({ address }: { address: string }) {
     <span className="inline-flex items-center gap-1">
       <a
         href={`mailto:${address}`}
-        className="-my-2 py-2 transition-colors hover:text-ink"
+        className="hit-area -my-2 py-2 transition-colors hover:text-ink"
       >
         {address}
       </a>

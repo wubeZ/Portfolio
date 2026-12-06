@@ -48,9 +48,13 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
       )}
       {more.length > 0 && (
         <div className={main.length > 0 ? "mt-10" : ""}>
-          <h3 className="border-b border-line pb-3 text-sm font-semibold text-muted">
-            More projects
-          </h3>
+          {/* Without main rows above, the label would head an otherwise
+              unsplit list, so the rows just continue. */}
+          {main.length > 0 && (
+            <h3 className="border-b border-line pb-3 text-sm font-semibold text-muted">
+              More projects
+            </h3>
+          )}
           <ul className="divide-y divide-line">
             {more.map((project) => (
               <li key={project.title}>

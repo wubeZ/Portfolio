@@ -25,13 +25,12 @@ export default function TechList({ items, className = "" }: Props) {
         const usage = getUsage(key);
         return (
           <li key={item}>
-            {/* relative z-10 keeps it above the stretched link on project cards. */}
             <button
               type="button"
               aria-pressed={pressed}
               title={usage ? `Used in ${describeUsage(usage)}` : undefined}
               onClick={() => select(pressed ? null : key)}
-              className={`relative z-10 min-w-6 py-2 underline decoration-line decoration-dotted underline-offset-4 transition-colors hover:text-ink hover:decoration-ink hover:decoration-solid ${
+              className={`min-w-6 py-2 underline decoration-line decoration-dotted underline-offset-4 transition-colors hover:text-ink hover:decoration-ink hover:decoration-solid ${
                 pressed ? "font-medium text-accent hover:text-accent" : ""
               }`}
             >

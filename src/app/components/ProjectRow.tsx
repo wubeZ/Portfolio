@@ -45,7 +45,7 @@ export default function ProjectRow({
             <Link
               href={href}
               target="_blank"
-              className="decoration-line underline-offset-4 hover:underline"
+              className="hit-area decoration-line underline-offset-4 hover:underline"
             >
               {title}
             </Link>
