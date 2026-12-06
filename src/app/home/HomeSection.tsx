@@ -1,7 +1,9 @@
+import Image from "next/image";
 import { BOOKING_URL, RESUME_URL } from "@/lib/socials";
 import { techKey, techLabel } from "@/lib/tech";
 import { StackItem } from "../tech/StackDiagram";
 import HeroProof from "./HeroProof";
+import portrait from "./portrait.jpg";
 
 export const toItems = (names: string[]): StackItem[] =>
   names.map((name) => ({ key: techKey(name), label: techLabel(name) }));
@@ -16,11 +18,21 @@ const HomeSection = () => {
       className="container-page grid gap-x-16 gap-y-10 pb-16 pt-14 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_minmax(0,26rem)] lg:grid-rows-[auto_auto]"
     >
       <div className="min-w-0">
-        <h1 className="text-[clamp(2.5rem,5.5vw,3.5rem)] font-bold leading-[0.95] tracking-[-0.03em]">
-          Wubshet
-          <br />
-          Zeleke
-        </h1>
+        <div className="flex items-center gap-5 sm:gap-6">
+          {/* The name sits right beside it, so the photo needs no alt text. */}
+          <Image
+            src={portrait}
+            alt=""
+            loading="eager"
+            sizes="(min-width: 640px) 6rem, 5rem"
+            className="size-20 shrink-0 rounded-full border border-line object-cover sm:size-24"
+          />
+          <h1 className="text-[clamp(2.5rem,5.5vw,3.5rem)] font-bold leading-[0.95] tracking-[-0.03em]">
+            Wubshet
+            <br />
+            Zeleke
+          </h1>
+        </div>
         <p className="mt-7 max-w-[30ch] text-balance text-2xl font-semibold leading-tight tracking-[-0.015em] sm:text-[2rem]">
           Full-stack engineer for SaaS founders and growing businesses
         </p>
