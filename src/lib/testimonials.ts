@@ -1,5 +1,6 @@
-// Client reviews from Upwork. Upwork doesn't show client names, so each one
-// is credited with the job it came from.
+// Client reviews from Upwork, newest first. Upwork doesn't show client names,
+// so each one is credited with the kind of work. Longer reviews are shown as
+// two sentences that run together in the original, word for word.
 export interface Testimonial {
   quote: string;
   job: string;
@@ -26,13 +27,25 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "Wubshet is highly skilled, reliable, and a pleasure to work with. He delivered excellent work, went above and beyond, and communicated exceptionally well.",
-    job: "SvelteKit and Sanity CMS project",
+    job: "SvelteKit and Sanity CMS build",
     date: "Nov 2026",
   },
   {
     quote:
-      "Quickly understood the project and delivered high-quality results ahead of time.",
-    job: "Python engineering project",
-    date: "Oct 2024",
+      "The work was completed on time and met the agreed requirements. Communication was straightforward throughout the multiple projects Wubshet worked on. Overall a reliable person - would work with again.",
+    job: "Fintech and real estate platforms, through an agency in Latvia",
+    date: "Jun 2026",
+  },
+  {
+    quote:
+      "Not only did Wubshet meet my expectations, he exceeded them! His attention to detail and problem-solving skills made the entire process smooth and stress-free.",
+    job: "Full-stack build, SvelteKit and PostgreSQL",
+    date: "Mar 2025",
+  },
+  {
+    quote:
+      "He delivered excellent results ahead of schedule, with clean, well-structured code and great attention to detail. Communication was smooth and professional throughout the project.",
+    job: "SvelteKit frontend feature",
+    date: "Apr 2025",
   },
 ];
