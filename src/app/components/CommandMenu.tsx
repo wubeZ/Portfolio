@@ -147,7 +147,10 @@ export default function CommandMenu({ projects }: Props) {
         label: project.title,
         hint: project.kind,
         icon: <FiExternalLink />,
-        run: () => openInNewTab(project.href),
+        run: () =>
+          project.href.startsWith("#")
+            ? scrollToSection(project.href.slice(1))
+            : openInNewTab(project.href),
       })),
       {
         id: "book-call",

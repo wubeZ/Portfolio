@@ -16,6 +16,12 @@ export const featuredReview = {
   engagement: "Upwork review, Apr 2025",
 };
 
+// The longest engagement, stated as facts at the top of the hero's proof.
+export const LONGEST_ENGAGEMENT = {
+  fact: "16 months and 2,500+ hours with one client, who renewed my contract twice.",
+  credit: "A fintech agency in Latvia, across three platforms",
+};
+
 // Shown next to the hero quote. Every rated Upwork job so far is 5 stars.
 export const UPWORK_RECORD = [
   "Top Rated Plus",
@@ -39,7 +45,7 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "Awesome developer - knowledgeable, humble, always learning. Would love to collaborate again.",
-    job: "Fintech and real estate platforms, through an agency in Latvia",
+    job: "Same agency, an earlier project phase",
     date: "Oct 2025",
   },
   {

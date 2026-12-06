@@ -1,26 +1,37 @@
 import { SiUpwork } from "react-icons/si";
 import { upwork } from "@/lib/socials";
-import { featuredReview, UPWORK_RECORD } from "@/lib/testimonials";
+import {
+  featuredReview,
+  LONGEST_ENGAGEMENT,
+  UPWORK_RECORD,
+} from "@/lib/testimonials";
 
-// A client's words and the Upwork record behind them: the proof a founder
-// looks for before booking a call.
+// The proof a founder looks for before booking a call: the longest
+// engagement as facts, a client's words, and the Upwork record behind them.
 export default function HeroProof() {
   return (
     <div className="min-w-0">
-      <figure>
-        <blockquote className="text-balance text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] sm:text-[1.625rem]">
+      <p className="text-balance text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] sm:text-[1.625rem]">
+        {LONGEST_ENGAGEMENT.fact}
+      </p>
+      <p className="mt-3 text-sm leading-snug text-muted">
+        {LONGEST_ENGAGEMENT.credit}
+      </p>
+
+      <figure className="mt-7 border-t border-line pt-6">
+        <blockquote className="text-lg leading-relaxed">
           &quot;{featuredReview.quote}&quot;
         </blockquote>
-        <figcaption className="mt-4 text-sm leading-snug text-muted">
-          {featuredReview.credit}
-          <span className="block">{featuredReview.engagement}</span>
+        <figcaption className="mt-3 text-sm leading-snug text-muted">
+          {featuredReview.credit} · {featuredReview.engagement}
         </figcaption>
       </figure>
+
       <a
         href={upwork.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="group mt-7 flex items-start gap-3 border-t border-line pt-5 text-sm"
+        className="group mt-6 flex items-start gap-3 text-sm"
       >
         <SiUpwork aria-hidden className="mt-0.5 shrink-0 text-base" />
         <span className="leading-snug">
