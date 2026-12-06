@@ -34,7 +34,7 @@ const HomeSection = () => {
         </p>
         <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">
           I build new products, take over existing apps, and join small teams
-          for the long term. My working day overlaps with Europe&apos;s.
+          for the long term.
         </p>
       </div>
 
