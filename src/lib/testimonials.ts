@@ -39,7 +39,7 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "The work was completed on time and met the agreed requirements. Communication was straightforward throughout the multiple projects Wubshet worked on. Overall a reliable person - would work with again.",
-    job: "Fintech and real estate platforms, through an agency in Latvia",
+    job: "Three platforms for a fintech agency in Latvia",
     date: "Jun 2026",
   },
   {
@@ -50,8 +50,8 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "Excellent work! Quickly understood the project and delivered high-quality results ahead of time. Highly skilled, efficient, and a pleasure to work with. Will definitely hire again!",
-    job: "Python backend work",
-    date: "Oct 2024",
+      "Wubshet is an exceptional developer. He was able to fix the issue immediately. Highly recommended, and I look forward to working with him again.",
+    job: "Node.js and Express API bug fixes",
+    date: "Feb 2024",
   },
 ];
