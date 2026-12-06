@@ -16,7 +16,7 @@ const TestimonialsSection = () => {
         {testimonials.map((testimonial) => (
           <li key={`${testimonial.job}-${testimonial.date}`}>
             <figure>
-              <blockquote className="text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
+              <blockquote className="-indent-[0.4em] text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
                 &quot;{testimonial.quote}&quot;
               </blockquote>
               <figcaption className="mt-5 text-sm text-muted">

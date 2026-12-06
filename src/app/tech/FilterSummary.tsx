@@ -82,7 +82,7 @@ function Bar({
           type="button"
           onClick={onClear}
           aria-label={`Clear the ${label} filter`}
-          className="rounded-full p-2 text-muted transition-colors hover:bg-canvas hover:text-ink"
+          className="hit-area rounded-full p-2 text-muted transition-colors hover:bg-canvas hover:text-ink"
         >
           <FiX aria-hidden />
         </button>

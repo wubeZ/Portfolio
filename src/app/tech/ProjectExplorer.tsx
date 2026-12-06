@@ -5,8 +5,8 @@ import { describeUsage, usesTech } from "@/lib/tech";
 import ProjectRow from "../components/ProjectRow";
 import { useTechFilter } from "./TechFilter";
 
-// The project list. A selected technology (from the hero, a project, a role or
-// the command menu) narrows it to the projects that use it.
+// The project list. A selected technology (from the filter row, the command
+// menu or a ?tech= link) narrows it to the projects that use it.
 export default function ProjectExplorer({ projects }: { projects: Project[] }) {
   const { selected } = useTechFilter();
 

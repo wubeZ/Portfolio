@@ -56,7 +56,7 @@ function TechChip({ item }: { item: StackItem }) {
 
 // The filter above the project list, folded into one line so the work comes
 // first. It opens on click, and stays open while a technology is selected
-// (from a chip, a project, a role, the command menu or a ?tech= link). The
+// (from a chip, the command menu or a ?tech= link). The
 // label of each layer carries what I build there as a tooltip.
 export default function StackDiagram({ layers }: Props) {
   const { selected } = useTechFilter();
