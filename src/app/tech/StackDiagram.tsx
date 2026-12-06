@@ -67,7 +67,7 @@ export default function StackDiagram({ layers }: Props) {
     <details
       open={open}
       onToggle={(event) => setOpened(event.currentTarget.open)}
-      className="group"
+      className="disclosure group"
     >
       <summary className="hit-area -mx-1 inline-flex cursor-pointer list-none items-center gap-1.5 rounded px-1 py-2.5 text-sm font-semibold text-muted transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
         <FiChevronRight

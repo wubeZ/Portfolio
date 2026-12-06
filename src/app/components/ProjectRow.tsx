@@ -86,7 +86,7 @@ export default function ProjectRow({
             ))}
           </ul>
         )}
-        <details className="group mt-4">
+        <details className="disclosure group mt-4">
           <summary className="hit-area -mx-1 inline-flex cursor-pointer list-none items-center gap-1.5 rounded px-1 py-2 text-sm font-semibold text-muted transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
             <FiChevronRight
               aria-hidden
