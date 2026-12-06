@@ -13,6 +13,9 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
   const visible = selected
     ? projects.filter((project) => usesTech(project, selected.key))
     : projects;
+  // The first three get full rows; the rest are listed lighter below them.
+  const main = visible.filter((project) => projects.indexOf(project) < 3);
+  const more = visible.filter((project) => projects.indexOf(project) >= 3);
 
   return (
     <div>
@@ -31,17 +34,31 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
         </p>
       )}
 
-      {visible.length > 0 && (
+      {main.length > 0 && (
         <ul className="-mt-8 divide-y divide-line">
-          {visible.map((project) => (
+          {main.map((project) => (
             <li key={project.title}>
               <ProjectRow
                 {...project}
-                featured={project.title === projects[0].title}
+                tier={project === projects[0] ? "featured" : "main"}
               />
             </li>
           ))}
         </ul>
+      )}
+      {more.length > 0 && (
+        <div className={main.length > 0 ? "mt-10" : ""}>
+          <h3 className="border-b border-line pb-3 text-sm font-semibold text-muted">
+            More projects
+          </h3>
+          <ul className="divide-y divide-line">
+            {more.map((project) => (
+              <li key={project.title}>
+                <ProjectRow {...project} tier="compact" />
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );

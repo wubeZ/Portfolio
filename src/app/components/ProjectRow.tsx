@@ -9,7 +9,8 @@ import TechList from "./TechList";
 // timeline: title, context and links on the left; what it is, the result in
 // plain words, any sub-projects and the tech on the right. The technical
 // details sit behind "How it's built", so the list stays short to scan.
-// Stacked on phones. The first project is the featured one.
+// Stacked on phones. "featured" gets more room; "compact" rows (the smaller
+// projects) keep their tech list inside "How it's built".
 export default function ProjectRow({
   title,
   context,
@@ -22,16 +23,22 @@ export default function ProjectRow({
   siteLabel,
   articleLink,
   outcome,
-  featured = false,
-}: Project & { featured?: boolean }) {
+  tier = "main",
+}: Project & { tier?: "featured" | "main" | "compact" }) {
   const href = siteLink || githubLink;
+  const compact = tier === "compact";
+  const tech = <TechList items={techUsed} className="mt-3" />;
 
   return (
-    <article className="grid gap-x-10 gap-y-4 py-8 md:grid-cols-[18rem_1fr]">
+    <article
+      className={`grid gap-x-10 gap-y-4 md:grid-cols-[18rem_1fr] ${
+        tier === "featured" ? "py-10" : compact ? "py-6" : "py-8"
+      }`}
+    >
       <div>
         <h3
           className={`font-semibold leading-snug tracking-[-0.01em] ${
-            featured ? "text-2xl" : "text-xl"
+            tier === "featured" ? "text-2xl" : compact ? "text-lg" : "text-xl"
           }`}
         >
           {href ? (
@@ -58,13 +65,17 @@ export default function ProjectRow({
           />
         ) : (
           <p className="mt-3 text-sm text-muted">
-            The clients stay private, so there&apos;s no public link.
+            Private client work, so there&apos;s no public link.
           </p>
         )}
       </div>
       <div className="max-w-xl">
-        <p className="leading-relaxed">{description}</p>
-        {outcome && <p className="mt-3 leading-relaxed">{outcome}</p>}
+        {/* The result is the part a founder reads for, so it carries the ink;
+            what the project is stays muted. */}
+        <p className="leading-relaxed text-muted">{description}</p>
+        {outcome && (
+          <p className="mt-2 font-medium leading-relaxed">{outcome}</p>
+        )}
         {parts && (
           <ul className="mt-4 space-y-2 border-l border-line pl-4 leading-relaxed">
             {parts.map((part) => (
@@ -84,8 +95,9 @@ export default function ProjectRow({
             How it&apos;s built
           </summary>
           <Highlights items={highlights} className="mt-2" />
+          {compact && tech}
         </details>
-        <TechList items={techUsed} className="mt-3" />
+        {!compact && tech}
       </div>
     </article>
   );
