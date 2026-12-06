@@ -1,6 +1,5 @@
 import Section from "../components/Section";
 import Highlights from "../components/Highlights";
-import TechList from "../components/TechList";
 import RoleItem from "../tech/RoleItem";
 import {
   experience,
@@ -131,8 +130,6 @@ export default function ExperienceSection() {
                       ))}
                     </ul>
                   )}
-
-                  <TechList items={job.techUsed} className="mt-4" />
                 </div>
               </div>
             </RoleItem>

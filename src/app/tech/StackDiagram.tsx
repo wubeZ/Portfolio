@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { FiChevronRight } from "react-icons/fi";
 import { describeUsage } from "@/lib/tech";
 import { useTechFilter } from "./TechFilter";
 
@@ -52,17 +54,32 @@ function TechChip({ item }: { item: StackItem }) {
   );
 }
 
-// The filter above the project list: the core stack as one light row of
-// chips, grouped by layer. Each layer's label carries what I build there as
-// a tooltip. Selecting a technology filters roles and projects in place; the
-// summary bar at the bottom of the screen links to the results.
+// The filter above the project list, folded into one line so the work comes
+// first. It opens on click, and stays open while a technology is selected
+// (from a chip, a project, a role, the command menu or a ?tech= link). The
+// label of each layer carries what I build there as a tooltip.
 export default function StackDiagram({ layers }: Props) {
+  const { selected } = useTechFilter();
+  const [opened, setOpened] = useState(false);
+  const open = opened || selected !== null;
+
   return (
-    <div role="group" aria-labelledby="stack-caption">
-      <p id="stack-caption" className="text-sm text-muted">
-        Filter by technology to see where I&apos;ve used it.
-      </p>
-      <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-4">
+    <details
+      open={open}
+      onToggle={(event) => setOpened(event.currentTarget.open)}
+      className="group"
+    >
+      <summary className="-mx-1 inline-flex cursor-pointer list-none items-center gap-1.5 rounded px-1 py-2.5 text-sm font-semibold text-muted transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
+        <FiChevronRight
+          aria-hidden
+          className="transition-transform duration-200 group-open:rotate-90 motion-reduce:transition-none"
+        />
+        Filter by technology
+      </summary>
+      <ul
+        aria-label="Technologies"
+        className="mt-3 flex flex-wrap gap-x-8 gap-y-4"
+      >
         {layers.map((layer) => (
           <li key={layer.name} className="flex flex-wrap items-center gap-2">
             <span
@@ -81,6 +98,6 @@ export default function StackDiagram({ layers }: Props) {
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 }
