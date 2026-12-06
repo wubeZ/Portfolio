@@ -47,14 +47,20 @@ export default function ProjectRow({
           )}
         </h3>
         <p className="mt-1 text-sm text-muted">{context}</p>
-        <ProjectLinks
-          title={title}
-          githubLink={githubLink}
-          siteLink={siteLink}
-          siteLabel={siteLabel}
-          articleLink={articleLink}
-          className="mt-3 flex-wrap gap-y-1"
-        />
+        {href || articleLink ? (
+          <ProjectLinks
+            title={title}
+            githubLink={githubLink}
+            siteLink={siteLink}
+            siteLabel={siteLabel}
+            articleLink={articleLink}
+            className="mt-3 flex-wrap gap-y-1"
+          />
+        ) : (
+          <p className="mt-3 text-sm text-muted">
+            The clients stay private, so there&apos;s no public link.
+          </p>
+        )}
       </div>
       <div className="max-w-xl">
         <p className="leading-relaxed">{description}</p>

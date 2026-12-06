@@ -70,9 +70,6 @@
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  /* Hero stack: each slab settles into place once, on page load. */
-  --animate-slab-in: slab-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-
   /* Command menu: a short fade and lift when it opens. */
   --animate-menu-in: menu-in 160ms ease-out;
 
@@ -82,16 +79,13 @@
       transform: translateY(6px) scale(0.98);
     }
   }
-
-  @keyframes slab-in {
-    from {
-      opacity: 0;
-      transform: translateY(-14px);
-    }
-  }
 }
 
 @layer base {
+  html[data-filter-bar] body {
+    padding-bottom: 5.5rem;
+  }
+
   html {
     scroll-behavior: smooth;
     /* The navbar's height, so a section's top border lands on the navbar's

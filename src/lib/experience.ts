@@ -1,6 +1,7 @@
 import { upwork } from "./socials";
 
-// Work history, newest first.
+// Work history, newest first. One line per role: the details are in the
+// projects above and in the résumé.
 
 export interface Experience {
   role: string;
@@ -38,21 +39,9 @@ export const experience: Experience[] = [
     startDate: "2024-02",
     badge: "Top Rated Plus",
     badgeLink: upwork.link,
+    summary:
+      "A 16-month engagement building fintech and real estate platforms, plus short SvelteKit, Django and Node.js jobs for other clients.",
     highlights: [],
-    engagements: [
-      {
-        client: "White Label Solution, Riga, Latvia",
-        startDate: "2025-03",
-        endDate: "2026-06",
-        detail:
-          "Lending and investment funding platforms for fintech and real estate clients. One engagement of more than 2,500 hours, kept on for each new project phase.",
-      },
-      {
-        client: "Other clients",
-        detail:
-          "SvelteKit and Sanity CMS builds, Python and Django backends, and Node.js API fixes, as short fixed-scope jobs.",
-      },
-    ],
     techUsed: [
       "SvelteKit",
       "TypeScript",
@@ -73,10 +62,9 @@ export const experience: Experience[] = [
     location: "Remote",
     startDate: "2025-01",
     endDate: "2025-05",
-    highlights: [
-      "Built and launched an SEO-optimized website that tripled event sign-ups.",
-      "Refined the UX with stakeholders, raising traffic by 30% and lowering bounce rates.",
-    ],
+    summary:
+      "Built and launched an SEO-optimized website that tripled event sign-ups and raised traffic by 30%.",
+    highlights: [],
     techUsed: ["Next.js", "Tailwind CSS"],
   },
   {
@@ -86,12 +74,9 @@ export const experience: Experience[] = [
     location: "Dubai, United Arab Emirates · Remote",
     startDate: "2024-03",
     endDate: "2024-12",
-    highlights: [
-      "Built the Wix integration for QuickSync, the company's Django platform that syncs inventory, products and orders across online stores.",
-      "Worked with the team on Redis-based locking that fixed race conditions in inventory updates, keeping stock consistent across sales channels.",
-      "Built an internal monitoring tool that detects data inconsistencies across platforms, cutting support tickets by 60%.",
-      "The platform served more than 10,000 users and synced 2.8 million products and 256,000 orders in 2024.",
-    ],
+    summary:
+      "Worked on QuickSync and built an internal monitoring tool that cut support tickets by 60%.",
+    highlights: [],
     techUsed: ["Django", "Python", "Redis", "Wix"],
   },
   {
@@ -101,11 +86,9 @@ export const experience: Experience[] = [
     location: "Addis Ababa, Ethiopia · Hybrid",
     startDate: "2022-12",
     endDate: "2024-10",
-    highlights: [
-      "Led frontend development.",
-      "Trained more than 60 students in two cohorts on React, TypeScript and competitive programming. Five got jobs at Big Tech companies, and a team placed 2nd in a national hackathon.",
-      "Automated student progress tracking by pulling LeetCode and Codeforces data with Python and Apps Script.",
-    ],
+    summary:
+      "Led frontend development and trained more than 60 students, five of whom got jobs at Big Tech companies.",
+    highlights: [],
     techUsed: ["React", "Next.js", "TypeScript", "Python"],
   },
   {
@@ -114,9 +97,9 @@ export const experience: Experience[] = [
     location: "Addis Ababa, Ethiopia · Hybrid",
     startDate: "2022-06",
     endDate: "2022-12",
-    highlights: [
+    summary:
       "Worked on Lab Connect, a platform that connects doctors with diagnostic labs, and built its search for nearby labs by test type and location.",
-    ],
+    highlights: [],
     techUsed: ["Node.js", "TypeScript", "MongoDB"],
   },
 ];

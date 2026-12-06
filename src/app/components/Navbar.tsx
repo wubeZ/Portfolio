@@ -13,8 +13,8 @@ import { BOOKING_URL } from "@/lib/socials";
 const menuItems = [
   { id: "projects", label: "Work" },
   { id: "reviews", label: "Reviews" },
-  { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 const sectionIds = menuItems.map((item) => item.id);

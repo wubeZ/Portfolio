@@ -28,7 +28,7 @@ function toMenuProject(project: Project): MenuProject[] {
 }
 
 // Work first, since that's what clients look for, then what clients say about
-// it, then the track record.
+// it, then who I am and the track record.
 export default function Home() {
   return (
     <TechFilterProvider usage={countTechUsage(experience, projects)}>
@@ -38,7 +38,6 @@ export default function Home() {
         projects={projects}
         filter={
           <StackDiagram
-            layout="row"
             layers={STACK_LAYERS.map((layer) => ({
               name: layer.name,
               builds: layer.builds,
@@ -48,8 +47,8 @@ export default function Home() {
         }
       />
       <TestimonialsSection />
-      <ExperienceSection />
       <AboutSection />
+      <ExperienceSection />
       <ContactSection />
       <CommandMenu projects={projects.flatMap(toMenuProject)} />
       <FilterSummary />

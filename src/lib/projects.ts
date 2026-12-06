@@ -49,7 +49,7 @@ export const projects: Project[] = [
     description:
       "A multi-tenant CRM for salon companies, from single salons to chains. It covers the appointment calendar, client records, online booking, payments and reports.",
     outcome:
-      "I built it from the requirements up, with each salon company's data kept separate from every other's.",
+      "About 590 tests run on every push, including checks that no salon company can see another's data.",
     highlights: [
       "Keeps each company's data separate with PostgreSQL row-level security. The app connects as a role that can't bypass it, so a query that forgets a filter returns nothing. 59 tests check the isolation.",
       "Blocks double-booking in the database with an exclusion constraint. Times are stored in UTC and shown in each location's time zone.",
@@ -87,9 +87,9 @@ export const projects: Project[] = [
     description:
       "A Chrome extension that shows which React component rendered the element under the pointer.",
     outcome:
-      "Hover any element on a React page and it names the component behind it, with no setup in the app.",
+      "Works on React 16 to 19, including Next.js server components, with no React DevTools or build plugin.",
     highlights: [
-      "Reads the React fiber from the hovered DOM node and follows its owner chain, so it works on React 16 to 19 without React DevTools and names Next.js server components.",
+      "Reads the React fiber from the hovered DOM node and follows its owner chain to name each component.",
       "Runs its script in the page's main world after a toolbar click, with only the activeTab and scripting permissions.",
       "Tested with Vitest against real React 16, 17, 18 and 19 and with Playwright in Chromium. Pushing a version tag runs the tests and publishes a GitHub release.",
     ],

@@ -78,9 +78,11 @@ interface Props {
 
 // A keyboard-first way around the site: jump to a section, open a project,
 // filter by technology, copy the email address or switch the theme.
+// Contact first, so "Book a call" is the highlighted result when the menu
+// opens, and the long skill list near the end.
 const GROUP_ORDER = [
-  "Go to",
   "Contact",
+  "Go to",
   "Projects",
   "Filter by skill",
   "Settings",
@@ -110,8 +112,8 @@ export default function CommandMenu({ projects }: Props) {
         ["home", "Top"],
         ["projects", "Selected work"],
         ["reviews", "Reviews"],
-        ["experience", "Experience"],
         ["about", "About"],
+        ["experience", "Experience"],
         ["contact", "Contact"],
       ].map(([id, label]) => ({
         id: `go-${id}`,
@@ -195,8 +197,14 @@ export default function CommandMenu({ projects }: Props) {
     ];
   }, [projects, usage, selected, select, theme]);
 
+  // Sorted by group, so the arrow keys move in the order the list shows.
   const results = useMemo(
-    () => commands.filter((command) => matches(command, query.trim())),
+    () =>
+      commands
+        .filter((command) => matches(command, query.trim()))
+        .sort(
+          (a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group),
+        ),
     [commands, query],
   );
   const active = results[Math.min(activeIndex, results.length - 1)];
@@ -208,10 +216,7 @@ export default function CommandMenu({ projects }: Props) {
         command,
       ]);
     }
-    // Actions a visitor came for come before the long skill list.
-    return [...byName].sort(
-      ([a], [b]) => GROUP_ORDER.indexOf(a) - GROUP_ORDER.indexOf(b),
-    );
+    return [...byName];
   }, [results]);
 
   useEffect(() => {
