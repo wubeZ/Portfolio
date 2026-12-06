@@ -40,7 +40,7 @@ export const experience: Experience[] = [
     badge: "Top Rated Plus",
     badgeLink: upwork.link,
     summary:
-      "Fintech and real estate platforms for an agency in Latvia, plus short SvelteKit, Django and Node.js jobs for other clients.",
+      "Three platforms for a fintech agency in Latvia, plus short SvelteKit, Django and Node.js jobs for other clients.",
     highlights: [],
     techUsed: [
       "SvelteKit",

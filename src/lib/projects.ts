@@ -8,7 +8,7 @@ export const projects: Project[] = [
     title: "Fintech investment platforms",
     context: "Client work · 2025–2026",
     description:
-      "Three investment and lending platforms for finance and real estate companies, built through the agency White Label Solution.",
+      "Three investment and lending platforms for finance and real estate companies, built through White Label Solution, a fintech agency in Latvia.",
     outcome:
       "All three platforms launched, and I built across each one, from the investor screens to the database.",
     highlights: [
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     description:
       "A multi-tenant CRM for salon companies, from single salons to chains. It covers the appointment calendar, client records, online booking, payments and reports.",
     outcome:
-      "About 590 tests run on every push, including checks that no salon company can see another's data.",
+      "No salon company can see another's data, and the calendar blocks double-bookings.",
     highlights: [
       "Keeps each company's data separate with PostgreSQL row-level security. The app connects as a role that can't bypass it, so a query that forgets a filter returns nothing. 59 tests check the isolation.",
       "Blocks double-booking in the database with an exclusion constraint. Times are stored in UTC and shown in each location's time zone.",
