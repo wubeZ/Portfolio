@@ -11,7 +11,7 @@ const person = {
   url: SITE_URL,
   jobTitle: "Full-stack engineer",
   description:
-    "Full-stack engineer for SaaS founders and growing businesses, working with SvelteKit, FastAPI and Django.",
+    "Full-stack engineer for SaaS founders and growing businesses, working with SvelteKit, TypeScript and PostgreSQL.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Addis Ababa",

@@ -14,7 +14,7 @@ const TestimonialsSection = () => {
     >
       <ul className="grid gap-10 md:grid-cols-2 md:gap-14">
         {testimonials.map((testimonial) => (
-          <li key={testimonial.job}>
+          <li key={`${testimonial.job}-${testimonial.date}`}>
             <figure>
               <blockquote className="text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
                 &quot;{testimonial.quote}&quot;

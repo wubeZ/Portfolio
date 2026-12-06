@@ -11,7 +11,7 @@ export const STACK_LAYERS = [
   {
     name: "Server",
     builds: "APIs, auth and background jobs",
-    items: ["FastAPI", "Django", "Node.js", "Express.js"],
+    items: ["Node.js", "Django", "Express.js", "FastAPI"],
   },
   {
     name: "Data",
