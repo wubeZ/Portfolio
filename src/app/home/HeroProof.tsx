@@ -19,7 +19,7 @@ export default function HeroProof() {
       </p>
 
       <figure className="mt-7 border-t border-line pt-6">
-        <blockquote className="text-lg leading-relaxed">
+        <blockquote className="-indent-[0.4em] text-lg leading-relaxed">
           &quot;{featuredReview.quote}&quot;
         </blockquote>
         <figcaption className="mt-3 text-sm leading-snug text-muted">

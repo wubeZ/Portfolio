@@ -1,6 +1,7 @@
 import {
   BOOKING_URL,
   email,
+  github,
   linkedin,
   RESUME_URL,
   upwork,
@@ -49,7 +50,7 @@ const ContactSection = () => {
         >
           {EMAIL_ADDRESS}
         </a>
-        <SocialLinks socials={[linkedin, upwork]} />
+        <SocialLinks socials={[linkedin, github, upwork]} />
       </div>
     </Section>
   );

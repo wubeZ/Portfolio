@@ -1,6 +1,6 @@
 "use client";
 
-import { describeUsage, techKey, techLabel } from "@/lib/tech";
+import { techKey, techLabel } from "@/lib/tech";
 import { useTechFilter } from "../tech/TechFilter";
 
 interface Props {
@@ -8,37 +8,28 @@ interface Props {
   className?: string;
 }
 
-// The technologies of a role or project, in the mono face since they are code
-// identifiers. Each one is a button that filters the page by it, or clears the
-// filter when it's already selected. The selected one is highlighted, to show
-// why the role or project matched.
+// The technologies of a project, in the mono face since they are code
+// identifiers. Plain text: filtering lives in the toggle above the projects
+// and in the command menu. The selected technology is highlighted, to show why
+// the project matched.
 export default function TechList({ items, className = "" }: Props) {
-  const { selected, select, getUsage } = useTechFilter();
+  const { selected } = useTechFilter();
 
   return (
     <ul
-      className={`-my-2 flex flex-wrap gap-x-5 font-mono text-[0.8125rem] text-muted ${className}`}
+      aria-label="Technologies"
+      className={`flex flex-wrap gap-x-5 gap-y-1 font-mono text-[0.8125rem] text-muted ${className}`}
     >
-      {items.map((item) => {
-        const key = techKey(item);
-        const pressed = selected?.key === key;
-        const usage = getUsage(key);
-        return (
-          <li key={item}>
-            <button
-              type="button"
-              aria-pressed={pressed}
-              title={usage ? `Used in ${describeUsage(usage)}` : undefined}
-              onClick={() => select(pressed ? null : key)}
-              className={`min-w-6 py-2 underline decoration-line decoration-dotted underline-offset-4 transition-colors hover:text-ink hover:decoration-ink hover:decoration-solid ${
-                pressed ? "font-medium text-accent hover:text-accent" : ""
-              }`}
-            >
-              {techLabel(item)}
-            </button>
-          </li>
-        );
-      })}
+      {items.map((item) => (
+        <li
+          key={item}
+          className={
+            selected?.key === techKey(item) ? "font-medium text-accent" : ""
+          }
+        >
+          {techLabel(item)}
+        </li>
+      ))}
     </ul>
   );
 }
