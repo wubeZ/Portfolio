@@ -9,6 +9,7 @@ import {
   useMemo,
   useSyncExternalStore,
 } from "react";
+import { flushSync } from "react-dom";
 import { TechUsage } from "@/lib/tech";
 
 const PARAM = "tech";
@@ -44,6 +45,20 @@ function subscribe(onChange: () => void) {
   };
 }
 
+// Changes the filter inside a view transition, so the projects and roles that
+// stay move to their new places instead of jumping. Skipped where the browser
+// has no view transitions or the visitor prefers reduced motion.
+function moveTo(key: string | null) {
+  if (
+    !document.startViewTransition ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    writeSelected(key);
+    return;
+  }
+  document.startViewTransition(() => flushSync(() => writeSelected(key)));
+}
+
 function writeSelected(key: string | null) {
   const url = new URL(window.location.href);
   if (key) url.searchParams.set(PARAM, key);
@@ -70,7 +85,7 @@ export function TechFilterProvider({
     if (!selectedKey) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && !document.querySelector("dialog[open]")) {
-        writeSelected(null);
+        moveTo(null);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -85,8 +100,10 @@ export function TechFilterProvider({
 
   const select = useCallback<TechFilterValue["select"]>(
     (key, options) => {
+      // Scrolling during a transition would move the snapshots too, so a
+      // selection that scrolls to its section switches at once.
+      if (!options?.scroll) return moveTo(key);
       writeSelected(key);
-      if (!options?.scroll) return;
       const tech = key ? byKey.get(key) : undefined;
       const section = tech && tech.roles > 0 ? "experience" : "projects";
       document.getElementById(section)?.scrollIntoView();

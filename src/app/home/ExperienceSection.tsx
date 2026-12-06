@@ -49,6 +49,7 @@ export default function ExperienceSection() {
             <RoleItem
               key={`${job.company}-${job.startDate}`}
               techUsed={job.techUsed}
+              name={`${job.company} ${job.startDate}`}
               className="grid sm:grid-cols-[9.5rem_1fr] sm:gap-8"
             >
               <div className="hidden pt-0.5 text-right sm:block">

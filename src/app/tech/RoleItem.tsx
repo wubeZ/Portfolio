@@ -3,9 +3,12 @@
 import { ReactNode } from "react";
 import { usesTech } from "@/lib/tech";
 import { useTechFilter } from "./TechFilter";
+import { filterTransition } from "./transitionName";
 
 interface Props {
   techUsed: string[];
+  // Unique on the page, for the filter's view transition.
+  name: string;
   className?: string;
   children: ReactNode;
 }
@@ -16,6 +19,7 @@ interface Props {
 // keeps its shape.
 export default function RoleItem({
   techUsed,
+  name,
   className = "",
   children,
 }: Props) {
@@ -24,6 +28,7 @@ export default function RoleItem({
 
   return (
     <li
+      style={filterTransition(`role ${name}`)}
       data-faded={faded || undefined}
       className={`transition-colors duration-300 ${faded ? "text-muted [&_.role-details]:hidden [&_.text-ink]:text-muted" : ""} ${className}`}
     >

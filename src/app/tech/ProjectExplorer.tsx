@@ -4,6 +4,7 @@ import { Project } from "@/lib/types";
 import { describeUsage, usesTech } from "@/lib/tech";
 import ProjectRow from "../components/ProjectRow";
 import { useTechFilter } from "./TechFilter";
+import { filterTransition } from "./transitionName";
 
 // The project list. A selected technology (from the filter row, the command
 // menu or a ?tech= link) narrows it to the projects that use it.
@@ -37,7 +38,10 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
       {main.length > 0 && (
         <ul className="-mt-8 divide-y divide-line">
           {main.map((project) => (
-            <li key={project.title}>
+            <li
+              key={project.title}
+              style={filterTransition(`project ${project.title}`)}
+            >
               <ProjectRow
                 {...project}
                 tier={project === projects[0] ? "featured" : "main"}
@@ -51,13 +55,19 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
           {/* Without main rows above, the label would head an otherwise
               unsplit list, so the rows just continue. */}
           {main.length > 0 && (
-            <h3 className="border-b border-line pb-3 text-sm font-semibold text-muted">
+            <h3
+              style={filterTransition("more projects")}
+              className="border-b border-line pb-3 text-sm font-semibold text-muted"
+            >
               More projects
             </h3>
           )}
           <ul className="divide-y divide-line">
             {more.map((project) => (
-              <li key={project.title}>
+              <li
+                key={project.title}
+                style={filterTransition(`project ${project.title}`)}
+              >
                 <ProjectRow {...project} tier="compact" />
               </li>
             ))}

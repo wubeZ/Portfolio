@@ -79,6 +79,16 @@
       transform: translateY(6px) scale(0.98);
     }
   }
+
+  /* Filter bar: rises from the bottom edge of the screen, where it lives. */
+  --animate-bar-in: bar-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes bar-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(100% + 1.5rem));
+    }
+  }
 }
 
 @layer base {
@@ -163,4 +173,57 @@
     height: max(100%, 2.75rem);
     transform: translate(-50%, -50%);
   }
+}
+
+/* Disclosures ("How it's built", the filter row) open and close by height.
+   Browsers without ::details-content or interpolate-size just snap, as before. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  details.disclosure::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      content-visibility 220ms allow-discrete;
+  }
+
+  details.disclosure[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Filtering: projects and roles that stay glide to their new places, and the
+   rest fade (see moveTo in TechFilter.tsx). Each keeps its top edge while
+   its height changes, so text isn't stretched. The rest of the page
+   cross-fades quickly. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+::view-transition-group(.filter-item) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(.filter-item),
+::view-transition-new(.filter-item) {
+  height: 100%;
+  object-fit: none;
+  object-position: top left;
+}
+
+/* The outgoing row leaves fast and the incoming one fades in after it, so
+   two rows never show on top of each other. */
+::view-transition-old(.filter-item) {
+  animation-duration: 120ms;
+}
+
+::view-transition-new(.filter-item) {
+  animation-duration: 220ms;
+  animation-delay: 80ms;
+  animation-fill-mode: both;
 }
