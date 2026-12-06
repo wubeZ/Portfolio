@@ -27,11 +27,16 @@ const fonts = Promise.all([
   readFile(join(fontDir, "IBMPlexMono-Medium.ttf")),
 ]);
 
+// The same photo as the hero, inlined because the image renders outside the page.
+const portrait = readFile(
+  join(process.cwd(), "src/app/home/portrait.jpg"),
+).then((data) => `data:image/jpeg;base64,${data.toString("base64")}`);
+
 // Three chips fit on one row of a slab at this size.
 const CHIPS_PER_LAYER = 3;
 
 export default async function Image() {
-  const [medium, bold, mono] = await fonts;
+  const [[medium, bold, mono], photo] = await Promise.all([fonts, portrait]);
   const layers = STACK_LAYERS.map((layer) => ({
     name: layer.name,
     items: layer.items.slice(0, CHIPS_PER_LAYER).map(techLabel),
@@ -60,15 +65,24 @@ export default async function Image() {
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-        <div
-          style={{
-            fontSize: 30,
-            fontWeight: 700,
-            letterSpacing: "-0.01em",
-            color: colors.muted,
-          }}
-        >
-          Wubshet Zeleke
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <img
+            src={photo}
+            alt=""
+            width={72}
+            height={72}
+            style={{ borderRadius: 999, border: `2px solid ${colors.line}` }}
+          />
+          <div
+            style={{
+              fontSize: 30,
+              fontWeight: 700,
+              letterSpacing: "-0.01em",
+              color: colors.muted,
+            }}
+          >
+            Wubshet Zeleke
+          </div>
         </div>
         <div
           style={{
