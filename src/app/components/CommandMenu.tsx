@@ -110,8 +110,8 @@ export default function CommandMenu({ projects }: Props) {
         ["home", "Top"],
         ["projects", "Selected work"],
         ["reviews", "Reviews"],
-        ["experience", "Experience"],
         ["about", "About"],
+        ["experience", "Experience"],
         ["contact", "Contact"],
       ].map(([id, label]) => ({
         id: `go-${id}`,

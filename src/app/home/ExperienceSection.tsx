@@ -97,14 +97,16 @@ export default function ExperienceSection() {
 
                 <div className="role-details">
                   {job.summary && (
-                    <p className="mt-4 leading-relaxed text-muted">
+                    <p className="mt-3 max-w-[65ch] leading-relaxed text-muted">
                       {job.summary}
                     </p>
                   )}
-                  <Highlights
-                    items={job.highlights}
-                    className="mt-3 max-w-[65ch]"
-                  />
+                  {job.highlights.length > 0 && (
+                    <Highlights
+                      items={job.highlights}
+                      className="mt-3 max-w-[65ch]"
+                    />
+                  )}
                   {job.engagements && (
                     <ul className="mt-5 space-y-4 border-l border-line pl-4">
                       {job.engagements.map((engagement) => (
