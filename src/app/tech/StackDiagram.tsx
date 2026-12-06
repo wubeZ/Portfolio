@@ -25,7 +25,7 @@ function TechChip({ item }: { item: StackItem }) {
   const { selected, select, getUsage } = useTechFilter();
   const usage = getUsage(item.key);
   const base =
-    "rounded-md px-2.5 py-1.5 font-mono text-[0.8125rem] leading-5 transition-colors";
+    "hit-area rounded-md px-2.5 py-1.5 font-mono text-[0.8125rem] leading-5 transition-colors";
 
   // A skill no role or project lists yet. It looks like the others but has
   // nothing to filter, so it isn't a button.

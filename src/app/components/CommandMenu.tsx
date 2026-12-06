@@ -88,6 +88,9 @@ const GROUP_ORDER = [
   "Settings",
 ];
 
+// Offered when a search finds nothing.
+const NO_MATCH_IDS = ["book-call", "social-email"];
+
 // The navbar's shortcut hint opens the menu with this event.
 export const OPEN_COMMAND_MENU = "open-command-menu";
 
@@ -201,7 +204,7 @@ export default function CommandMenu({ projects }: Props) {
   }, [projects, usage, selected, select, theme]);
 
   // Sorted by group, so the arrow keys move in the order the list shows.
-  const results = useMemo(
+  const matched = useMemo(
     () =>
       commands
         .filter((command) => matches(command, query.trim()))
@@ -209,6 +212,15 @@ export default function CommandMenu({ projects }: Props) {
           (a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group),
         ),
     [commands, query],
+  );
+  // A search that finds nothing offers the two ways to get in touch instead.
+  const noMatch = matched.length === 0;
+  const results = useMemo(
+    () =>
+      noMatch
+        ? commands.filter((command) => NO_MATCH_IDS.includes(command.id))
+        : matched,
+    [noMatch, matched, commands],
   );
   const active = results[Math.min(activeIndex, results.length - 1)];
   const groups = useMemo(() => {
@@ -322,6 +334,11 @@ export default function CommandMenu({ projects }: Props) {
         aria-label="Results"
         className="max-h-[min(28rem,60vh)] overflow-y-auto p-2"
       >
+        {noMatch && (
+          <p className="px-3 pb-1 pt-4 text-muted">
+            {`Nothing matches "${query.trim()}". You can still reach me:`}
+          </p>
+        )}
         {groups.map(([group, commands]) => (
           <div
             key={group}
@@ -374,11 +391,6 @@ export default function CommandMenu({ projects }: Props) {
           </div>
         ))}
       </div>
-      {results.length === 0 && (
-        <p className="px-3 pb-10 pt-8 text-center text-muted">
-          {`Nothing matches "${query.trim()}".`}
-        </p>
-      )}
 
       <p role="status" className="sr-only">
         {notice}

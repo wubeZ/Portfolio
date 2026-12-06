@@ -78,7 +78,7 @@ const Navbar = () => {
               aria-expanded={openMenu}
               aria-controls="mobile-menu"
               aria-label={openMenu ? "Close menu" : "Open menu"}
-              className="-mr-2 p-2 text-2xl text-ink sm:hidden"
+              className="hit-area -mr-2 p-2 text-2xl text-ink sm:hidden"
             >
               {openMenu ? <AiOutlineClose /> : <BiMenuAltRight />}
             </button>
@@ -122,7 +122,7 @@ const Navbar = () => {
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-1 hidden whitespace-nowrap rounded-md bg-ink px-3 py-1.5 text-sm font-semibold text-canvas transition-colors hover:bg-ink/85 min-[360px]:inline-block sm:ml-0"
+            className="hit-area ml-1 hidden whitespace-nowrap rounded-md bg-ink px-3 py-1.5 text-sm font-semibold text-canvas transition-colors hover:bg-ink/85 min-[360px]:inline-block sm:ml-0"
           >
             Book a call
           </a>
