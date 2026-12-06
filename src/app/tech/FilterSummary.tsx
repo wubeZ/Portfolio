@@ -28,6 +28,8 @@ export default function FilterSummary() {
           ? `Showing where ${selected.label} is used: ${describeUsage(selected)}.`
           : ""}
       </p>
+      {/* Room at the end of the page, so the bar never covers the last lines. */}
+      {selected && <div aria-hidden className="h-24" />}
       {selected && (
         <Bar
           label={selected.label}

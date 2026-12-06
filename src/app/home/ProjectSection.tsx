@@ -24,7 +24,7 @@ const ProjectSection = ({
       <Link
         href="https://github.com/wubeZ"
         target="_blank"
-        className="mt-12 inline-flex items-center gap-2 font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
+        className="mt-10 inline-flex items-center gap-2 py-2.5 font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
       >
         <FiGithub aria-hidden />
         More on GitHub

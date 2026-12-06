@@ -30,7 +30,7 @@ const TestimonialsSection = () => {
         href={upwork.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-10 inline-flex items-center gap-2 font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
+        className="mt-8 inline-flex items-center gap-2 py-2.5 font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
       >
         <SiUpwork aria-hidden />
         All reviews on Upwork

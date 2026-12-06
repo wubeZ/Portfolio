@@ -32,7 +32,7 @@ export default function CopyEmail({ address }: { address: string }) {
         type="button"
         onClick={copy}
         aria-label={copied ? "Email address copied" : "Copy email address"}
-        className="rounded p-1.5 transition-colors hover:text-ink"
+        className="-m-1 rounded p-2.5 transition-colors hover:text-ink"
       >
         {copied ? (
           <FiCheck aria-hidden className="text-accent" />
