@@ -44,14 +44,14 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "Awesome developer - knowledgeable, humble, always learning. Would love to collaborate again.",
-    job: "Same agency, an earlier project phase",
-    date: "Oct 2025",
-  },
-  {
-    quote:
       "Not only did Wubshet meet my expectations, he exceeded them! His attention to detail and problem-solving skills made the entire process smooth and stress-free.",
     job: "Full-stack build, SvelteKit and PostgreSQL",
     date: "Mar 2025",
+  },
+  {
+    quote:
+      "Excellent work! Quickly understood the project and delivered high-quality results ahead of time. Highly skilled, efficient, and a pleasure to work with. Will definitely hire again!",
+    job: "Python backend work",
+    date: "Oct 2024",
   },
 ];
