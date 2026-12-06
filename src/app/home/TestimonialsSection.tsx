@@ -10,7 +10,7 @@ const TestimonialsSection = () => {
     <Section
       id="reviews"
       title="What clients say"
-      intro="Five-star reviews from Upwork. The fintech agency renewed my contract twice over 16 months."
+      intro="Four of my nine five-star reviews on Upwork."
     >
       <ul className="grid gap-10 md:grid-cols-2 md:gap-14">
         {testimonials.map((testimonial) => (

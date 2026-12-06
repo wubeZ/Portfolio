@@ -14,11 +14,15 @@ const ContactSection = () => {
   return (
     <Section id="contact" title="Contact">
       <p className="max-w-xl text-lg leading-relaxed text-muted">
-        Building a product, or need help with one? Book a 30-minute call, or
-        email me the brief. I&apos;m taking on new work, 30+ hours a week, and
-        I&apos;m open to contract-to-hire. I&apos;m in Addis Ababa (UTC+3),
-        which overlaps with the European workday, and usually reply within a few
-        hours.
+        Building a product, or need help with one? Book a 30-minute call and
+        we&apos;ll go over what you&apos;re building, where it&apos;s stuck and
+        whether I&apos;m a good fit. Or email me the brief.
+      </p>
+      <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
+        I&apos;m taking on new work, 30+ hours a week, and can usually start
+        within a week. I&apos;m open to contract-to-hire. I&apos;m in Addis
+        Ababa (UTC+3), which overlaps with the European workday, and usually
+        reply within a few hours.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-6">
         <div className="flex gap-3">

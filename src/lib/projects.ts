@@ -8,13 +8,13 @@ export const projects: Project[] = [
     title: "Fintech investment platforms",
     context: "Client work · 2025–2026",
     description:
-      "Three investment and lending platforms for finance and real estate companies, built over a 16-month, 2,500+ hour engagement through White Label Solution.",
+      "Three investment and lending platforms for finance and real estate companies, built through the agency White Label Solution.",
     outcome:
-      "I built across all three, from the investor screens to the database, and the agency renewed my contract twice.",
+      "I built across all three, from the investor screens to the database, with Lighthouse performance scores above 94.",
     highlights: [
       "Worked full-stack in SvelteKit and TypeScript: the investor-facing UI, the investment flows and the server code on PostgreSQL (Neon), with Prisma for migrations and Kysely for queries.",
       "Streamed live video on the real estate platforms with FFmpeg on a VPS, and deployed with Docker.",
-      "Wrote Playwright end-to-end tests and Vitest unit tests, and kept Lighthouse performance scores above 94.",
+      "Wrote Playwright end-to-end tests and Vitest unit tests.",
     ],
     parts: [
       {

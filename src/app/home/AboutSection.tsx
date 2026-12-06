@@ -5,9 +5,10 @@ const AboutSection = () => {
     <Section id="about" title="About">
       <div className="max-w-xl space-y-5 text-lg leading-relaxed text-muted">
         <p>
-          I work across the interface, the API and the database. At A2SV I led
-          frontend work and trained more than 60 students in web development and
-          algorithms.
+          I work across the interface, the API and the database, mostly in
+          SvelteKit and TypeScript on PostgreSQL, with Node.js or Django on the
+          server. At A2SV I led frontend work and trained more than 60 students
+          in web development and algorithms.
         </p>
         <p>
           I hold an MS in Computer Engineering and a BS in Electrical and
