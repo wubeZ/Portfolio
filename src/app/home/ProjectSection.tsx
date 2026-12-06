@@ -19,7 +19,7 @@ const ProjectSection = ({
       title="Selected work"
       intro="What each project is, what I built, and where to see it."
     >
-      {filter && <div className="mb-16">{filter}</div>}
+      {filter && <div className="mb-10">{filter}</div>}
       <ProjectExplorer projects={projects} />
       <Link
         href="https://github.com/wubeZ"

@@ -38,7 +38,6 @@ export default function Home() {
         projects={projects}
         filter={
           <StackDiagram
-            layout="row"
             layers={STACK_LAYERS.map((layer) => ({
               name: layer.name,
               builds: layer.builds,
