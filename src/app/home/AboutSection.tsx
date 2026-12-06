@@ -7,10 +7,13 @@ const AboutSection = () => {
         <p>
           I work across the interface, the API and the database. At A2SV I led
           frontend work and trained more than 60 students in web development and
-          algorithms. I hold an MS in Computer Engineering and a BS in
-          Electrical and Computer Engineering from Addis Ababa Science and
-          Technology University. I started the MS in the third year of my BS on
-          a fast-track scholarship for keeping a GPA above 3.5.
+          algorithms.
+        </p>
+        <p>
+          I hold an MS in Computer Engineering and a BS in Electrical and
+          Computer Engineering from Addis Ababa Science and Technology
+          University. I started the MS in the third year of my BS on a
+          fast-track scholarship.
         </p>
         <p>
           Along the way: a 3.83/4.0 GPA and the AASTU Presidential Award, the

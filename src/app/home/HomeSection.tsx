@@ -34,8 +34,8 @@ const HomeSection = () => {
         </p>
         <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">
           I build products with SvelteKit on the front and FastAPI or Django
-          behind it. Most recently, lending and investment platforms for fintech
-          and real estate clients.
+          behind it. Recent work includes lending and investment platforms for
+          fintech and real estate clients.
         </p>
       </div>
 

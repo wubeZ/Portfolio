@@ -8,9 +8,11 @@ const ContactSection = () => {
   return (
     <Section id="contact" title="Contact">
       <p className="max-w-xl text-lg leading-relaxed text-muted">
-        Building something with SvelteKit, FastAPI or Django? Book a short call,
-        or email me the brief. I&apos;m in Addis Ababa (UTC+3) and usually reply
-        within a few hours.
+        Building a product, or need help with one? Book a short call, or email
+        me the brief. I&apos;m taking on new work, up to 30+ hours a week, and
+        I&apos;m open to contract-to-hire. I&apos;m in Addis Ababa (UTC+3),
+        which overlaps with the European workday, and usually reply within a few
+        hours.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-6">
         <a
